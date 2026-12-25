@@ -1,17 +1,17 @@
 {
- "version": "0.16.0",
+ "version": "0.16.1",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Monstres et boss bien plus coriaces dès le début",
-  "Sac flottant de 120 places, clic droit pour équiper",
-  "Pentes franchissables, attaques à plus longue portée"
+  "Le jeu reprend à l’endroit exact où vous l’avez quitté",
+  "Monstres toujours présents, visibles de loin",
+  "Difficulté un peu adoucie, surtout au début"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 2814064,
-   "sha256": "0130ab24e0f5164180dd49d888f58162fccd152953e3ee2784b2f2cbd5cb218f"
+   "size": 2821528,
+   "sha256": "24a704ef54027e1bc9154fd30412d9009644065bb7610e7d6ec3eb280ea5e628"
   },
   {
    "path": "lanceur.css",
