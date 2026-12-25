@@ -29,7 +29,17 @@ Depuis la version 0.17, jusqu'à quatre joueurs sur le même réseau (même box,
 Le jeu s'est appelé La Nef Engloutie jusqu'à la version 0.14. L'installateur d'Arkenfall remplace l'ancienne version et reprend ses personnages.
 
 L'installateur n'a pas encore de signature d'éditeur : Windows prévient donc au premier lancement, comme devant tout programme peu connu et non signé.
-L'empreinte SHA-256 du fichier est affichée sur le site, pour vérifier votre téléchargement.
+Si Windows nomme une menace au lieu d'afficher ce message, n'ouvrez pas le fichier et laissez-le en quarantaine.
+
+## Vérifier l'installateur
+
+L'empreinte SHA-256 du fichier est affichée sur le site, à la rubrique « Installer le jeu ». Pour lire celle de votre téléchargement :
+
+```powershell
+Get-FileHash .\Arkenfall-Installation.exe
+```
+
+Si les deux diffèrent, supprimez le fichier et téléchargez-le à nouveau.
 
 ## Dans ce dépôt
 

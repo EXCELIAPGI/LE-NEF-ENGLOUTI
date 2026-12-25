@@ -44,8 +44,6 @@ const foes = all('.gardiens button'); for (const b of foes) b.addEventListener('
   d.addEventListener('pointermove', (e) => { if (from) d.scrollLeft = from[1] - (e.clientX - from[0]); }); for (const k of ['pointerup', 'pointercancel']) d.addEventListener(k, () => { from = null; d.classList.remove('tire'); });
 }
 
-$('#copier').addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#empreinte').textContent); b.textContent = 'Copiée'; } catch { getSelection().selectAllChildren($('#empreinte')); b.textContent = 'Sélectionnée, faites Ctrl+C'; } setTimeout(() => { b.textContent = 'Copier'; }, 2400); });
-
 /* Le site a un temps gardé le jeu dans le navigateur : on rend la place à qui l'avait ouvert. */
 if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then((all) => { for (const r of all) r.unregister(); }).catch(() => {});
 if ('caches' in window) caches.keys().then((all) => { for (const k of all) if (k.startsWith('nef-')) caches.delete(k); }).catch(() => {});
