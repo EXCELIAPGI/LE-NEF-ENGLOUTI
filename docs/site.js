@@ -33,11 +33,6 @@ const foes = all('.gardiens button'); for (const b of foes) b.addEventListener('
 
 $('#copier').addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText($('#empreinte').textContent); b.textContent = 'Copiée'; } catch { getSelection().selectAllChildren($('#empreinte')); b.textContent = 'Sélectionnée, faites Ctrl+C'; } setTimeout(() => { b.textContent = 'Copier'; }, 2400); });
 
-/* Edge et Chrome proposent l'installation ; ailleurs, on ouvre simplement le jeu. */
-{
-  let ask = null; const put = $('#poser'), play = $('#ouvrir'), help = $('#aide');
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; put.hidden = false; play.className = 'plomb'; help.hidden = true; });
-  put.addEventListener('click', async () => { if (!ask) return; const a = ask; ask = null; await a.prompt(); if ((await a.userChoice).outcome !== 'accepted') { ask = a; help.hidden = false; } });
-  addEventListener('appinstalled', () => { put.hidden = true; play.className = 'or'; help.hidden = false; help.textContent = 'C’est installé. Arkenfall est dans le menu Démarrer.'; });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+/* Le site a un temps gardé le jeu dans le navigateur : on rend la place à qui l'avait ouvert. */
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then((all) => { for (const r of all) r.unregister(); }).catch(() => {});
+if ('caches' in window) caches.keys().then((all) => { for (const k of all) if (k.startsWith('nef-')) caches.delete(k); }).catch(() => {});

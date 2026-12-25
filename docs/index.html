@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>Arkenfall, action-RPG gothique en voxels</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Téléchargez Arkenfall pour Windows ou jouez dans le navigateur : cinq vocations, douze régions, huit gardiens, 193 armes et 68 montures, bâties cube par cube.">
+<meta name="description" content="Téléchargez Arkenfall pour Windows : cinq vocations, douze régions, huit gardiens, 193 armes et 68 montures, bâties cube par cube.">
 <meta name="theme-color" content="#06161a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="Arkenfall"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
-<meta property="og:description" content="Un action-RPG gothique bâti cube par cube. Pour Windows, ou dans le navigateur.">
+<meta property="og:description" content="Un action-RPG gothique bâti cube par cube, pour Windows.">
 <meta property="og:image" content="https://raw.githubusercontent.com/EXCELIAPGI/LE-NEF-ENGLOUTI/main/docs/img/partage.jpg">
-<link rel="icon" href="img/icone-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icone-192.png">
 <link rel="preload" as="image" href="img/place.webp"><link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
   <div class="titre">
     <h1>Arkenfall</h1>
     <p class="chapeau">Un action-RPG gothique bâti cube par cube. La mer s’est retirée de Haute-Cloche. En dessous, les cloches sonnent encore.</p>
-    <div class="gestes"><a class="or" href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe">Télécharger pour Windows</a><a class="plomb" href="jouer/">Jouer dans le navigateur</a></div>
+    <div class="gestes"><a class="or" href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe">Télécharger pour Windows</a></div>
     <p class="menu">Version 0.15.0, 96 Mo, Windows 10 et 11. Gratuit, sans compte.</p>
   </div>
   <canvas id="eau" aria-hidden="true"></canvas>
@@ -96,23 +96,17 @@
       <p>Il pose une icône sur le Bureau, ne demande pas de mot de passe d’administrateur et se met à jour tout seul à chaque ouverture. Une fois installé, il se passe d’Internet.</p>
       <a class="or" href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe">Télécharger pour Windows</a>
       <dl><div><dt>Version</dt><dd>0.15.0, du 25 décembre 2026</dd></div><div><dt>Taille</dt><dd>96 Mo</dd></div><div><dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd></div><div><dt>Empreinte</dt><dd><code id="empreinte">231f193e13eeb521d24f078a7e4624ac1dd62689cb980af8cc68c174bbf3c944</code><button type="button" id="copier">Copier</button></dd></div></dl>
+      <div class="nouveau"><h3>Nouveau en 0.15.0</h3><ul><li>Le jeu s’appelle maintenant Arkenfall</li><li>28 armes démesurées, 3 boucliers, 3 défis secrets</li><li>Montures : les textures ne scintillent plus</li></ul></div>
     </article>
-    <article>
-      <h3>L’application du navigateur</h3>
-      <p>Edge et Chrome savent ajouter le jeu au Bureau, avec sa fenêtre et son icône. Aucun programme à télécharger, donc aucune alerte de Windows. Après la première ouverture, elle marche aussi hors connexion.</p>
-      <button type="button" class="or" id="poser" hidden>Installer l’application</button><a class="or" id="ouvrir" href="jouer/">Jouer dans le navigateur</a>
-      <p class="aide" id="aide">Pour l’ajouter au Bureau : dans Edge, menu …, puis Applications, puis « Installer ce site en tant qu’application ». Dans Chrome, l’icône d’écran à droite de l’adresse.</p>
-      <p class="aide">Les deux versions ne partagent pas leurs personnages. Choisissez-en une et restez-y.</p>
-    </article>
+    <img src="img/arche.webp" width="1000" height="1250" loading="lazy" alt="Un guerrier à crinière de lion, faux en main, devant l’arche échouée parmi les coraux.">
   </div>
   <div class="alerte">
     <h3>Pourquoi Windows prévient au premier lancement</h3>
-    <p>Le lanceur n’a pas encore de signature d’éditeur. Windows affiche « Windows a protégé votre ordinateur » devant tout programme peu connu et non signé : c’est un avertissement, pas un virus trouvé. Pour ne pas le voir, prenez l’application du navigateur.</p>
+    <p>Le lanceur n’a pas encore de signature d’éditeur. Windows affiche « Windows a protégé votre ordinateur » devant tout programme peu connu et non signé : c’est un avertissement, pas un virus trouvé. Il s’affichera tant que le lanceur ne sera pas signé.</p>
     <p>Pour vérifier que votre fichier est bien le nôtre, ouvrez PowerShell dans le dossier du téléchargement et comparez avec l’empreinte ci-dessus :</p>
     <pre><code>Get-FileHash .\Arkenfall-Installation.exe</code></pre>
     <p>Si elle diffère, supprimez le fichier et téléchargez-le à nouveau depuis cette page.</p>
   </div>
-  <div class="nouveau"><h3>Nouveau en 0.15.0</h3><ul><li>Le jeu s’appelle maintenant Arkenfall</li><li>28 armes démesurées, 3 boucliers, 3 défis secrets</li><li>Montures : les textures ne scintillent plus</li></ul></div>
 </section>
 </main>
 <footer><p>Arkenfall. Images tirées du jeu, sans retouche.</p><p><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI">Fichiers sur GitHub</a> <a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/tree/main/licences">Licences des polices</a></p></footer>
