@@ -96,10 +96,13 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 /* Wardrobe */
 .wardrobe .west { gap: 10px; } .rail { display: grid; gap: 4px; } .rail-row { display: flex; gap: 12px; align-items: center; padding: 4px; background: var(--pane); } .rail-row:hover, .rail-row.on { background: var(--pane-lit); } .rail-row.on { box-shadow: inset -4px 0 0 var(--brass); } .rail-row .cell { width: 52px; height: 52px; flex: none; background: var(--ink); } .rail-row .cell > canvas { width: 46px; height: 46px; } .rail-row b { display: block; font: 700 19px/1.1 var(--name); } .rail-row i { line-height: 1.15; display: block; color: var(--mist); } .rail-row.changed i { color: var(--brass-lit); }
 .wardrobe .east { overflow: hidden; height: 100%; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; padding-block: 14px 0; padding-right: 0; } .closet { display: grid; gap: 12px; align-content: start; overflow: auto; padding: 0 18px 20px 0; margin: 0; } .closet .grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); } .closet .grid .cell { width: auto; aspect-ratio: 1; height: auto; } .closet .grid .cell > canvas { width: 66px; height: 66px; } .closet .mini { display: inline-flex; align-items: center; gap: 8px; } .closet .mini canvas { width: 30px; height: 30px; } .closet .mini.later:not(.on) { color: var(--mist); } .kins { gap: 4px; }
-.codex .east { overflow: hidden; height: 100%; grid-template-rows: auto auto minmax(0, 1fr); align-content: stretch; gap: 10px; padding-block: 16px 0; padding-right: 0; } .codex-top { display: flex; align-items: center; gap: 16px; padding-right: 22px; } .codex-top .find { flex: 1; min-width: 0; } .codex-top .tick { align-items: center; line-height: 1.1; } .codex-bar { display: grid; gap: 10px; padding-right: 18px; } .codex .tabs { justify-content: space-between; gap: 10px; } .codex .kins .mini { padding: 3px 9px 4px; min-height: 30px; font-size: 16px; }
+.nave.codex { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 470px; } .codex > .aisle { grid-column: auto; } .codex .shelves { overflow: hidden; height: 100%; grid-template-rows: auto auto minmax(0, 1fr); grid-auto-rows: auto; align-content: stretch; gap: 14px; padding: 14px 0 0 34px; } .codex .leaf-of { box-shadow: inset 4px 0 0 var(--lead); padding: 20px 26px 28px 30px; }
+.codex-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-right: 30px; } .codex .tabs { flex: 1 1 auto; gap: 24px; } .codex .tab { font-size: 22px; } .codex-top .find { width: 230px; } .codex-top .tick { align-items: center; line-height: 1.1; } .codex .kins .mini { padding: 3px 11px 5px; min-height: 32px; } .codex .kins { padding-right: 26px; } .codex .kins[hidden] { display: none; }
+.codex .closet { grid-row: 3; padding: 0 26px 26px 0; } .codex .figures, .codex .stall { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 7px; } .codex .thing { padding: 10px 8px 12px; gap: 6px; background: linear-gradient(180deg, color-mix(in srgb, var(--r) 26%, transparent), transparent 72%), var(--pane); } .codex .thing.plain { background: var(--pane); } .codex .thing:hover, .codex .thing.on { background: linear-gradient(180deg, color-mix(in srgb, var(--r) 40%, transparent), transparent 80%), var(--pane-lit); } .codex .thing b { color: var(--r); } .codex .figure canvas { width: 88px; height: 88px; }
+.codex .shot { display: grid; place-items: center; height: 234px; margin: -20px -26px 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--r, #4a6a6c) 30%, transparent), transparent); } .codex .shot canvas { max-width: 100%; height: 222px; object-fit: contain; } .codex .shot.small canvas { height: 176px; }
 .codex .closet h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .codex .closet h3:not(:first-child) { margin-top: 10px; } .codex .closet h3 small { display: inline; white-space: nowrap; } .codex .closet > div { margin-top: -4px; }
 .codex .got::after { content: ""; position: absolute; right: 4px; top: 5px; width: 12px; height: 7px; border: solid #93dcc8; border-width: 0 0 4px 4px; transform: rotate(-45deg); filter: drop-shadow(0 0 2px #04130f); } .codex .beast, .codex .figure { position: relative; } .codex .got::after { z-index: 1; }
-.codex .west .parts li { padding-left: 18px; position: relative; } .codex .west .parts li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 8px; height: 8px; box-shadow: inset 0 0 0 2px var(--mist); } .codex .west .parts .known::before { background: #93dcc8; box-shadow: none; } .codex .west .grade { color: var(--g); } .codex .got-it { margin: -4px 0; } .ways { display: grid; gap: 13px; list-style: none; padding: 0; margin: 0; } .ways > li { display: grid; gap: 4px; padding-left: 14px; box-shadow: inset 4px 0 0 var(--brass); } .ways b { font: 700 19px/1.15 var(--name); color: var(--brass-lit); } .ways p { max-width: 58ch; } .ways .deeds { gap: 9px; margin-top: 2px; } .ways .deeds b { font: 700 17px/1.2 var(--text); } .codex .acts { margin-top: 6px; }
+.codex .leaf-of .parts li { padding-left: 18px; position: relative; } .codex .leaf-of .parts li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 8px; height: 8px; box-shadow: inset 0 0 0 2px var(--mist); } .codex .leaf-of .parts .known::before { background: #93dcc8; box-shadow: none; } .codex .leaf-of .grade { color: var(--g); } .codex .got-it { margin: -4px 0; } .ways { display: grid; gap: 13px; list-style: none; padding: 0; margin: 0; } .ways > li { display: grid; gap: 4px; padding-left: 14px; box-shadow: inset 4px 0 0 var(--brass); } .ways b { font: 700 19px/1.15 var(--name); color: var(--brass-lit); } .ways p { max-width: 58ch; } .ways .deeds { gap: 9px; margin-top: 2px; } .ways .deeds b { font: 700 17px/1.2 var(--text); } .codex .acts { margin-top: 6px; }
 .look-card { display: grid; gap: 5px; } .east > .look-card { margin: 0 0 0 -28px; padding: 16px 22px 20px 28px; background: var(--slate); box-shadow: inset 0 3px 0 var(--lead); max-height: 40vh; overflow: auto; } .look-card h3 { color: var(--r); font-size: 24px; } .parts { display: grid; gap: 1px; }
 .stand p { text-shadow: var(--halo); max-width: 44ch; } .stand .swatches { justify-content: center; } .stand .row { justify-content: center; } .kept { display: flex; flex-wrap: wrap; gap: 6px; } .keep { display: flex; } .keep input { width: 168px; padding: 4px 10px; } .mini.drop { color: var(--mist); padding-inline: 10px; }
 .figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 6px; } .figure { display: grid; justify-items: center; gap: 2px; background: var(--pane); padding: 6px 6px 10px; text-align: center; align-content: start; } .figure:hover { background: var(--pane-lit); } .figure.secret { background: #123b31; } .figure.on { box-shadow: inset 0 0 0 3px var(--brass); } .figure canvas { width: 92px; height: 92px; } .figure b { font: 700 17px/1.08 var(--name); } .figure i { color: var(--mist); font-size: 16px; }
@@ -108,7 +111,11 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 /* A sheet on the right of the world, for talk and rest. */
 .win.side { margin-left: auto; width: min(560px, 100vw); background: var(--glass); box-shadow: inset 5px 0 0 var(--lead); } .win.side::backdrop { background: linear-gradient(90deg, transparent 30%, rgba(5, 15, 18, .72)); } .side .sheet-win { padding: 24px 28px 0 36px; } .side .bar { margin-bottom: 16px; } .talk-body { overflow: auto; display: grid; grid-auto-rows: max-content; gap: 16px; align-content: start; padding: 0 8px 28px 0; }
 .speaker { display: flex; gap: 20px; align-items: flex-end; } .speaker > div { padding-bottom: 8px; display: grid; gap: 8px; } .job { color: var(--mist); } blockquote { font-size: 22px; line-height: 1.32; } .offer { background: var(--pane); padding: 16px 18px 18px; display: grid; gap: 8px; } .offer h3 { font-size: 24px; } .offer .btn { justify-self: start; margin-top: 4px; } .offer.main h3 { color: var(--brass-lit); } .offer.done h3 { color: #93dcc8; } .answers { display: grid; gap: 7px; } .answers .btn { text-align: left; } .vials { display: flex; gap: 6px; } .terms { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; font-size: 20px; } .terms dt { color: var(--mist); } .terms dd { font-weight: 700; } .mods { display: grid; gap: 5px; }
-.win.rest { width: min(940px, 100vw); } .rest .talk-body { grid-template-columns: 1fr 1fr; gap: 26px 34px; } .rest section { display: grid; gap: 10px; align-content: start; } .rest section:last-child { grid-column: 1 / -1; } .leave { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; } .keys { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 4px 16px; } .keys dt { font-weight: 700; } .keys dd { color: var(--mist); }
+.win.rest { width: min(940px, 100vw); } .rest .talk-body { grid-template-columns: 1fr 1fr; gap: 26px 34px; } .rest section { display: grid; gap: 10px; align-content: start; } .rest section:last-child, .binds { grid-column: 1 / -1; } .leave { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; } .keys { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 4px 16px; } .keys dt { font-weight: 700; } .keys dd { color: var(--mist); }
+/* Shortcuts */
+.binds .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 34px; } .binds h3:not(:first-child) { margin-top: 12px; } .bind { display: grid; grid-template-columns: 34px minmax(0, 1fr) 112px 112px; gap: 6px; align-items: center; min-height: 42px; } .bind > b { font-weight: 700; line-height: 1.15; } .bind > b:first-child { grid-column: 1 / 3; } .bind .pic { display: grid; place-items: center; width: 34px; height: 34px; background: var(--ink); font: 700 20px/1 var(--name); color: var(--mist); } .bind .pic .glyph { width: 24px; height: 24px; }
+.key { min-height: 38px; padding: 4px 8px 6px; background: var(--ink); box-shadow: inset 0 0 0 2px var(--lead); font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .key:hover { background: var(--pane-lit); } .key.none { color: var(--mist); font-weight: 400; } .key.live { background: var(--brass); color: #1c1303; box-shadow: none; }
+.keynote { position: sticky; top: 0; z-index: 2; margin: 0; padding: 7px 14px 9px; min-height: 66px; display: flex; align-items: center; line-height: 1.3; background: var(--slate); box-shadow: inset 4px 0 0 var(--lead-lit); } .keynote.live, .keynote.done { box-shadow: inset 4px 0 0 var(--brass); } .keynote.bad { box-shadow: inset 4px 0 0 #e0684f; } .quick kbd:empty { display: none; }
 /* A band across the world, for what has just happened. */
 .win.band { height: fit-content; margin: auto 0; background: linear-gradient(90deg, transparent, var(--glass) 18% 82%, transparent); } .win.band::before, .win.band::after { content: ""; display: block; height: 4px; background: linear-gradient(90deg, transparent, var(--lead-lit) 25% 75%, transparent); } .win.band::backdrop { background: rgba(5, 15, 18, .45); } .band .sheet-win { height: auto; padding: 26px 24px 30px; justify-items: center; text-align: center; } .band .bar { position: relative; } .band .bar h2 { font-size: clamp(48px, 7vw, 88px); } .band .x { display: none; } .band .talk-body { justify-items: center; padding: 14px 0 0; font-size: 20px; } .band .talk-body p { max-width: 60ch; } .band .row { justify-content: center; margin-top: 8px; } .win.dead::backdrop { background: radial-gradient(rgba(40, 6, 12, .55), rgba(20, 3, 7, .9)); } .dead h2 { color: #ff9c8c; }
 
@@ -181,16 +188,19 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 @media (max-width: 1800px) { .chat { bottom: 176px; } .menu { grid-template-columns: repeat(6, 44px); } }
 @media (max-width: 1620px) { .nave { grid-template-columns: 366px minmax(0, 1fr) 420px; } .aisle { padding-left: 22px; } .east { padding-left: 24px; } .bay { --w: 82px; } .bay span { font-size: 15px; } }
 @media (max-width: 1280px) { .nave { grid-template-columns: 320px minmax(0, 1fr) 356px; } .bay { --w: 68px; height: 70px; } .bay.on { height: 74px; } .bay span { font-size: 13.5px; } .bar h2 { font-size: 36px; } .page .bar, .map .bar { height: 76px; } .nave.title { grid-template-columns: 400px minmax(0, 1fr) 220px; } .nave.create { grid-template-columns: 350px minmax(0, 1fr) 380px; } .slot { width: 50px; height: 50px; } .slot .cool { width: 46px; height: 46px; } .corner { width: 230px; } .mapbox canvas { width: 160px; height: 160px; } .mapname { width: 170px; font-size: 19px; } }
+@media (max-width: 1500px) { .nave.codex { grid-template-columns: minmax(0, 1fr) 390px; } .codex .shelves { padding-left: 24px; } .codex .tabs { gap: 17px; } .codex .tab { font-size: 20px; } .codex-top .find { width: 180px; } }
 @media (max-width: 1200px) { .menu { grid-template-columns: repeat(4, 44px); } }
 @media (max-width: 1280px) { .nave.skills { grid-template-columns: 390px minmax(0, 1fr) 390px; } }
 /* Large screens: wider aisles, larger words. */
-@media (min-width: 1900px) and (min-height: 960px) { html, body { font-size: 19px; } .nave { grid-template-columns: 450px minmax(0, 1fr) 520px; } .nave.skills { grid-template-columns: 480px minmax(0, 1fr) 480px; } .aisle { padding: 28px 28px 30px 34px; } .stall, .figures { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .win.side { width: 620px; } .win.rest { width: 1020px; } }
-@media (min-width: 2400px) and (min-height: 1300px) { html, body { font-size: 21px; } small, .quest i, .beast i, .figure i { font-size: 18px; } h3, .entry b, .rail-row b, .talent h3 { font-size: 24px; } .nave { grid-template-columns: 560px minmax(0, 1fr) 640px; } .nave.skills { grid-template-columns: 580px minmax(0, 1fr) 580px; } .win.side { width: 720px; } .win.rest { width: 1180px; } .btn { font-size: 21px; } .bay { --w: 112px; } .bay span { font-size: 18px; } .slot { width: 70px; height: 70px; } .slot .cool { width: 66px; height: 66px; } .slot .glyph { width: 48px; height: 48px; } .lancet { width: 112px; height: 184px; } .lancet b { font-size: 30px; bottom: 20px; } .corner { width: 340px; } .mapbox canvas { width: 268px; height: 268px; } .mapname { width: 278px; font-size: 25px; } .quest b { font-size: 23px; } .menu { grid-template-columns: repeat(11, 56px); } .quick { width: 56px; height: 56px; } .quick .glyph { width: 36px; height: 36px; } .quick span { bottom: 64px; } .quick kbd { font-size: 15px; } .who-am-i .face { --w: 88px; height: 108px; } .who-am-i .who b { font-size: 30px; } .toasts { top: 142px; } }
+@media (min-width: 1900px) and (min-height: 960px) { html, body { font-size: 19px; } .nave.codex { grid-template-columns: minmax(0, 1fr) 560px; } .codex .figures, .codex .stall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .codex .figure canvas, .codex .beast .pic canvas { width: 100px; height: 100px; } .codex .shot { height: 290px; } .codex .shot canvas { height: 274px; } .codex .shot.small canvas { height: 220px; } .nave { grid-template-columns: 450px minmax(0, 1fr) 520px; } .nave.skills { grid-template-columns: 480px minmax(0, 1fr) 480px; } .aisle { padding: 28px 28px 30px 34px; } .stall, .figures { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .win.side { width: 620px; } .win.rest { width: 1020px; } }
+@media (min-width: 2400px) and (min-height: 1300px) { html, body { font-size: 21px; } .nave.codex { grid-template-columns: minmax(0, 1fr) 680px; } small, .quest i, .beast i, .figure i { font-size: 18px; } h3, .entry b, .rail-row b, .talent h3 { font-size: 24px; } .nave { grid-template-columns: 560px minmax(0, 1fr) 640px; } .nave.skills { grid-template-columns: 580px minmax(0, 1fr) 580px; } .win.side { width: 720px; } .win.rest { width: 1180px; } .btn { font-size: 21px; } .bay { --w: 112px; } .bay span { font-size: 18px; } .slot { width: 70px; height: 70px; } .slot .cool { width: 66px; height: 66px; } .slot .glyph { width: 48px; height: 48px; } .lancet { width: 112px; height: 184px; } .lancet b { font-size: 30px; bottom: 20px; } .corner { width: 340px; } .mapbox canvas { width: 268px; height: 268px; } .mapname { width: 278px; font-size: 25px; } .quest b { font-size: 23px; } .menu { grid-template-columns: repeat(11, 56px); } .quick { width: 56px; height: 56px; } .quick .glyph { width: 36px; height: 36px; } .quick span { bottom: 64px; } .quick kbd { font-size: 15px; } .who-am-i .face { --w: 88px; height: 108px; } .who-am-i .who b { font-size: 30px; } .toasts { top: 142px; } }
 /* Low windows: the hero gives way before the words do. */
 @media (max-height: 760px) { .quest:nth-child(n+4):not(.hunt) { display: none; } .logo h1 { font-size: 104px; } .banner { top: 13vh; } .lancet { width: 56px; height: 92px; } .lancet b { font-size: 18px; bottom: 9px; } .bust { --w: 124px; height: 156px; } .parley .bust { --w: 140px; height: 176px; margin-top: -50px; } .side .bar { margin-bottom: 8px; } }
 
 /* Phones and upright tablets: whoever it is on top, everything else scrolls below, the windows at the bottom. */
 @media (max-width: 1000px) {
+  .binds .cols { grid-template-columns: minmax(0, 1fr); }
+  .nave.nave.codex { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 340px !important; } .codex > .aisle.aisle { display: grid; } .page .codex .closet.closet, .page .codex .leaf-of.leaf-of { padding-bottom: 100px; overflow: auto; }
   html, body { font-size: 17px; }
   .sheet-win { grid-template-rows: auto minmax(0, 1fr); } .page .bar, .map .bar { height: 56px; padding: 0 4px 0 16px; gap: 10px; } .page .bar h2, .map .bar h2 { font-size: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; } .bays { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; gap: 0; padding-top: 6px; background: linear-gradient(transparent, var(--deep) 30%); justify-content: center; } .bay { --w: calc(100vw / 7); max-width: 96px; height: 58px; padding-bottom: 6px; } .bay.on { height: 62px; } .bay::before { inset: 2px 2px 0; } .bay .glyph { width: 24px; height: 24px; } .bay span { font-size: 11.5px; letter-spacing: -.01em; }
   .page .sheet-win:has(.bays) .aisles { padding-bottom: 84px; } .nave { grid-template: 38dvh minmax(0, 1fr) / minmax(0, 1fr) !important; } .dais { grid-area: 1 / 1; } .aisles { grid-area: 2 / 1; display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; overflow: auto; background: var(--glass); box-shadow: inset 0 4px 0 var(--lead); padding: 18px 14px 26px; } .aisle.aisle { display: contents; } .aisle > h3:not(:first-child) { margin-top: 6px; } .foot { bottom: 10px; gap: 6px; } .plaque { font-size: 16px; } .plaque b { font-size: 20px; }
@@ -212,6 +222,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 /* Phones on their side */
 @media (max-height: 560px) { .is-touch .menu { grid-template-columns: repeat(5, 40px); } .is-touch .tracker { position: absolute; right: 190px; top: 0; width: 230px; margin: 0; } .is-touch .bossbar { width: 34vw; } .corner { width: 170px; } .mapbox canvas { width: 116px; height: 116px; } .mapname { width: 126px; font-size: 16px; } .voyage-text { bottom: 62px; } .voyage-bar { bottom: 16px; } .voyage-bar i { height: 32px; } .voyage-text h2 { font-size: 44px; } .voyage-text p { font-size: 17px; } .parley { min-height: 0; bottom: 6px; } .said { font-size: 18px; } .tale-text { bottom: 56px; gap: 4px; } .tale .after { bottom: 10px; } .tale-text h2 { font-size: 44px; } .tale .said { min-height: 2.8em; } .maps .legend { display: none; } }
 @media (max-height: 560px) and (min-width: 700px) and (max-width: 1000px) { .nave.nave.nave { grid-template: minmax(0, 1fr) / minmax(0, 40%) minmax(0, 1fr) !important; } .aisles.aisles { grid-area: 1 / 2; box-shadow: inset 4px 0 0 var(--lead); } .title .aisles { box-shadow: none; background: rgba(5, 17, 20, .8); } .logo { position: static; text-align: left; } .logo h1 { font-size: 46px; } .heroes { max-height: none; } }
+@media (max-height: 560px) and (min-width: 700px) and (max-width: 1000px) { .nave.nave.nave.codex { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 330px !important; } }
 @media (prefers-reduced-motion: reduce) { .banner.in, .unlock, .aisle.in, .voyage-art canvas.in, .tale-art canvas.in, .pin.lead::after, .gala::before, .gala::after, .gala .veil { animation: none; } .btn:active { transform: none; } }
 
 </style>
@@ -1102,8 +1113,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   };
   var FAR = [[2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, -2, 0], [0, 0, 2], [0, 0, -2]];
   function calm(c3) {
-    const lum = ((c3 >> 16 & 255) * 0.3 + (c3 >> 8 & 255) * 0.59 + (c3 & 255) * 0.11) / 255, cap2 = Math.round(15 * (0.1 + 0.55 * (1 - lum))), g5 = c3 >>> 24 & 15;
-    return g5 <= cap2 ? c3 : shade((c3 & 4043309055 | cap2 << 24) >>> 0, 1 - 0.3 * lum);
+    const lum = ((c3 >> 16 & 255) * 0.3 + (c3 >> 8 & 255) * 0.59 + (c3 & 255) * 0.11) / 255, cap3 = Math.round(15 * (0.1 + 0.55 * (1 - lum))), g5 = c3 >>> 24 & 15;
+    return g5 <= cap3 ? c3 : shade((c3 & 4043309055 | cap3 << 24) >>> 0, 1 - 0.3 * lum);
   }
   function grain(c3, x, y, z, e) {
     const glow = c3 >>> 24 & 15, plain3 = (c3 & 1073741823) >>> 0, edge = e > 2 ? 1 : e > 1 ? 0.6 : 0;
@@ -6011,9 +6022,9 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     return (x + (row & 1) * 2 & 3) < 1 ? DEEP : hash3(x >> 1, row, y > 0 ? 1 : 0) < 0.12 ? DEEP : SCALE;
   }
   function link(a, b, ra, rb, tuft, seed) {
-    const o = V2(b - a + 24, 24, 34, 12, 12 - a), cap2 = max2(ra, rb) * 0.72;
-    for (let x = Math.floor(a - cap2); x < b + cap2; x++) {
-      const t = (x + 0.5 - a) / (b - a), r0 = ra + (rb - ra) * Math.min(1, max2(0, t)), over2 = x + 0.5 < a ? (a - x - 0.5) / cap2 : x + 0.5 > b ? (x + 0.5 - b) / cap2 : 0, r = r0 * Math.sqrt(max2(0, 1 - over2 * over2));
+    const o = V2(b - a + 24, 24, 34, 12, 12 - a), cap3 = max2(ra, rb) * 0.72;
+    for (let x = Math.floor(a - cap3); x < b + cap3; x++) {
+      const t = (x + 0.5 - a) / (b - a), r0 = ra + (rb - ra) * Math.min(1, max2(0, t)), over2 = x + 0.5 < a ? (a - x - 0.5) / cap3 : x + 0.5 > b ? (x + 0.5 - b) / cap3 : 0, r = r0 * Math.sqrt(max2(0, 1 - over2 * over2));
       for (let y = -8; y < 8; y++) for (let z = -8; z < 8; z++) if (hypot2(y + 0.5, z + 0.5) <= r) o.set(x, y, z, skin(x, y, z, r0));
     }
     if (tuft) for (let x = a - 1; x < b + 1; x++) {
@@ -7027,7 +7038,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   }
   var SPOTS = [[17, 3, 5, 3.4], [11, 13, 4, 3], [13, -9, 6, 3.2], [2, -17, 4, 3.4], [-4, 16, 6, 3.6], [-15, 7, 6, 3.2], [-15, -8, 5, 3.6], [10, 3, 11, 2.6], [-9, -4, 12, 2.6], [5, 11, 10, 2.2]];
   function shroom(dye, dyeD) {
-    const st2 = v4("#e4d6b4", 2), stD2 = v4("#b8a57c", 2), cap2 = v4("#b8322c", 2), capD = v4("#8a2222", 2), dot = v4("#f4ecd8", 1), gill = v4("#d8c08c", 1), glow = lit2("#ffe08a", 0.7), stem3 = V3(24, 24, 32, 6), hat3 = V3(44, 44, 28, 6), foot = V3(16, 12, 12, 8), arm = V3(10, 10, 14, 12);
+    const st2 = v4("#e4d6b4", 2), stD2 = v4("#b8a57c", 2), cap3 = v4("#b8322c", 2), capD = v4("#8a2222", 2), dot = v4("#f4ecd8", 1), gill = v4("#d8c08c", 1), glow = lit2("#ffe08a", 0.7), stem3 = V3(24, 24, 32, 6), hat3 = V3(44, 44, 28, 6), foot = V3(16, 12, 12, 8), arm = V3(10, 10, 14, 12);
     stem3.cyl(0, 0, -4, 14, 7, 5, (x, y, z) => hash3(x >> 1, y >> 1, z >> 2) < 0.24 ? stD2 : st2);
     stem3.cyl(0, 0, 10, 12, 7.6, 6.4, gill);
     stem3.pair(5, 1, 5, 7, 3, 9, C.dark);
@@ -7039,7 +7050,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     hat3.ell(0, 0, 0, 19, 18, 13, (x, y, z) => {
       if (z < 0) return z > -3 && hypot3(x, y) < 17 ? gill : 0;
       for (const [px, py, pz, r] of SPOTS) if (hypot3(x - px, y - py, z - pz) < r) return dot;
-      return z < 2 ? capD : cap2;
+      return z < 2 ? capD : cap3;
     });
     hat3.box(-6, -5, 11, 6, 5, 13, dye);
     hat3.pair(-5, 5, 6, 4, 9, 12, dye);
@@ -11129,7 +11140,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       const next = RINGS[k + 1] ?? 99, top = RINGS[k] * vox - 0.02, bot = next < c3.rows ? next * vox + 0.02 : Math.max(c3.rows, RINGS[k] + 1) * vox + 0.1;
       let f = -9, b = -9, w2 = 0;
       for (let i = 0; i < 4; i++) {
-        const [q2, s2] = bones[i], cap2 = i & 1 ? c3.knee * vox : 0;
+        const [q2, s2] = bones[i], cap3 = i & 1 ? c3.knee * vox : 0;
         const d0 = -q2[2], d1 = -s2[2], dd = d1 - d0;
         let t0 = 0, t1 = 1;
         if (Math.abs(dd) > 1e-4) {
@@ -11141,7 +11152,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
         const thick = Math.min(0.2, 0.125 * Math.hypot(1, (s2[0] - q2[0]) / (Math.abs(dd) + 1e-3))) + 0.045;
         for (const t of [t0, t1]) {
           const x = q2[0] + (s2[0] - q2[0]) * t, y = Math.abs(q2[1] + (s2[1] - q2[1]) * t);
-          f = Math.max(f, x + thick + cap2);
+          f = Math.max(f, x + thick + cap3);
           b = Math.max(b, thick - x);
           w2 = Math.max(w2, y + (c3.rows < LONG ? 0.225 : 0.165));
         }
@@ -11470,7 +11481,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   function hairdo(h2, l, covered) {
     const s2 = l.hair % HAIR_STYLES, c3 = ink(HAIRS[l.hairColor % HAIRS.length], { vary: 2 }), d = shade(c3, 0.78);
     if (s2 === 0) return;
-    const cap2 = (side2 = 5) => {
+    const cap3 = (side2 = 5) => {
       h2.box(-5, -5, 5, 3, 5, 9, c3);
       h2.box(3, -4, 7, 5, 4, 9, c3);
       h2.box(-5, -5, side2 - 3, -3, 5, 6, c3);
@@ -11485,25 +11496,25 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
     switch (s2) {
       case 1:
-        cap2();
+        cap3();
         h2.box(3, -4, 7, 5, 1, 8, d);
         break;
       case 2:
-        cap2(3);
+        cap3(3);
         h2.box(-5, -5, -5, -3, 5, 7, c3);
         h2.pair(-4, 4, -4, 2, 5, 7, c3);
         h2.tint(-5, -5, -5, -4, 5, -2, d);
         h2.pair(2, 3, 6, 5, 5, 8, c3);
         break;
       case 3:
-        cap2();
+        cap3();
         h2.box(-7, -2, 5, -5, 2, 9, c3);
         h2.box(-8, -2, -3, -6, 2, 7, c3);
         h2.box(-7, -2, 6, -6, 2, 7, C.gold);
         h2.box(-8, -1, -5, -6, 1, -3, d);
         break;
       case 4:
-        cap2(3);
+        cap3(3);
         for (const q2 of [4, -5]) for (let z = 4; z > -5; z--) h2.box(0, q2, z, 3, q2 + 1, z + 1, z % 3 ? c3 : d);
         h2.pair(0, 4, -6, 3, 5, -5, C.gold);
         break;
@@ -11518,7 +11529,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
         h2.box(-6, -5, -2, -3, 5, 4, c3);
         break;
       case 7:
-        cap2();
+        cap3();
         h2.pair(-4, 4, 1, 0, 5, 5, shade(c3, 0.55));
         h2.ell(-4, 0, 10, 2.6, 2.6, 2.6, c3);
         break;
@@ -12126,9 +12137,9 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     for (let y = -r; y < r; y++) for (const x of [-r, r - 1]) if (hash3(y, x, z) < 0.7) v12.box(x, y, z - Math.floor(hash3(x, y, z) * 2) - 1, x + 1, y + 1, z + 1, hash3(y, z, x) < 0.5 ? k : shade(k, 0.82));
     for (let x = -r; x < r; x++) for (const y of [-r, r - 1]) if (hash3(x, y, z) < 0.7) v12.box(x, y, z - Math.floor(hash3(x, z, y) * 2) - 1, x + 1, y + 1, z + 1, hash3(z, x, y) < 0.5 ? k : shade(k, 0.82));
   };
-  var mushroom = (v12, x, y, z, r, cap2, dot, stem3) => {
+  var mushroom = (v12, x, y, z, r, cap3, dot, stem3) => {
     v12.cyl(x, y, z, z + r, r * 0.4, r * 0.4, stem3);
-    v12.ell(x, y, z + r, r, r, r * 0.8, (X, Y2, Z) => Z < z + r ? 0 : hash3(X, Y2, Z) < 0.2 ? dot : cap2);
+    v12.ell(x, y, z + r, r, r, r * 0.8, (X, Y2, Z) => Z < z + r ? 0 : hash3(X, Y2, Z) < 0.2 ? dot : cap3);
   };
   var GLASS = ["#d8344a", "#2f6fd8", "#e8b02a", "#2fa86a", "#8a48c8"].map((h2) => ink(h2, { glow: 0.25, vary: 1 }));
   var pane = (a, b, z) => (a % 3 + 3) % 3 === 0 || (z % 4 + 4) % 4 === 0 ? C.black : GLASS[Math.floor(hash3(Math.floor(a / 3) + b * 7, Math.floor(z / 4), 5) * 5)];
@@ -15019,7 +15030,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   }
   var PRISM = [[ink("#2f9cc0", { glow: 0.1 }), ink("#74dcf0", { glow: 0.34 })], [ink("#9040b8", { glow: 0.1 }), ink("#d088f0", { glow: 0.34 })], [ink("#3a56b8", { glow: 0.1 }), ink("#7a9cf4", { glow: 0.34 })], [ink("#b84888", { glow: 0.1 }), ink("#f08cc0", { glow: 0.34 })]];
   function toadstool(v12) {
-    const [cap2, capD, dot, gill] = [[V6("#2f7a86", 2), V6("#225a68", 2), teal, tealD], [V6("#a84a34", 2), V6("#803228", 2), V6("#ecd8b4", 1), ink("#e8a05a", { glow: 0.35 })], [V6("#6c4a94", 2), V6("#4e3472", 2), ink("#e08aff", { glow: 0.8 }), ink("#9a4ad0", { glow: 0.5 })]][v12 % 3];
+    const [cap3, capD, dot, gill] = [[V6("#2f7a86", 2), V6("#225a68", 2), teal, tealD], [V6("#a84a34", 2), V6("#803228", 2), V6("#ecd8b4", 1), ink("#e8a05a", { glow: 0.35 })], [V6("#6c4a94", 2), V6("#4e3472", 2), ink("#e08aff", { glow: 0.8 }), ink("#9a4ad0", { glow: 0.5 })]][v12 % 3];
     return G3(56, 56, 70, (g5) => {
       const one3 = (x, y, H2, r, s2) => {
         const lx = x + (R2(s2, 1) - 0.5) * 7, ly = y + (R2(s2, 2) - 0.5) * 7;
@@ -15027,7 +15038,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
         g5.seg(x + 1, y + 1, 0, lx + 1, ly + 1, H2 * 0.8, 0.8, 0.5, stemD);
         g5.cyl(lx, ly, H2 * 0.62, H2 * 0.62 + 2, r * 0.42, r * 0.26, stem);
         g5.cyl(lx, ly, H2 - 2, H2, r * 0.6, r * 0.86, gill);
-        g5.ell(lx, ly, H2, r, r, r * 0.62, (a, b, c3) => c3 < H2 - 0.5 ? 0 : hash3(a >> 1, b >> 1, (c3 >> 1) + s2) < 0.06 && c3 > H2 + 1 ? dot : c3 < H2 + 1.5 ? capD : hash3(a, b, c3) < 0.25 ? capD : cap2);
+        g5.ell(lx, ly, H2, r, r, r * 0.62, (a, b, c3) => c3 < H2 - 0.5 ? 0 : hash3(a >> 1, b >> 1, (c3 >> 1) + s2) < 0.06 && c3 > H2 + 1 ? dot : c3 < H2 + 1.5 ? capD : hash3(a, b, c3) < 0.25 ? capD : cap3);
         for (let i = 0; i < 6; i++) {
           const a = i * 1.05 + s2;
           g5.box(Math.round(lx + Math.cos(a) * r * 0.8), Math.round(ly + Math.sin(a) * r * 0.8), Math.round(H2 - 4 - R2(i, s2) * 6), Math.round(lx + Math.cos(a) * r * 0.8) + 1, Math.round(ly + Math.sin(a) * r * 0.8) + 1, H2 - 1, gill);
@@ -16947,11 +16958,11 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
   });
   var colonne = (v12) => G6(40, 40, 62, (g5) => {
-    const one3 = (x, y, H2, whole2) => {
+    const one3 = (x, y, H2, whole3) => {
       g5.box(x - 7, y - 7, -1, x + 7, y + 7, 3, marbleD);
       g5.box(x - 6, y - 6, 3, x + 6, y + 6, 5, marbleL);
-      g5.cyl(x, y, 5, H2, 4.8, 4.3, (a, b, z) => !whole2 && z > H2 - 5 && hash3(a >> 1, b >> 1, 3) < (z - H2 + 5) * 0.2 ? 0 : Math.round(Math.atan2(b - y, a - x) * 5) & 1 ? marble : marbleD);
-      if (whole2) {
+      g5.cyl(x, y, 5, H2, 4.8, 4.3, (a, b, z) => !whole3 && z > H2 - 5 && hash3(a >> 1, b >> 1, 3) < (z - H2 + 5) * 0.2 ? 0 : Math.round(Math.atan2(b - y, a - x) * 5) & 1 ? marble : marbleD);
+      if (whole3) {
         g5.box(x - 6, y - 6, H2, x + 6, y + 6, H2 + 2, gold2);
         g5.box(x - 7, y - 7, H2 + 2, x + 7, y + 7, H2 + 5, marbleL);
       }
@@ -17153,7 +17164,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   var deep2 = V10("#2c2a4a", 2);
   var deepD2 = V10("#201e38", 2);
   function chapeau(g5) {
-    const cap2 = (x, y, z, r, a, b, s2) => {
+    const cap3 = (x, y, z, r, a, b, s2) => {
       g5.cyl(x, y, z - 3, z, r * 0.5, r * 0.9, tealD2);
       for (let k = 0; k < 28; k++) {
         const q2 = k / 28 * TAU;
@@ -17177,13 +17188,13 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       g5.seg(-4 + Math.cos(q2) * 10.5, -4 + Math.sin(q2) * 10.5, z, -5 + Math.cos(q2) * 9.8, -5 + Math.sin(q2) * 9.8, z + 9, 0.6, 0.6, stemD2);
     }
     g5.cyl(-6, -6, 46, 49, 15, 10, stemD2);
-    cap2(-7, -7, 68, 38, red3, redD2, 1);
+    cap3(-7, -7, 68, 38, red3, redD2, 1);
     g5.seg(22, -14, -1, 25, -17, 36, 6, 4.4, stem2);
-    cap2(25, -17, 37, 18, blu, bluD, 5);
+    cap3(25, -17, 37, 18, blu, bluD, 5);
     g5.seg(-14, 24, -1, -17, 27, 28, 5.4, 4, stem2);
-    cap2(-17, 27, 29, 16, vio, vioD, 9);
+    cap3(-17, 27, 29, 16, vio, vioD, 9);
     g5.seg(16, 16, -1, 17, 17, 12, 3, 2.4, stem2);
-    cap2(17, 17, 13, 9, red3, redD2, 13);
+    cap3(17, 17, 13, 9, red3, redD2, 13);
     g5.box(6, -8, 0, 8, 2, 13, beam2);
     for (let y = -7; y < 1; y++) for (let z = 0; z < 12; z++) if (Math.hypot(y + 3, Math.max(0, z - 8)) < 4) g5.box(7, y, z, 9, y + 1, z + 1, V10("#7a4a2a"));
     g5.box(9, -1, 5, 10, 0, 6, C.gold);
@@ -18849,7 +18860,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     g5.box(20, 12, 13, 29, 21, 16, wood);
   }
   function toadhouse(g5) {
-    const s2 = { ...REED, straw: false }, st2 = V7("#d8ceae", 2), stD2 = V7("#b0a684", 2), cap2 = V7("#8a3f34", 2), capD = V7("#6b2e2a", 2), X = -2, Y2 = -2;
+    const s2 = { ...REED, straw: false }, st2 = V7("#d8ceae", 2), stD2 = V7("#b0a684", 2), cap3 = V7("#8a3f34", 2), capD = V7("#6b2e2a", 2), X = -2, Y2 = -2;
     for (let z = -1; z < 54; z++) {
       const q2 = 20 + Math.max(0, 14 - z) * 0.75 + Math.max(0, z - 40) * 0.3;
       g5.cyl(X, Y2, z, z + 1, q2, q2, (x, y) => Math.sin(Math.atan2(y - Y2, x - X) * 17 + z * 0.02) > 0.82 ? stD2 : st2);
@@ -18862,7 +18873,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     g5.ell(X, Y2, 52, 37, 37, 28, (x, y, z) => {
       if (z < 52) return 0;
       const i = Math.round((x - X) / 13), j = Math.round((y - Y2) / 13), e = Math.hypot(x - X - i * 13 - (R3(i, j) - 0.5) * 6, y - Y2 - j * 13 - (R3(j, i) - 0.5) * 6);
-      return e < 2 + R3(i, j, 4) * 2.4 ? V7("#f2ead2", 1) : z < 55 || R3(x >> 1, y >> 1, z >> 1) < 0.25 ? capD : cap2;
+      return e < 2 + R3(i, j, 4) * 2.4 ? V7("#f2ead2", 1) : z < 55 || R3(x >> 1, y >> 1, z >> 1) < 0.25 ? capD : cap3;
     });
     const F = front(g5, 23);
     door(F, -2, 7, 24, s2, true, V7("#3a7a6a"));
@@ -24056,12 +24067,12 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       height: 2,
       build: { shoulder: 0.32 },
       paint(p2, v12) {
-        const cap2 = ink(["#2f7a86", "#a84a34", "#6c4a94"][v12], { vary: 2 }), cd = shade(cap2, 0.7), s2 = ink("#cfc4a2", { vary: 2 }), d = shade(s2, 0.72), m5 = ink("#4f7a3c", { vary: 3 }), g5 = [C.soul, C.amber, C.violet][v12];
+        const cap3 = ink(["#2f7a86", "#a84a34", "#6c4a94"][v12], { vary: 2 }), cd = shade(cap3, 0.7), s2 = ink("#cfc4a2", { vary: 2 }), d = shade(s2, 0.72), m5 = ink("#4f7a3c", { vary: 3 }), g5 = [C.soul, C.amber, C.violet][v12];
         p2.torso.cyl(0, 0, -1, 10, 5.4, 4, (x, y, z) => z % 4 === 1 && hash3(x, y, z) < 0.6 ? d : s2);
         p2.torso.pair(4, 0, 3, 6, 2, 5, g5);
         p2.torso.box(-6, -3, 2, -4, 3, 9, m5);
         limbs(p2, s2, d, m5, d, d, m5);
-        p2.upL.ell(0, 1, 1, 3.6, 3.6, 2.4, (_x, _y, z) => z < 0 ? 0 : cap2);
+        p2.upL.ell(0, 1, 1, 3.6, 3.6, 2.4, (_x, _y, z) => z < 0 ? 0 : cap3);
         p2.loL.box(-3, -3, -5, 3, 3, -3, m5);
         p2.pelvis.box(-4, -5, -3, 4, 5, 2, m5);
         ragged(p2.skirt, 4, 5, 0, 7, m5, v12 + 5);
@@ -24070,7 +24081,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
         p2.head.pair(4, 1, 1, 5, 2, 3, g5);
         p2.head.box(4, -1, -1, 5, 1, 0, C.dark);
         p2.head.cyl(0, 0, 4, 5, 6, 8.6, ink("#58d0b8", { glow: 0.4 }));
-        p2.head.ell(0, 0, 5, 9.4, 9.4, 6.4, (x, y, z) => z < 5 ? 0 : hash3(x >> 1, y >> 1, z >> 1) < 0.16 ? g5 : z < 6 || hash3(x, y, z) < 0.25 ? cd : cap2);
+        p2.head.ell(0, 0, 5, 9.4, 9.4, 6.4, (x, y, z) => z < 5 ? 0 : hash3(x >> 1, y >> 1, z >> 1) < 0.16 ? g5 : z < 6 || hash3(x, y, z) < 0.25 ? cd : cap3);
         for (let i = 0; i < 5; i++) {
           const a = i * 1.26, x = Math.round(Math.cos(a) * 7), y = Math.round(Math.sin(a) * 7);
           p2.head.box(x, y, 1 - i % 3, x + 1, y + 1, 4, m5);
@@ -26587,6 +26598,25 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   var NIL = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
   var RIM = [{ x: -1.5, y: 1.2, z: 1.6, r: 4.5, color: [0.55, 0.7, 1], power: 0.5 }];
   var GIRTH2 = { dragon: 2, mere: 1.2, colosse: 1.25, roirat: 1.45, rat: 2, gelee: 1.35, crabe: 1.75, spider: 1.6, hound: 1.45, murene: 1.9, chauve: 1.7, pendule: 1.5, meduse: 1.2, archonte: 1.3, comtesse: 1.3, aude: 1.35 };
+  function whole(take) {
+    for (let far = 1; ; far *= 1.4) {
+      const c3 = take(far), { width: W3, height: H2 } = c3, d = new Uint32Array(c3.getContext("2d").getImageData(0, 0, W3, H2).data.buffer);
+      let x0 = W3, x1 = -1, y0 = H2, y1 = -1;
+      for (let y = 0, i = 0; y < H2; y++) for (let x = 0; x < W3; x++, i++) if (d[i] >>> 24 > 24) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        y1 = y;
+      }
+      if (x1 < 0) return c3;
+      if (far < 2.5 && (!x0 || !y0 || x1 === W3 - 1 || y1 === H2 - 1)) continue;
+      const w2 = x1 - x0 + 1, t = y1 - y0 + 1, o = document.createElement("canvas");
+      o.width = w2;
+      o.height = t;
+      o.getContext("2d").drawImage(c3, -x0, -y0);
+      return o;
+    }
+  }
   var AssetFactory = class {
     constructor(gfx) {
       this.gfx = gfx;
@@ -26858,6 +26888,10 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     portrait(look) {
       return this.pic(`p:${lookKey(look)}`, () => this.lend([`h:${lookKey(look)}`], () => this.shoot(this.hero(look, { weapon: null, shield: null, mount: null }), { w: 64, h: 64, angle: 0.62, height: 0.92, at: 1.62 })));
     }
+    /** From head to foot, on a clear background; painted anew each time. */
+    figure(look, w2, h2, far = 1) {
+      return this.lend([`h:${lookKey(look)}`], () => this.shoot(this.hero(look, { weapon: null, shield: null, mount: null }), { w: w2, h: h2, angle: 0.5, height: 2.9 * far, at: 1.15 }));
+    }
     npcPortrait(look) {
       return this.pic(`np:${look}`, () => {
         const m5 = this.npc(look);
@@ -26912,8 +26946,12 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
     mountIcon(id, dye) {
       return this.pic(`im:${id}:${dye}`, () => {
-        const p2 = this.mount(id, dye);
-        return this.shoot(p2, { w: 72, h: 72, angle: 0.06, height: p2.art.height * 0.98, at: p2.art.height * 0.38 });
+        const p2 = this.mount(id, dye), H2 = p2.art.height, c3 = whole((far) => this.shoot(p2, { w: 130, h: 100, angle: 0.06, height: H2 * 1.1 * far, at: H2 * 0.42 })), o = document.createElement("canvas"), k = Math.min(1.1, 140 / Math.max(c3.width, c3.height)), w2 = c3.width * k, t = c3.height * k;
+        o.width = o.height = 144;
+        const g5 = o.getContext("2d");
+        g5.imageSmoothingQuality = "high";
+        g5.drawImage(c3, (144 - w2) / 2, (144 - t) / 2, w2, t);
+        return o;
       });
     }
     modelIcon(key, paint2, size, zoom, angle = 0.6) {
@@ -30338,38 +30376,222 @@ void main(){
     }
   };
 
-  // src/engine/Input.ts
-  var BY_CODE = {
-    Space: "dash",
-    Digit1: "attack",
-    Digit2: "s1",
-    Digit3: "s2",
-    Digit4: "s3",
-    Digit5: "s4",
-    Digit6: "flask",
-    KeyE: "s2",
-    KeyR: "s3",
-    KeyT: "s4",
-    KeyQ: "flask",
-    KeyF: "interact",
-    Escape: "pause",
-    Tab: "inventory",
-    Enter: "chat",
-    NumpadEnter: "chat"
+  // src/engine/Keymap.ts
+  var USUAL = {
+    attack: ["Mouse0", "Digit1"],
+    s1: ["Mouse2", "Digit2"],
+    s2: ["KeyE", "Digit3"],
+    s3: ["KeyR", "Digit4"],
+    s4: ["KeyT", "Digit5"],
+    dash: ["Space", ""],
+    flask: ["KeyQ", "Digit6"],
+    mount: ["=v", ""],
+    interact: ["KeyF", ""],
+    inventory: ["=i", "Tab"],
+    wardrobe: ["=h", ""],
+    stables: ["=g", ""],
+    talents: ["=k", ""],
+    journal: ["=j", ""],
+    codex: ["=c", ""],
+    beasts: ["=b", ""],
+    map: ["=m", ""],
+    portal: ["=p", ""],
+    gestures: ["=x", ""],
+    party: ["=o", ""],
+    chat: ["Enter", ""],
+    mute: ["=n", ""]
   };
-  var BY_KEY = { v: "mount", i: "inventory", m: "map", c: "codex", b: "beasts", j: "journal", k: "talents", p: "portal", n: "mute", h: "wardrobe", g: "stables", x: "gestures", o: "party" };
+  var BOUND = Object.keys(USUAL);
+  var WALK = ["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
+  var NAMES = {
+    Mouse0: ["Clic gauche", "Clic"],
+    Mouse1: ["Clic molette", "Molette"],
+    Mouse2: ["Clic droit", "Clic D"],
+    Space: ["Espace"],
+    Enter: ["Entrée"],
+    NumpadEnter: ["Pavé Entrée", "Entrée"],
+    Tab: ["Tab"],
+    Backspace: ["Retour"],
+    CapsLock: ["Verr. maj", "Verr."],
+    ShiftLeft: ["Maj"],
+    ShiftRight: ["Maj droite", "Maj D"],
+    ControlLeft: ["Ctrl"],
+    ControlRight: ["Ctrl droite", "Ctrl D"],
+    Insert: ["Inser"],
+    Home: ["Début"],
+    End: ["Fin"],
+    PageUp: ["Page haut", "Pg haut"],
+    PageDown: ["Page bas", "Pg bas"],
+    Pause: ["Pause"],
+    ScrollLock: ["Arrêt défil", "Défil"],
+    NumLock: ["Verr. num", "Num"],
+    NumpadAdd: ["Pavé +"],
+    NumpadSubtract: ["Pavé -"],
+    NumpadMultiply: ["Pavé *"],
+    NumpadDivide: ["Pavé /"],
+    NumpadDecimal: ["Pavé ."],
+    ArrowUp: ["Flèche haut"],
+    ArrowDown: ["Flèche bas"],
+    ArrowLeft: ["Flèche gauche"],
+    ArrowRight: ["Flèche droite"]
+  };
+  var FRENCH = { KeyQ: "A", KeyA: "Q", KeyW: "Z", KeyZ: "W", Semicolon: "M", KeyM: ",", Comma: ";", Period: ":", Slash: "!", Quote: "Ù", BracketLeft: "^", BracketRight: "$", Backslash: "*", Minus: ")", Equal: "=", Backquote: "²", IntlBackslash: "<" };
+  var clean = (t) => typeof t === "string" && /^(=.|[A-Za-z][A-Za-z0-9]{0,24})$/u.test(t) && !WALK.includes(t) && t !== "Escape" ? t : "";
+  var Keymap = class {
+    own = {};
+    live = { ...USUAL };
+    at = /* @__PURE__ */ new Map();
+    layout = null;
+    seen = /* @__PURE__ */ new Map();
+    /** Names or places have changed: whatever shows them should be written again. */
+    onChange = () => {
+    };
+    constructor() {
+      this.build();
+      const K3 = navigator.keyboard;
+      try {
+        void K3?.getLayoutMap?.().then((m5) => {
+          if (m5.size) {
+            this.layout = m5;
+            this.onChange();
+          }
+        }, () => {
+        });
+      } catch {
+      }
+    }
+    load(own) {
+      this.own = {};
+      for (const a of BOUND) {
+        const p2 = own?.[a];
+        if (Array.isArray(p2)) this.own[a] = [clean(p2[0]), clean(p2[1])];
+      }
+      this.build();
+      this.onChange();
+    }
+    /** Only what differs from the usual places. */
+    get save() {
+      return this.own;
+    }
+    get changed() {
+      return Object.keys(this.own).length > 0;
+    }
+    /** What the player chose goes first; the usual places take what is left. */
+    build() {
+      this.at.clear();
+      const take = (a, p2) => {
+        this.live[a] = p2.map((t) => {
+          if (!t || this.at.has(t)) return "";
+          this.at.set(t, a);
+          return t;
+        });
+      };
+      for (const a of BOUND) if (this.own[a]) take(a, this.own[a]);
+      for (const a of BOUND) if (!this.own[a]) take(a, USUAL[a]);
+    }
+    find(e) {
+      if (e.code === "Escape") return "pause";
+      this.learn(e);
+      return this.at.get(e.code) ?? this.at.get(`=${e.key.toLowerCase()}`) ?? (e.code === "NumpadEnter" ? this.at.get("Enter") : void 0);
+    }
+    /** Keys tell their own name as they are pressed. */
+    learn(e) {
+      if (!this.layout && e.key.length === 1) this.seen.set(e.code, e.key.toUpperCase());
+    }
+    button(n) {
+      return this.at.get(`Mouse${n}`);
+    }
+    has(token) {
+      return this.at.has(token);
+    }
+    pair(a) {
+      return this.live[a];
+    }
+    /** Why a key cannot be given away, or nothing when it can. */
+    refuse(e) {
+      this.learn(e);
+      if (WALK.includes(e.code)) return `${this.name(e.code)} sert à se déplacer. Choisissez une autre touche.`;
+      if (/^(Alt|Meta|OS|ContextMenu)/.test(e.code) || e.key === "AltGraph") return "Cette touche est réservée à Windows. Choisissez-en une autre.";
+      if (e.code === "F11") return "F11 sert au plein écran. Choisissez une autre touche.";
+      return clean(e.code) ? "" : "Cette touche n’est pas reconnue. Choisissez-en une autre.";
+    }
+    /** Puts a key or a button in one of an action's two places. Whoever had it takes what was there before, so that nothing is lost on the way. */
+    put(a, slot, e) {
+      const old = this.live[a][slot], now = Object.fromEntries(BOUND.map((b) => [b, [...this.live[b]]]));
+      let from = null;
+      for (const b of BOUND) for (const i of [0, 1]) {
+        const t = now[b][i];
+        if (!t || t !== e.code && t !== `=${e.key.toLowerCase()}` || b === a && i === slot) continue;
+        now[b][i] = old;
+        if (b !== a) from = b;
+      }
+      now[a][slot] = e.code;
+      this.keep(now);
+      return { from, gave: old };
+    }
+    clear(a, slot) {
+      const now = { ...this.live, [a]: this.live[a].map((t, i) => i === slot ? "" : t) };
+      this.keep(now);
+    }
+    reset() {
+      this.load({});
+    }
+    keep(now) {
+      const own = {};
+      for (const a of BOUND) if (now[a].join() !== USUAL[a].join()) own[a] = now[a];
+      this.load(own);
+    }
+    /** What is printed on a key, or the French name of a button. */
+    name(token, short = false) {
+      if (!token) return "";
+      const N5 = NAMES[token];
+      if (N5) return short && N5[1] || N5[0];
+      if (token[0] === "=") return token.slice(1).toUpperCase();
+      const m5 = /^(Mouse|Digit|Numpad)(\d+)$/.exec(token);
+      if (m5) return m5[1] === "Mouse" ? `${short ? "Btn" : "Bouton"} ${+m5[2] + 1}` : m5[1] === "Digit" ? m5[2] : `Pavé ${m5[2]}`;
+      const l = this.layout?.get(token) ?? this.seen.get(token);
+      return (l && l.trim() ? l : FRENCH[token] ?? token.replace(/^Key/, "")).toUpperCase();
+    }
+    /** The first shortcut of an action, as shown on screen. Empty when it has none. */
+    of(a, short = false) {
+      if (a === "pause") return short ? "Éch" : "Échap";
+      const [p2, q2] = this.live[a];
+      return this.name(p2 || q2, short);
+    }
+    /** The same in a sentence: “touche E”, “clic droit”, “bouton 4 de la souris”. */
+    how(a) {
+      const [p2, q2] = this.live[a], t = p2 || q2, n = this.name(t);
+      return !t ? "" : /^Mouse[012]$/.test(t) ? n.toLowerCase() : t.startsWith("Mouse") ? `${n.toLowerCase()} de la souris` : `touche ${n}`;
+    }
+  };
+  var keymap = new Keymap();
+  var cap = (s2) => s2.charAt(0).toUpperCase() + s2.slice(1);
+  var keyed = (a, text) => {
+    const k = keymap.how(a);
+    return k ? `${cap(k)} : ${text}` : cap(text);
+  };
+  var byKey = (a) => {
+    const k = keymap.how(a);
+    return k ? `, ${k}` : "";
+  };
+  var inKey = (a) => {
+    const k = keymap.of(a);
+    return k ? ` (${k})` : "";
+  };
+
+  // src/engine/Input.ts
   var PANELS = ["pause", "inventory", "map", "beasts", "journal", "talents", "wardrobe", "stables", "codex", "mute", "party"];
   var ZOOM = { PageUp: 1, PageDown: -1, NumpadAdd: 1, NumpadSubtract: -1 };
-  var find = (e) => BY_CODE[e.code] ?? BY_KEY[e.key.toLowerCase()];
+  var OWN = ["Tab", "Space", "Enter", "NumpadEnter"];
   var BUFFER_MS = 320;
   var Input = class {
     constructor(el) {
       this.el = el;
       addEventListener("keydown", (e) => {
         if (e.target instanceof HTMLInputElement) return;
-        const a = find(e);
-        if (this.blocked && (e.code === "Tab" || !a || !PANELS.includes(a))) return;
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const a = this.map.find(e);
+        if (this.blocked && (OWN.includes(e.code) || !a || !PANELS.includes(a))) return;
+        if (e.metaKey || e.altKey || e.ctrlKey && !this.map.has("ControlLeft") && !this.map.has("ControlRight")) return;
         const z = ZOOM[e.code];
         if (z && !a) {
           e.preventDefault();
@@ -30383,7 +30605,7 @@ void main(){
       });
       addEventListener("keyup", (e) => {
         this.keys.delete(e.code);
-        const a = find(e);
+        const a = this.map.find(e);
         if (a) this.held.delete(a);
       });
       addEventListener("blur", () => {
@@ -30412,6 +30634,7 @@ void main(){
       }, { capture: true });
       el.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "touch") {
+          e.preventDefault();
           this.point(e);
           if (!this.blocked && this.onClick()) return;
           if (this.stickId < 0) {
@@ -30420,24 +30643,31 @@ void main(){
             this.stickY = e.clientY;
             this.stick.active = true;
           }
-          return;
         }
-        e.preventDefault();
-        document.activeElement?.blur();
-        this.point(e);
-        if (e.button === 0) {
-          if (!this.blocked && this.onClick()) return;
-          this.press("attack");
-        } else if (e.button === 2) this.press("s1");
+      });
+      addEventListener("mousedown", (e) => {
+        const here = e.target === el, a = this.map.button(e.button);
+        if (here) {
+          e.preventDefault();
+          document.activeElement?.blur();
+          this.point(e);
+        } else if (e.button === 0 || e.button === 2) return;
+        if (this.blocked ? !a || !PANELS.includes(a) : here && e.button === 0 && this.onClick()) return;
+        if (a) {
+          e.preventDefault();
+          this.press(a);
+        }
+      });
+      addEventListener("mouseup", (e) => {
+        if (e.button > 2) e.preventDefault();
+        const a = this.map.button(e.button);
+        if (a) this.held.delete(a);
       });
       const up2 = (e) => {
         if (e.pointerId === this.stickId) {
           this.stickId = -1;
           this.stick = { x: 0, y: 0, active: false };
         }
-        if (e.pointerType === "touch") return;
-        if (e.button === 0) this.held.delete("attack");
-        else if (e.button === 2) this.held.delete("s1");
       };
       addEventListener("pointerup", up2);
       addEventListener("pointercancel", up2);
@@ -30466,6 +30696,8 @@ void main(){
     stickId = -1;
     stickX = 0;
     stickY = 0;
+    /** Movement is read by physical key (KeyW/A/S/D): the same four are ZQSD on AZERTY and WASD on QWERTY. Everything else is the player's to place. */
+    map = keymap;
     point(e) {
       const r = this.el.getBoundingClientRect();
       this.mx = e.clientX - r.left;
@@ -31660,7 +31892,7 @@ void main(){
   var rifts = (need) => ({ what: `Refermer ${need} failles dans les temps`, need, of: (s2) => s2.tally.rifts ?? 0 });
   var depth = (tier) => ({ what: `Refermer une faille de palier ${tier} dans les temps`, need: tier, of: (s2) => s2.rift - 1 });
   var level2 = (need) => ({ what: `Atteindre le niveau ${need}`, need, of: (s2) => s2.level });
-  var clean = (need) => ({ what: need > 1 ? `Abattre ${need} grands boss sans être touché` : "Abattre un grand boss sans être touché", need, of: (s2) => s2.tally.clean ?? 0 });
+  var clean2 = (need) => ({ what: need > 1 ? `Abattre ${need} grands boss sans être touché` : "Abattre un grand boss sans être touché", need, of: (s2) => s2.tally.clean ?? 0 });
   var champs = (need) => ({ what: `Tuer ${need} champions`, need, of: (s2) => s2.tally.champs ?? 0 });
   var named = (need) => ({ what: `Tuer ${need} monstres nommés`, need, of: (s2) => s2.tally.named ?? 0 });
   var chests = (need) => ({ what: `Ouvrir ${need} coffres`, need, of: (s2) => s2.tally.chests ?? 0 });
@@ -31685,7 +31917,7 @@ void main(){
     tortoise: rare(candles(30)),
     bear: rare(champs(30)),
     broom: rare(cat2(4)),
-    unicorn: rare(clean(1)),
+    unicorn: rare(clean2(1)),
     spectral: rare(slay("wraith", 120)),
     carpet: rare(stones(30)),
     golem: rare(slay("golem", 80)),
@@ -31720,14 +31952,14 @@ void main(){
     manticore: epic(trials(12, 3, "Cauchemar")),
     pegasus: epic(rifts(40)),
     lion: epic(slay("golem", 250), beat2("oeil", 15)),
-    cygne: epic(clean(5), slay("harpie", 200)),
+    cygne: epic(clean2(5), slay("harpie", 200)),
     // The great ones.
     nightwyrm: legend(giants(4, "Abîme")),
     frostwyrm: legend(rifts(100)),
     wyrm: legend(level2(80), giants(3, "Cauchemar")),
     bonedragon: legend(beat2("dragon", 40), tamed("dragon")),
     dragon: legend(level2(100), depth(20), feats(15)),
-    phoenix: legend(clean(10)),
+    phoenix: legend(clean2(10)),
     serpent: legend(rifts(50)),
     whale: legend(slaughter(1e4))
   };
@@ -34288,31 +34520,31 @@ void main(){
 
   // src/game/data/feats.ts
   var SECRET = { text: "#a8ffd2", glow: "#4dffb0" };
-  var whole = (s2) => PIECES.map((p2) => pieceLook(s2, p2));
+  var whole2 = (s2) => PIECES.map((p2) => pieceLook(s2, p2));
   var sum = (o) => Object.values(o).reduce((a, b) => a + (b ?? 0), 0);
   var trials2 = (s2, rank, among) => Object.entries(s2.trials).filter(([k, r]) => (r ?? -1) >= rank && (!among || among.includes(k))).length;
-  var mastery = (id, name, cls, who, set) => ({ id, name, cls, what: `Avec ${who}, vaincre les huit grands boss à l’arbre, en Difficile ou plus.`, need: BOSS_IDS.length, gives: whole(set), of: (s2) => trials2(s2, 2, BOSS_IDS) });
+  var mastery = (id, name, cls, who, set) => ({ id, name, cls, what: `Avec ${who}, vaincre les huit grands boss à l’arbre, en Difficile ou plus.`, need: BOSS_IDS.length, gives: whole2(set), of: (s2) => trials2(s2, 2, BOSS_IDS) });
   var FEATS = [
     { id: "chaste", name: "Cinq îles", what: "Ouvrir cinq coffres posés sur des îles.", need: 5, gives: ["espadon"], of: (s2) => s2.tally.isles ?? 0 },
     { id: "bornes", name: "Allumeur de bornes", what: "Éveiller vingt bornes dans les régions sauvages.", need: 20, gives: ["lampadaire"], of: (s2) => Object.values(s2.stones).reduce((a, b) => a + (b?.length ?? 0), 0) },
     { id: "bal", name: "Le dernier bal", what: "Tuer mille ennemis avec un même héros.", need: 1e3, gives: ["luth"], of: (s2) => sum(s2.kills) },
     { id: "clef", name: "Bourgeois d’honneur", what: "Rendre vingt-cinq quêtes avec un même héros. Chaque acte de la quête principale compte pour une.", need: 25, gives: ["clef-ville"], of: (s2) => Object.values(s2.quests).filter((q2) => q2.state === "closed").length + (STORY[s2.story.at]?.act ?? ACTS.length + 1) - 1 },
     { id: "cauchemar", name: "Cinq nuits blanches", what: "Gagner cinq épreuves de l’arbre contre des créatures différentes, en Cauchemar ou plus.", need: 5, gives: ["croissant-lune"], of: (s2) => trials2(s2, 3) },
-    { id: "intact", name: "Intouchable", what: "Abattre un grand boss sans être touché une seule fois, dans son antre ou à l’arbre en Normale ou plus.", need: 1, gives: whole("drap-fantome"), of: (s2) => s2.tally.clean ?? 0 },
-    { id: "chasse", name: "Tableau de chasse", what: "Tuer cinq fois chaque créature du bestiaire, et une fois chaque grand boss.", need: BEAST_IDS.length + BOSS_IDS.length, gives: whole("grand-veneur"), of: (s2) => BEAST_IDS.filter((b) => (s2.kills[b] ?? 0) >= 5).length + BOSS_IDS.filter((b) => (s2.kills[b] ?? 0) >= 1).length },
-    { id: "failles", name: "Au bout du trou", what: "Refermer une faille de palier 10 dans les temps.", need: 10, gives: whole("arpenteur-failles"), of: (s2) => s2.rift - 1 },
-    { id: "sacre", name: "Le trésor de la couronne", what: "Réunir 120 apparences dans votre garde-robe.", need: 120, gives: whole("sacre"), all: (d) => d.looks.length },
-    { id: "haras", name: "Grand haras", what: "Réunir douze montures dans vos écuries.", need: 12, gives: whole("cavalier-nuages"), all: (d) => d.mounts.length },
-    { id: "chat", name: "À quatre pattes", what: "Caresser Mimine dans cinq cachettes différentes de Haute-Cloche.", need: 5, gives: whole("costume-mimine"), all: (d) => d.purrs.length },
-    { id: "chope", name: "Pilier de comptoir", what: "Boire vingt-cinq chopes à La Chope Percée avec un même héros.", need: 25, gives: whole("roi-chope"), of: (s2) => s2.tally.pints ?? 0 },
-    { id: "cierges", name: "Marchand de lumière", what: "Allumer vingt cierges à la cathédrale avec un même héros.", need: 20, gives: whole("vitrail"), of: (s2) => s2.tally.candles ?? 0 },
+    { id: "intact", name: "Intouchable", what: "Abattre un grand boss sans être touché une seule fois, dans son antre ou à l’arbre en Normale ou plus.", need: 1, gives: whole2("drap-fantome"), of: (s2) => s2.tally.clean ?? 0 },
+    { id: "chasse", name: "Tableau de chasse", what: "Tuer cinq fois chaque créature du bestiaire, et une fois chaque grand boss.", need: BEAST_IDS.length + BOSS_IDS.length, gives: whole2("grand-veneur"), of: (s2) => BEAST_IDS.filter((b) => (s2.kills[b] ?? 0) >= 5).length + BOSS_IDS.filter((b) => (s2.kills[b] ?? 0) >= 1).length },
+    { id: "failles", name: "Au bout du trou", what: "Refermer une faille de palier 10 dans les temps.", need: 10, gives: whole2("arpenteur-failles"), of: (s2) => s2.rift - 1 },
+    { id: "sacre", name: "Le trésor de la couronne", what: "Réunir 120 apparences dans votre garde-robe.", need: 120, gives: whole2("sacre"), all: (d) => d.looks.length },
+    { id: "haras", name: "Grand haras", what: "Réunir douze montures dans vos écuries.", need: 12, gives: whole2("cavalier-nuages"), all: (d) => d.mounts.length },
+    { id: "chat", name: "À quatre pattes", what: "Caresser Mimine dans cinq cachettes différentes de Haute-Cloche.", need: 5, gives: whole2("costume-mimine"), all: (d) => d.purrs.length },
+    { id: "chope", name: "Pilier de comptoir", what: "Boire vingt-cinq chopes à La Chope Percée avec un même héros.", need: 25, gives: whole2("roi-chope"), of: (s2) => s2.tally.pints ?? 0 },
+    { id: "cierges", name: "Marchand de lumière", what: "Allumer vingt cierges à la cathédrale avec un même héros.", need: 20, gives: whole2("vitrail"), of: (s2) => s2.tally.candles ?? 0 },
     { id: "clous", name: "Tout est un clou", what: "Tuer deux cents ennemis, un marteau de guerre à la main, avec un même héros.", need: 200, gives: ["jambon"], of: (s2) => s2.tally.nails ?? 0 },
     { id: "moissons", name: "Toutes les moissons", what: "Réunir douze apparences de faux dans votre garde-robe.", need: 12, gives: ["constellation-verte"], all: (d) => d.looks.filter((l) => isArm(l) && !ARMS[l].secret && ARM_LOOKS[l].type === "scythe").length },
     { id: "fond-du-ciel", name: "Au fond, un ciel", what: "Refermer une faille de palier 20 dans les temps.", need: 20, gives: ["fend-les-astres"], of: (s2) => s2.rift - 1 },
     { id: "parade", name: "La grande parade", what: "Réunir trente montures dans vos écuries.", need: 30, gives: ["eventail-paon"], all: (d) => d.mounts.length },
     { id: "soupe", name: "À pleines mains", what: "Réunir vingt apparences de grandes épées, de haches et de marteaux dans votre garde-robe.", need: 20, gives: ["cuillere"], all: (d) => d.looks.filter((l) => isArm(l) && !ARMS[l].secret && ["greatsword", "axe", "hammer"].includes(ARM_LOOKS[l].type)).length },
-    { id: "recolte", name: "La dernière récolte", what: "Tuer cent Souches hurlantes avec un même héros.", need: 100, gives: whole("courge"), of: (s2) => s2.kills.husk ?? 0 },
-    { id: "neige", name: "Bataille de neige", what: "Tuer cent Gisants de givre avec un même héros.", need: 100, gives: whole("bonhomme"), of: (s2) => s2.kills.gisant ?? 0 },
+    { id: "recolte", name: "La dernière récolte", what: "Tuer cent Souches hurlantes avec un même héros.", need: 100, gives: whole2("courge"), of: (s2) => s2.kills.husk ?? 0 },
+    { id: "neige", name: "Bataille de neige", what: "Tuer cent Gisants de givre avec un même héros.", need: 100, gives: whole2("bonhomme"), of: (s2) => s2.kills.gisant ?? 0 },
     mastery("m-guerrier", "Le Rempart", "guerrier", "un Guerrier", "rempart"),
     mastery("m-demoniste", "Le contrat rempli", "demoniste", "un Démoniste", "archidemon"),
     mastery("m-necromancien", "La Mort prend congé", "necromancien", "un Nécromancien", "faucheur"),
@@ -36772,7 +37004,7 @@ void main(){
     acid: [L3("drip", SLIME, "gouttes d’acide"), L3("bubble", SLIME, "bulles", 0.4)],
     rose: [L3("petal", ROSE3)]
   };
-  var OWN = {
+  var OWN2 = {
     "matines": [L3("ray", GOLD3, "rayons de l’aube", 0.6), L3("mote", GOLD3, "poussière d’or")],
     "premier-jour": [L3("ray", GOLD3, "soleil levant"), L3("flame", [16773832, 16766048, 16756768], "flammes d’or", 0.6), L3("mote", GOLD3, "poussière d’or")],
     "maree-haute": [L3("drip", SEA2, "eau de mer"), L3("mist", SEA2, "embruns")],
@@ -36871,7 +37103,7 @@ void main(){
   var SHEDS = { aurore: 9, braise: 26, os: 12, sylphe: 12, corbeau: 8, givre: 16 };
   var POWER = { normal: 0.4, magic: 0.65, rare: 1, legendary: 1.45, mythic: 1.9 };
   function charmOf(id) {
-    const t = ARM_LOOKS[id].theme, d = ARMS[id], own = OWN[id], glow = RARITY[d.rarity].glow, layers = own ?? (t === "plain" ? [L3("glint", [16777215, parseInt(glow.slice(1), 16)], "simple reflet")] : BY_THEME[t]);
+    const t = ARM_LOOKS[id].theme, d = ARMS[id], own = OWN2[id], glow = RARITY[d.rarity].glow, layers = own ?? (t === "plain" ? [L3("glint", [16777215, parseInt(glow.slice(1), 16)], "simple reflet")] : BY_THEME[t]);
     return { layers, power: d.secret ? 1.6 : POWER[d.rarity], theme: t, color: t === "plain" ? glow : THEMES[t].color };
   }
   function charmText(id) {
@@ -40255,41 +40487,41 @@ void main(){
       return;
     }
     for (let z = -4; z < h2; z++) {
-      const cap2 = z >= h2 - 2, row = Math.floor((z + 4) / 4), off = (row & 1) * 4, joint3 = (z + 4) % 4 === 0 || (u + off) % 8 === 0;
+      const cap3 = z >= h2 - 2, row = Math.floor((z + 4) / 4), off = (row & 1) * 4, joint3 = (z + 4) % 4 === 0 || (u + off) % 8 === 0;
       if (s2 === "iron") {
         const rib2 = (u & 15) < 2, line = z === 6 || z === 14;
-        if (face2 && !rib2 && !line && !cap2) {
+        if (face2 && !rib2 && !line && !cap3) {
           if (z > 0 && z < 4 && (u & 15) > 5 && (u & 15) < 12) v12.set(x, y, z, hash3(u >> 4, 1, seed) < 0.35 ? C.ember : W3[2]);
           continue;
         }
-        v12.set(x, y, z, cap2 ? W3[3] : rib2 || line ? W3[3] : W3[z >> 2 & 1 ? 0 : 1]);
+        v12.set(x, y, z, cap3 ? W3[3] : rib2 || line ? W3[3] : W3[z >> 2 & 1 ? 0 : 1]);
         continue;
       }
-      if (face2 && joint3 && !cap2 && z >= 0) continue;
+      if (face2 && joint3 && !cap3 && z >= 0) continue;
       if (face2 && s2 === "void" && hash3(u >> 1, z >> 1, seed) < 0.03) {
         v12.set(x, y, z, C.violet);
         continue;
       }
       if (s2 === "panel") {
         const rail3 = z === 9 || z === 10, frame2 = (u & 7) === 0 || z < 1 || z === 8;
-        v12.set(x, y, z, cap2 ? W3[3] : rail3 ? V12("#a8803e", 1) : z < 9 ? frame2 ? W3[3] : hash3(u >> 3, 1, seed) < 0.3 ? W3[1] : W3[0] : face2 && (u + (z >> 2 & 1) * 4 & 7) < 3 && (z & 3) < 2 ? V12("#8a1c34", 1) : V12("#5e1226", 1));
+        v12.set(x, y, z, cap3 ? W3[3] : rail3 ? V12("#a8803e", 1) : z < 9 ? frame2 ? W3[3] : hash3(u >> 3, 1, seed) < 0.3 ? W3[1] : W3[0] : face2 && (u + (z >> 2 & 1) * 4 & 7) < 3 && (z & 3) < 2 ? V12("#8a1c34", 1) : V12("#5e1226", 1));
         continue;
       }
       if (s2 === "clockwork") {
         const cu = (u & 15) - 8, cz = (z + 2) % 16 - 8, d = Math.hypot(cu, cz), q2 = Math.atan2(cz, cu), here = hash3(u >> 4, z + 2 >> 4, seed) < 0.42, on = here && d < 6 + (Math.cos(q2 * 9) > 0 ? 1.2 : 0);
-        if (face2 && here && !cap2 && !on && z > 0) {
+        if (face2 && here && !cap3 && !on && z > 0) {
           continue;
         }
-        v12.set(x, y, z, cap2 ? W3[3] : on && face2 ? d > 4 || d < 1.6 || Math.abs(Math.sin(q2 * 2)) * d < 1 ? hash3(u >> 4, z >> 4, 3) < 0.3 ? V12("#5f9080", 1) : W3[3] : W3[2] : (u & 15) === 0 || z % 8 === 0 ? W3[3] : hash3(u >> 3, z >> 2, seed) < 0.35 ? W3[1] : W3[0]);
+        v12.set(x, y, z, cap3 ? W3[3] : on && face2 ? d > 4 || d < 1.6 || Math.abs(Math.sin(q2 * 2)) * d < 1 ? hash3(u >> 4, z >> 4, 3) < 0.3 ? V12("#5f9080", 1) : W3[3] : W3[2] : (u & 15) === 0 || z % 8 === 0 ? W3[3] : hash3(u >> 3, z >> 2, seed) < 0.35 ? W3[1] : W3[0]);
         continue;
       }
       if (s2 === "timber") {
-        v12.set(x, y, z, cap2 ? W3[3] : z % 4 === 0 ? W3[2] : hash3(u >> 4, z >> 2, seed) < 0.4 ? W3[1] : W3[0]);
+        v12.set(x, y, z, cap3 ? W3[3] : z % 4 === 0 ? W3[2] : hash3(u >> 4, z >> 2, seed) < 0.4 ? W3[1] : W3[0]);
         continue;
       }
       const k = hash3(u + off >> 3, row, seed + (onE ? 1 : 0));
-      if (face2 && k < 0.05 && z > 3 && !cap2 && s2 !== "ashlar") continue;
-      v12.set(x, y, z, cap2 ? W3[3] : joint3 ? W3[2] : k < 0.35 ? W3[1] : k > (s2 === "sewer" ? 0.72 : 0.9) && (s2 === "brick" || s2 === "sewer") && hash3(X, Y2, z) < 0.45 ? MOSS : W3[0]);
+      if (face2 && k < 0.05 && z > 3 && !cap3 && s2 !== "ashlar") continue;
+      v12.set(x, y, z, cap3 ? W3[3] : joint3 ? W3[2] : k < 0.35 ? W3[1] : k > (s2 === "sewer" ? 0.72 : 0.9) && (s2 === "brick" || s2 === "sewer") && hash3(X, Y2, z) < 0.45 ? MOSS : W3[0]);
     }
     if (s2 === "rampart" && h2 > 14 && ((X >> 2) + (Y2 >> 2)) % 2 === 0 && (face2 || a > 3 || b > 3)) for (let z = h2; z < h2 + 3 && z < TOP; z++) v12.set(x, y, z, W3[0]);
   }
@@ -42592,7 +42824,7 @@ void main(){
       this.fx.ring(h2.x, h2.y, 4, D2.color, 0.8, 0.7);
       this.fx.flash(h2.x, h2.y, 1.6, 7, D2.color, 2, 0.5);
       this.fx.burst(h2.x, h2.y, 1.3, 70, [...D2.dust], { speed: 3.4, up: 4, g: 2, glow: 0.8, size: 0.09, life: 1.4 });
-      if (S4.level < WING_FROM + 10) this.ui.banner("Vos ailes s’ouvrent", "Elles grandiront jusqu’au niveau 100. Leur forme se choisit dans la garde-robe (H).");
+      if (S4.level < WING_FROM + 10) this.ui.banner("Vos ailes s’ouvrent", `Elles grandiront jusqu’au niveau 100. Leur forme se choisit dans la garde-robe${inKey("wardrobe")}.`);
       else this.ui.banner(`Ailes ${WING_AGES[wingAge(S4.level)]}`, D2.blurb);
     }
     gainXp(n) {
@@ -42619,7 +42851,7 @@ void main(){
       const wings2 = S4.level >= WING_FROM && (was < WING_FROM || wingAge(S4.level) > wingAge(was));
       if (wings2) this.later(2.6, () => this.unfurl());
       const sk = h2.def.skills.find((s2) => s2.unlock === S4.level), gifts = PASSIVES.filter((q2) => q2.from === S4.level && q2.from > 1).map((q2) => q2.name);
-      this.ui.banner(`Niveau ${S4.level}`, S4.level === MAX_LEVEL ? "Plus haut, il n’y a que les cloches." : sk ? `Nouvelle compétence : ${sk.name}` : gifts.length ? `Nouveaux talents : ${gifts.join(", ")}` : S4.level === MASTERY ? "Vos premiers talents montent désormais au rang 10." : "Un point de talent à dépenser (K).");
+      this.ui.banner(`Niveau ${S4.level}`, S4.level === MAX_LEVEL ? "Plus haut, il n’y a que les cloches." : sk ? `Nouvelle compétence : ${sk.name}` : gifts.length ? `Nouveaux talents : ${gifts.join(", ")}` : S4.level === MASTERY ? "Vos premiers talents montent désormais au rang 10." : `Un point de talent à dépenser${inKey("talents")}.`);
       this.ui.dirty();
       for (let l = was + 1; l <= S4.level; l++) if (l >= 50 && l % 10 === 0) this.milestone(l);
       this.earned();
@@ -44175,14 +44407,14 @@ void main(){
       if (g5.spot && !g5.input.blocked && !g5.frozen) {
         const s2 = g5.spot, p2 = g5.screen(s2.x, s2.y, s2.type === "drop" ? 0 : s2.type === "exit" ? 0.2 : 0.1), t = s2.label;
         o.font = '700 16px "Grenze", serif';
-        const w2 = o.measureText(t).width, K3 = g5.input.touch ? 0 : 26, x = p2.x - (w2 + K3) / 2, y = p2.y + 24;
+        const w2 = o.measureText(t).width, key = g5.input.touch ? "" : keymap.of("interact", true), kw = key ? Math.max(19, o.measureText(key).width + 10) : 0, K3 = key ? kw + 7 : 0, x = p2.x - (w2 + K3) / 2, y = p2.y + 24;
         o.fillStyle = "rgba(14,12,14,.86)";
         o.fillRect(x - 10, y - 13, w2 + K3 + 20, 26);
         if (K3) {
           o.fillStyle = "#e8c87a";
-          o.fillRect(x - 4, y - 9, 19, 18);
+          o.fillRect(x - 4, y - 9, kw, 18);
           o.fillStyle = "#1a1410";
-          o.fillText("F", x + 5.5, y + 0.5);
+          o.fillText(key, x - 4 + kw / 2, y + 0.5);
         }
         o.fillStyle = "#f2e6c8";
         o.textAlign = "left";
@@ -44587,6 +44819,162 @@ void main(){
     c3.title = SLOT_NAME[s2];
     return c3;
   };
+
+  // src/ui/Shortcuts.ts
+  var FIGHT = ["attack", "s1", "s2", "s3", "s4", "dash", "flask", "mount", "interact"];
+  var PIC = { attack: UI_GLYPHS.attack, dash: UI_GLYPHS.dash, flask: UI_GLYPHS.flask, mount: UI_GLYPHS.mount, interact: UI_GLYPHS.hand };
+  var NAME = {
+    attack: "Attaque",
+    s1: "Compétence 1",
+    s2: "Compétence 2",
+    s3: "Compétence 3",
+    s4: "Compétence 4",
+    dash: "Esquive",
+    flask: "Fiole de soin",
+    mount: "Monture",
+    interact: "Interagir, ramasser",
+    inventory: "Sac",
+    wardrobe: "Garde-robe",
+    stables: "Choisir sa monture",
+    talents: "Talents",
+    journal: "Journal",
+    codex: "Codex",
+    beasts: "Bestiaire",
+    map: "Carte",
+    portal: "Portail vers la capitale",
+    gestures: "Gestes",
+    party: "Jouer à plusieurs",
+    chat: "Écrire aux autres joueurs",
+    mute: "Couper le son"
+  };
+  function shortcuts(A4, inGame) {
+    const hero = inGame ? A4.game.hero.def : null, places = [], skill = (a) => ["s1", "s2", "s3", "s4"].indexOf(a);
+    const name = (a) => hero && skill(a) >= 0 ? hero.skills[skill(a)].name : NAME[a];
+    const note = h("p", { class: "keynote", role: "status" }), idle = "Cliquez sur une case, puis appuyez sur la touche ou le bouton de souris de votre choix.";
+    let on = null, wait = "";
+    const draw = () => {
+      for (const p2 of places) {
+        const t = keymap.pair(p2.a)[p2.slot], live = p2 === on, s2 = keymap.name(t);
+        p2.el.textContent = live ? "Appuyez…" : s2 || "+";
+        p2.el.className = `key${live ? " live" : ""}${s2 ? "" : " none"}`;
+        p2.el.setAttribute("aria-label", `${name(p2.a)}, ${p2.slot ? "second raccourci" : "premier raccourci"} : ${live ? "appuyez sur une touche ou un bouton" : s2 || "aucun"}`);
+      }
+      back.hidden = !keymap.changed;
+    };
+    const say = (s2, cls = "") => {
+      note.textContent = s2;
+      note.className = `keynote ${cls}`;
+    };
+    const keep = () => {
+      A4.store.data.settings.keys = keymap.save;
+      A4.store.write();
+      A4.input.clear();
+      draw();
+    };
+    const TYPES = ["keydown", "keyup", "pointerdown", "mousedown"];
+    const stop = () => {
+      if (!on) return;
+      on = null;
+      wait = "";
+      for (const t of TYPES) removeEventListener(t, hear, { capture: true });
+      draw();
+    };
+    const start = (p2) => {
+      stop();
+      on = p2;
+      for (const t of TYPES) addEventListener(t, hear, { capture: true });
+      say(`${name(p2.a)} : appuyez sur une touche ou un bouton de la souris. Clic gauche : recliquez dans la case. Échap annule, Suppr vide la case.`, "live");
+      draw();
+    };
+    const take = (e) => {
+      const p2 = on;
+      if (!p2) return;
+      const no = keymap.refuse(e);
+      if (no) {
+        say(no, "bad");
+        return;
+      }
+      const { from, gave } = keymap.put(p2.a, p2.slot, e), k = keymap.name(e.code), lost = from && !keymap.of(from);
+      stop();
+      keep();
+      A4.audio.play("equip", 0.4);
+      say(`${k} : ${name(p2.a)}.${lost ? ` ${name(from)} n’a plus de raccourci.` : from && gave ? ` ${name(from)} passe sur ${keymap.name(gave)}.` : ""}${e.code.startsWith("Shift") ? " Cinq appuis de suite sur Maj ouvrent un message de Windows (touches rémanentes)." : ""}`, lost ? "bad" : "done");
+    };
+    const hear = (ev) => {
+      const p2 = on;
+      if (!p2) return;
+      if (!p2.el.isConnected) {
+        stop();
+        return;
+      }
+      if (ev instanceof KeyboardEvent) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        if (ev.repeat) return;
+        const soft = /^(Shift|Control)/.test(ev.code);
+        if (ev.type === "keyup") {
+          if (soft && wait === ev.code) take({ code: ev.code, key: "" });
+          return;
+        }
+        wait = "";
+        if (soft) {
+          wait = ev.code;
+          return;
+        }
+        if (ev.code === "Escape") {
+          stop();
+          say(idle);
+          return;
+        }
+        if (ev.code === "Delete") {
+          stop();
+          keymap.clear(p2.a, p2.slot);
+          keep();
+          say(keymap.of(p2.a) ? "Case vidée." : `${name(p2.a)} n’a plus de raccourci.`, keymap.of(p2.a) ? "" : "bad");
+          return;
+        }
+        take({ code: ev.code, key: ev.key });
+        return;
+      }
+      const m5 = ev;
+      if (m5.button === 0) {
+        if (ev.type === "mousedown" && !p2.el.contains(ev.target)) {
+          stop();
+          say(idle);
+        }
+        return;
+      }
+      ev.stopImmediatePropagation();
+      if (ev.type !== "mousedown") return;
+      ev.preventDefault();
+      const hush = (c3) => c3.preventDefault();
+      addEventListener("contextmenu", hush, { capture: true });
+      window.setTimeout(() => removeEventListener("contextmenu", hush, { capture: true }), 700);
+      take({ code: `Mouse${m5.button}`, key: "" });
+    };
+    const back = sure("Remettre les raccourcis d’origine", "Tout remettre ?", () => {
+      stop();
+      keymap.reset();
+      keep();
+      say("Les raccourcis d’origine sont remis.", "done");
+    }, "btn");
+    const row = (a) => {
+      const i = skill(a), map2 = hero && i >= 0 ? hero.skills[i].glyph : PIC[a], color = hero && (i >= 0 || a === "attack") ? i >= 0 ? hero.skills[i].color : A4.game.hero.color : "#dfeee8";
+      const box = (slot) => {
+        const p2 = { a, slot, el: h("button", { class: "key", click: () => {
+          if (on === p2) take({ code: "Mouse0", key: "" });
+          else start(p2);
+        } }) };
+        places.push(p2);
+        return p2.el;
+      };
+      return h("div", { class: "bind" }, map2 ? h("span", { class: "pic" }, glyph(map2, color)) : i >= 0 ? h("span", { class: "pic" }, String(i + 1)) : null, h("b", {}, name(a)), box(0), box(1));
+    };
+    const el = h("section", { class: "binds" }, h("h3", {}, "Raccourcis des sorts et du combat"), note, h("div", { class: "cols" }, ...FIGHT.map(row)), h("p", { class: "dim" }, "Le clic gauche sert toujours à parler et à ramasser, même si l’attaque est ailleurs."), h("h3", {}, "Autres raccourcis"), h("div", { class: "cols" }, ...BOUND.filter((a) => !FIGHT.includes(a)).map(row)), h("div", { class: "row" }, back));
+    say(idle);
+    draw();
+    return el;
+  }
 
   // src/ui/Bag.ts
   var DOLL = ["amulet", "helm", "pads", "weapon", "armor", "shield", "ring", "back", "bridle"];
@@ -45108,7 +45496,7 @@ void main(){
           { class: "row" },
           K3 ? h("button", { class: "btn gold", disabled: on, click: () => {
             g5.saddle(m5);
-            say(null, "Elle viendra au prochain sifflet, touche V.");
+            say(null, `Elle viendra au prochain sifflet${byKey("mount")}.`);
           } }, on ? "Déjà en selle" : "Choisir cette monture") : near3 && F ? h("button", { class: "btn gold", disabled: !fit2 || S4.gold < F.price, click: () => say(g5.adopt(m5), "Elle est à vous. Et réciproquement.") }, `Acheter pour ${coins(F.price)} or`) : null,
           !K3 && !dark2 && stepsOf(m5).length && !fit2 ? h("button", { class: "btn", "aria-pressed": hunted, click: () => {
             g5.track(hunted ? null : m5);
@@ -45134,7 +45522,7 @@ void main(){
   };
 
   // src/ui/Wardrobe.ts
-  var cap = (s2) => s2.charAt(0).toUpperCase() + s2.slice(1);
+  var cap2 = (s2) => s2.charAt(0).toUpperCase() + s2.slice(1);
   var KEEP = 6;
   var slotName = (k) => SLOT_NAME[k === "arm" ? "weapon" : k];
   var dungeon2 = (z) => ZONES[z].name;
@@ -45283,7 +45671,7 @@ void main(){
       return h("div", { class: "look-card", style: `--r:${tint(id)}` }, h("h3", {}, e.name), h("p", {}, `${e.secret ? "Apparence secrète" : RARITY[e.rarity].label}${p2 ? `, ${SETS[p2.set].name}` : isArm(id) ? `, ${WEAPONS[ARM_LOOKS[id].type].name}` : ", bouclier"}`), h("p", { class: "lore" }, e.lore), isArm(id) ? h("p", { class: "charm" }, `Effet : ${charmText(id)}.`) : null, ...K3 ? [h("p", { class: "known" }, "Dans votre garde-robe.")] : this.source(id));
     }
     pieces() {
-      const k = this.slot, kin = this.kin ?? kindOf(this.draft.arm ?? worn(this.save, "arm")) ?? "sword", whole2 = this.looks(k), l = k === "arm" ? whole2.filter((i) => kindOf(i) === kin) : whole2, n = l.filter((i) => this.app.store.knows(i)).length, S4 = this.save, it = S4.equip[k === "arm" ? "weapon" : k], set = (m5) => {
+      const k = this.slot, kin = this.kin ?? kindOf(this.draft.arm ?? worn(this.save, "arm")) ?? "sword", whole3 = this.looks(k), l = k === "arm" ? whole3.filter((i) => kindOf(i) === kin) : whole3, n = l.filter((i) => this.app.store.knows(i)).length, S4 = this.save, it = S4.equip[k === "arm" ? "weapon" : k], set = (m5) => {
         if (m5) this.draft[k] = m5;
         else delete this.draft[k];
         this.peek = [];
@@ -45294,7 +45682,7 @@ void main(){
       return h(
         "section",
         { class: "closet" },
-        h("div", { class: "head" }, h("h3", {}, `${k === "arm" ? cap(WEAPONS[kin].name) : slotName(k)}, ${n} sur ${l.length}`), h("label", { class: "tick" }, h("input", { type: "checkbox", checked: !this.all, change: (e) => {
+        h("div", { class: "head" }, h("h3", {}, `${k === "arm" ? cap2(WEAPONS[kin].name) : slotName(k)}, ${n} sur ${l.length}`), h("label", { class: "tick" }, h("input", { type: "checkbox", checked: !this.all, change: (e) => {
           this.all = !e.target.checked;
           this.draw();
         } }), "Trouvées seulement")),
@@ -45303,7 +45691,7 @@ void main(){
           this.kin = w2;
           this.info = null;
           this.draw();
-        } }, cap(WEAPONS[w2].name)))), h("p", { class: "dim" }, it?.weapon && this.draft.arm && kindOf(this.draft.arm) !== it.weapon ? `Votre ${WEAPONS[it.weapon].name} se tient et se manie comme une arme de la famille « ${WEAPONS[kindOf(this.draft.arm)].name} ». Ses coups et ses statistiques ne changent pas.` : "N’importe quelle arme peut prendre l’apparence et les gestes d’une autre. Ses coups et ses statistiques ne changent pas.")] : [],
+        } }, cap2(WEAPONS[w2].name)))), h("p", { class: "dim" }, it?.weapon && this.draft.arm && kindOf(this.draft.arm) !== it.weapon ? `Votre ${WEAPONS[it.weapon].name} se tient et se manie comme une arme de la famille « ${WEAPONS[kindOf(this.draft.arm)].name} ». Ses coups et ses statistiques ne changent pas.` : "N’importe quelle arme peut prendre l’apparence et les gestes d’une autre. Ses coups et ses statistiques ne changent pas.")] : [],
         h("div", { class: "grid" }, ...l.filter((i) => this.all || this.app.store.knows(i)).map((i) => this.tile(i))),
         this.card()
       );
@@ -45365,7 +45753,7 @@ void main(){
           const c3 = without("off");
           c3.age = i;
           this.grow(c3);
-        } }, `${cap(a)}, ${WING_FROM + i * 10}`)), h("button", { class: `mini${o.off ? " on" : ""}`, "aria-pressed": !!o.off, click: () => this.grow(need > top ? { ...S4.wings, off: true } : { ...o, off: true }) }, "Masquer")),
+        } }, `${cap2(a)}, ${WING_FROM + i * 10}`)), h("button", { class: `mini${o.off ? " on" : ""}`, "aria-pressed": !!o.off, click: () => this.grow(need > top ? { ...S4.wings, off: true } : { ...o, off: true }) }, "Masquer")),
         h("div", { class: "look-card", style: `--r:${WINGS[form].color}` }, h("h3", {}, WINGS[form].name), h("p", { class: "lore" }, WINGS[form].blurb), h("p", { class: top >= need ? "known" : "hint" }, o.off ? "Repliées et invisibles." : top >= need ? "Portées. Changer d’ailes est gratuit, en ville comme ailleurs." : `Simple essayage : il faut le niveau ${need}.`))
       );
     }
@@ -45474,7 +45862,7 @@ void main(){
   function unlockCard(app, u) {
     if (u.mount) {
       const M4 = MOUNTS[u.mount], R10 = GRADES[gradeOf(u.mount)], p3 = app.assets.mount(u.mount, app.game.hero.save.look.dye);
-      return h("div", { class: "unlock thing", style: `--k:${R10.color}`, role: "status" }, arch3(copy(app.assets.shoot(p3, { w: 160, h: 200, angle: 0.42, height: p3.art.height * 1.15, at: p3.art.height * 0.46, dpr: 1.5 }))), h("div", {}, h("i", {}, gradeOf(u.mount) === "commune" ? u.title : `Monture ${R10.name.toLowerCase()}`), h("b", {}, M4.name), h("span", {}, M4.blurb), h("small", {}, "À choisir dans les écuries, touche G.")));
+      return h("div", { class: "unlock thing", style: `--k:${R10.color}`, role: "status" }, arch3(copy(app.assets.shoot(p3, { w: 160, h: 200, angle: 0.42, height: p3.art.height * 1.15, at: p3.art.height * 0.46, dpr: 1.5 }))), h("div", {}, h("i", {}, gradeOf(u.mount) === "commune" ? u.title : `Monture ${R10.name.toLowerCase()}`), h("b", {}, M4.name), h("span", {}, M4.blurb), h("small", {}, `À choisir dans les écuries${byKey("stables")}.`)));
     }
     const S4 = app.game.hero.save, p2 = parsePiece(u.looks[0]), A4 = app.assets, name = p2 ? SETS[p2.set].name : lookEntry(u.looks[0]).name, col = tint(u.looks[0]);
     let pic;
@@ -45482,7 +45870,7 @@ void main(){
       const mog = Object.fromEntries(u.looks.map((l2) => [mogSlotOf(l2), l2])), l = { ...dressed(S4, mog), cls: SETS[p2.set].cls ?? S4.look.cls };
       pic = A4.shoot(A4.hero(l, { weapon: null, shield: null, mount: null }), { w: 190, h: 210, angle: 0.5, height: 2.3, at: 1.02, dpr: 1.5 });
     } else pic = lookPic(A4, u.looks[0], S4.look.dye, 160);
-    return h("div", { class: `unlock${p2 ? "" : " thing"}`, style: `--k:${col}`, role: "status" }, arch3(copy(pic)), h("div", {}, h("i", {}, u.title), h("b", {}, name), h("span", {}, u.how === name ? p2 ? SETS[p2.set].lore : lookEntry(u.looks[0]).lore : `Pour « ${u.how} ».`), h("small", {}, "À porter depuis la garde-robe, touche H.")));
+    return h("div", { class: `unlock${p2 ? "" : " thing"}`, style: `--k:${col}`, role: "status" }, arch3(copy(pic)), h("div", {}, h("i", {}, u.title), h("b", {}, name), h("span", {}, u.how === name ? p2 ? SETS[p2.set].lore : lookEntry(u.looks[0]).lore : `Pour « ${u.how} ».`), h("small", {}, `À porter depuis la garde-robe${byKey("wardrobe")}.`)));
   }
 
   // src/ui/Codex.ts
@@ -45506,21 +45894,20 @@ void main(){
       const L4 = _Codex.last, own = armed(app.game.hero.save).weapon;
       this.tab = L4.tab;
       this.pick = this.byKey.get(L4.pick) ?? this.byKey.get(`look:${own ?? ""}`) ?? this.things[0];
-      this.N = nave2(app, "codex", "L’objet choisi, porté par votre héros. Glissez pour le tourner.", 0.16);
-      this.el = this.N.el;
-      this.N.left.classList.add("ring");
-      this.easel = new Easel(this.el);
-      app.scene.drift = 0.1;
-      app.scene.face(0.32);
-      const find2 = h("input", { type: "text", class: "find", placeholder: "Nom, boss, lieu…", "aria-label": "Chercher dans tout le codex", spellcheck: "false", autocomplete: "off", input: (e) => {
+      const find = h("input", { type: "text", class: "find", placeholder: "Nom, boss, lieu…", "aria-label": "Chercher dans tout le codex", spellcheck: "false", autocomplete: "off", input: (e) => {
         this.query = plain2(e.target.value.trim());
         this.head();
         this.fill();
       } });
-      this.N.right.replaceChildren(h("div", { class: "codex-top" }, find2, h("label", { class: "tick" }, h("input", { type: "checkbox", change: (e) => {
+      this.find = find;
+      this.el = h("div", { class: "nave codex" }, h("section", { class: "aisle shelves", "aria-label": "Tous les objets" }, h("div", { class: "codex-top" }, this.tabs, find, h("label", { class: "tick" }, h("input", { type: "checkbox", change: (e) => {
         this.todo = e.target.checked;
         this.fill();
-      } }), "À trouver seulement")), this.bar, this.shelf);
+      } }), "À trouver seulement")), this.bar, this.shelf), this.leaf);
+      this.easel = new Easel(this.el);
+      app.scene.show(null, { weapon: null, shield: null, mount: null });
+      app.scene.drift = 0;
+      app.scene.fit(this.el);
       this.head();
       this.fill();
       this.choose(this.pick, false);
@@ -45529,7 +45916,6 @@ void main(){
     app;
     C;
     el;
-    N;
     easel;
     things;
     byKey;
@@ -45543,9 +45929,15 @@ void main(){
     todo = false;
     query = "";
     age = WING_AGES.length - 1;
-    was = "";
+    /** The page of the object picked, its picture, and the picture still to come. */
+    leaf = h("section", { class: "aisle ring leaf-of", "aria-label": "Fiche de l’objet" });
+    shot = h("div", { class: "shot" });
+    shown = "";
+    due = 0;
     tiles = /* @__PURE__ */ new Map();
-    bar = h("div", { class: "codex-bar" });
+    find;
+    tabs = h("div", { class: "tabs" });
+    bar = h("div", { class: "row kins", role: "group", "aria-label": "Filtres" });
     shelf = h("section", { class: "closet" });
     get save() {
       return this.app.game.hero.save;
@@ -45607,7 +45999,7 @@ void main(){
       }, A4 = { "data-key": t.key, "aria-pressed": on, click: go }, mark = `${got ? " got" : ""}${on ? " on" : ""}`;
       if (t.look || t.jewel) {
         const e = t.look ? lookEntry(t.look) : null, r = e?.rarity ?? t.jewel.rarity;
-        return h("button", { ...A4, class: `cell r-${r}${e?.secret ? " secret" : ""}${mark}`, title: t.name, "aria-label": `${t.name}${got ? ", trouvé" : ", à trouver"}` }, this.pic(t));
+        return h("button", { ...A4, class: `figure thing${r === "normal" ? " plain" : ""}${mark}`, style: `--r:${t.color}`, "aria-label": `${t.name}${got ? ", trouvé" : ", à trouver"}` }, this.pic(t), h("b", {}, t.name));
       }
       if (t.mount) {
         const D2 = this.app.store.data, w2 = way(t.mount, D2), G10 = gradeOf(t.mount);
@@ -45629,7 +46021,7 @@ void main(){
       } }, s2), Q2 = !!this.query;
       const row = this.tab === "arms" ? [mini(!this.kin, "Toutes", () => {
         this.kin = null;
-      }), ...WEAPON_IDS.map((w2) => mini(this.kin === w2, cap(WEAPONS[w2].name), () => {
+      }), ...WEAPON_IDS.map((w2) => mini(this.kin === w2, cap2(WEAPONS[w2].name), () => {
         this.kin = w2;
       }))] : this.tab === "suits" ? [mini(!this.cls, "Toutes", () => {
         this.cls = null;
@@ -45640,10 +46032,9 @@ void main(){
       }), ...Object.keys(GRADES).map((g5) => mini(this.grade === g5, GRADES[g5].many, () => {
         this.grade = g5;
       }))] : [];
-      this.bar.replaceChildren(h("div", { class: "tabs" }, ...TABS.map(([t, s2]) => h("button", { class: `tab${this.tab === t && !Q2 ? " on" : ""}`, "aria-pressed": this.tab === t && !Q2, title: count(t), click: () => {
+      this.tabs.replaceChildren(...TABS.map(([t, s2]) => h("button", { class: `tab${this.tab === t && !Q2 ? " on" : ""}`, "aria-pressed": this.tab === t && !Q2, title: count(t), click: () => {
         this.query = "";
-        const f = this.N.right.querySelector(".find");
-        if (f) f.value = "";
+        this.find.value = "";
         this.tab = t;
         this.head();
         this.fill();
@@ -45652,7 +46043,9 @@ void main(){
           const first = this.things.find(this.fits);
           if (first) this.choose(first);
         }
-      } }, s2))), !Q2 && row.length ? h("div", { class: "row kins", role: "group", "aria-label": "Filtres" }, ...row) : "");
+      } }, s2)));
+      this.bar.replaceChildren(...row);
+      this.bar.hidden = Q2 || !row.length;
     }
     fill() {
       const l = this.things.filter(this.fits), Q2 = !!this.query, by = /* @__PURE__ */ new Map(), title = (t) => Q2 ? TABS.find(([k]) => k === t.tab)[2] : t.group;
@@ -45669,10 +46062,10 @@ void main(){
       const groups = Q2 ? TABS.map(([, , s2]) => s2).filter((s2) => by.has(s2)) : [...by.keys()];
       this.shelf.replaceChildren(...l.length ? groups.flatMap((k) => {
         const g5 = by.get(k), t = g5[0], n = g5.filter((x) => x.got()).length;
-        return [h("h3", Q2 ? {} : { style: `color:${t.color}` }, k, h("small", {}, this.todo ? `${g5.length} à trouver` : `${n} sur ${g5.length}`)), h("div", { class: t.look || t.jewel ? "grid" : t.mount ? "stall" : "figures" }, ...g5.map(make))];
+        return [h("h3", Q2 ? {} : { style: `color:${t.color}` }, k, h("small", {}, this.todo ? `${g5.length} à trouver` : `${n} sur ${g5.length}`)), h("div", { class: t.mount ? "stall" : "figures" }, ...g5.map(make))];
       }) : [h("p", { class: "dim" }, Q2 ? "Rien à ce nom. Essayez un boss, une région ou une famille d’armes." : "Vous avez déjà tout trouvé ici.")]);
     }
-    /** Only the card and the dais change: the shelves stay as they are. */
+    /** Only the page beside changes: the shelves stay as they are. */
     choose(t, moved = true) {
       this.tiles.get(this.pick.key)?.classList.remove("on");
       this.tiles.get(this.pick.key)?.setAttribute("aria-pressed", "false");
@@ -45680,40 +46073,37 @@ void main(){
       this.tiles.get(t.key)?.classList.add("on");
       this.tiles.get(t.key)?.setAttribute("aria-pressed", "true");
       _Codex.last = { tab: this.query ? t.tab : this.tab, pick: t.key };
-      this.N.left.replaceChildren(...this.card(t));
-      if (moved) this.N.left.scrollTop = 0;
-      this.view(t);
+      this.leaf.replaceChildren(this.shot, ...this.card(t));
+      if (moved) this.leaf.scrollTop = 0;
+      this.draw(t);
     }
-    // ---- the dais -----------------------------------------------------------------------------------
-    view(t) {
+    /** The picture at the head of the page. Painted once the click is answered; only the last one asked for is. */
+    draw(t) {
       const key = `${t.key}|${t.wing ? this.age : ""}`;
-      if (this.was === key) return;
-      const old = this.was;
-      this.was = key;
-      const C2 = this.app.scene, S4 = this.save;
-      if (t.mount) {
-        const gear = { ...armed(S4), mount: t.mount };
-        C2.show(dressed(S4), gear);
-        C2.frameFor(gear);
-        if (!old.startsWith("mount")) C2.face(0.66);
-        C2.play("trot", 1, 0.7);
-        return;
-      }
-      const mog = t.look && isArm(t.look) ? { ...S4.mog, arm: t.look } : t.set ? { ...S4.mog, ...this.whole(t.set) } : S4.mog, l = { ...dressed(S4, mog), ...t.set ? { cls: SETS[t.set].cls ?? S4.look.cls } : {} }, g5 = armed(S4, false, mog, true);
-      if (t.look && isShield(t.look)) {
-        g5.shield = t.look;
-        const w2 = g5.weapon && ARM_LOOKS[g5.weapon].type;
-        if (!w2 || WEAPONS[w2].twoHanded || w2 === "daggers") g5.weapon = "epee-milice";
-      }
-      if (t.wing) g5.wings = wingsOf(S4, { form: t.wing, age: this.age }, WING_FULL);
-      else if (t.set) g5.wings = null;
-      C2.show(l, g5);
-      C2.frameFor(g5, !!t.wing);
-      if (t.wing !== void 0 !== old.startsWith("wing") || !old || old.startsWith("mount")) C2.face(t.wing ? Math.PI * 0.94 : 0.32);
-      if (old && t.look && isArm(t.look)) {
-        const st2 = WEAPONS[ARM_LOOKS[t.look].type].style;
-        C2.play(st2 === "slash" ? "slash" : st2 === "chop" ? "chop" : "cast", 0.7);
-      } else C2.play("idle");
+      if (this.shown === key) return;
+      this.shown = key;
+      window.clearTimeout(this.due);
+      this.due = window.setTimeout(() => {
+        const A4 = this.app.assets, S4 = this.save, dye = S4.look.dye, none = { weapon: null, shield: null, mount: null };
+        let c3;
+        if (t.look) c3 = copy(lookPic(A4, t.look, dye, 112));
+        else if (t.set) {
+          const l = { ...dressed(S4, this.whole(t.set)), cls: SETS[t.set].cls ?? S4.look.cls };
+          c3 = whole((far) => A4.figure(l, 520, 400, far));
+        } else if (t.mount) {
+          const p2 = A4.mount(t.mount, dye), H2 = p2.art.height;
+          c3 = whole((far) => A4.shoot(p2, { w: 520, h: 400, angle: 0.06, height: H2 * 1.3 * far, at: H2 * 0.45 }));
+        } else if (t.wing) {
+          const p2 = A4.hero(dressed(S4), { ...none, wings: { form: t.wing, level: WING_FROM + this.age * 10 } });
+          c3 = whole((far) => A4.shoot(p2, { w: 520, h: 400, angle: Math.PI * 1.22, height: 3.9 * far, at: 1.3 }));
+        } else {
+          const it = this.sample(t.jewel);
+          c3 = copy(A4.modelIcon(trinketKey(it), () => paintTrinket(it), 112, 1.12, 0.5));
+        }
+        this.shot.replaceChildren(c3);
+        this.shot.style.setProperty("--r", t.color);
+        this.shot.className = `shot${t.look || t.jewel ? " small" : ""}`;
+      }, 0);
     }
     // ---- the card -----------------------------------------------------------------------------------
     card(t) {
@@ -45760,7 +46150,7 @@ void main(){
         lore = MOUNTS[m5].blurb;
         B2.push(line(facts(MOUNTS[m5])));
         if (steps) ways.push({ title: "D’abord, un exploit", text: steps });
-        ways.push({ title: "shop" in F ? "Chez un marchand" : "quest" in F ? "Une quête" : "secret" in F ? "Un secret de Haute-Cloche" : steps ? "Puis elle vient à vous" : "Au fil des niveaux", text: "secret" in F ? "Une chatte rousse, Mimine, se cache quelque part en ville et change de cachette. Approchez, touche F, et caressez-la dans chacune de ses neuf cachettes. À la neuvième, elle vous porte." : got && "shop" in F ? `Vendue par ${midName(NPCS[F.shop].name)}.` : mountSource(this.app, m5), ..."secret" in F ? { done: [Math.min(9, this.app.store.data.purrs.length), 9] } : {} });
+        ways.push({ title: "shop" in F ? "Chez un marchand" : "quest" in F ? "Une quête" : "secret" in F ? "Un secret de Haute-Cloche" : steps ? "Puis elle vient à vous" : "Au fil des niveaux", text: "secret" in F ? `Une chatte rousse, Mimine, se cache quelque part en ville et change de cachette. Approchez${byKey("interact")}, et caressez-la dans chacune de ses neuf cachettes. À la neuvième, elle vous porte.` : got && "shop" in F ? `Vendue par ${midName(NPCS[F.shop].name)}.` : mountSource(this.app, m5), ..."secret" in F ? { done: [Math.min(9, this.app.store.data.purrs.length), 9] } : {} });
         const btn = [h("button", { class: "btn", click: () => this.C.open("stables") }, "Ouvrir les écuries")];
         if (!got && steps && !fit2) btn.unshift(h("button", { class: "btn gold", "aria-pressed": hunted, click: () => {
           g5.track(hunted ? null : m5);
@@ -45779,7 +46169,7 @@ void main(){
         B2.push(h("div", { class: "row kins", role: "group", "aria-label": "Taille des ailes" }, ...WING_AGES.map((a, i) => h("button", { class: `mini${this.age === i ? " on" : ""}`, "aria-pressed": this.age === i, click: () => {
           this.age = i;
           this.choose(t, false);
-        } }, `${cap(a)}, ${WING_FROM + i * 10}`))));
+        } }, `${cap2(a)}, ${WING_FROM + i * 10}`))));
       }
       const acts = B2.at(-1)?.classList.contains("acts") ? B2.pop() : t.jewel ? null : h("div", { class: "row acts" }, h("button", { class: "btn", click: () => this.C.open("wardrobe") }, "Ouvrir la garde-robe"));
       return [
@@ -45803,15 +46193,15 @@ void main(){
       const D2 = this.app.store.data, f = FEATS.find((q2) => q2.gives.includes(id)), arm = isArm(id), shield = isShield(id), kind2 = arm ? "arme" : shield ? "arme" : "tenue", lv = this.app.game.hero.level;
       if (f) return [{ title: `Défi « ${f.name} »`, text: f.what, done: [progress(f, D2), f.need] }];
       if (e.boss) {
-        const b = BOSSES[e.boss], k = `${kind2}:${e.boss}`, m5 = boost(D2.luck[k] ?? 0), p2 = (x) => chance(Math.min(0.5, x * m5)), z = lairs(e.boss), whole2 = kind2 === "tenue" ? "La tenue tombe entière, en une fois." : `${shield ? "Il" : "Elle"} ne tombe jamais ailleurs.`, eye2 = e.boss === "oeil";
-        return [z && !eye2 ? { title: `${b.name}, ${b.title}`, text: `Dans son antre, au fond de ce lieu : ${dungeon2(z)}. ${cap(p2(RARE.lair))} à chaque victoire. ${whole2}` } : { title: `${b.name}, ${b.title}`, text: `Il attend au fond des failles : ${p2(riftOdds(1))} au palier 1, et jusqu’à ${p2(riftOdds(18))} au palier 18. ${whole2}` }, { title: "L’Arbre aux Épreuves", text: `Choisissez ce boss à l’arbre de Haute-Cloche : ${p2(RARE.tree[2])} en Difficile, ${p2(RARE.tree[3])} en Cauchemar, ${p2(RARE.tree[4])} en Abîme. Rien en Paisible.${this.tries(k)}` }, ...eye2 || e.boss === "roirat" ? [] : [{ title: "Les failles", text: `Une fois vaincu, ce boss garde parfois une faille à partir du palier 3 : ${p2(riftOdds(3))}, et jusqu’à ${p2(riftOdds(18))} au palier 18.` }]];
+        const b = BOSSES[e.boss], k = `${kind2}:${e.boss}`, m5 = boost(D2.luck[k] ?? 0), p2 = (x) => chance(Math.min(0.5, x * m5)), z = lairs(e.boss), whole3 = kind2 === "tenue" ? "La tenue tombe entière, en une fois." : `${shield ? "Il" : "Elle"} ne tombe jamais ailleurs.`, eye2 = e.boss === "oeil";
+        return [z && !eye2 ? { title: `${b.name}, ${b.title}`, text: `Dans son antre, au fond de ce lieu : ${dungeon2(z)}. ${cap2(p2(RARE.lair))} à chaque victoire. ${whole3}` } : { title: `${b.name}, ${b.title}`, text: `Il attend au fond des failles : ${p2(riftOdds(1))} au palier 1, et jusqu’à ${p2(riftOdds(18))} au palier 18. ${whole3}` }, { title: "L’Arbre aux Épreuves", text: `Choisissez ce boss à l’arbre de Haute-Cloche : ${p2(RARE.tree[2])} en Difficile, ${p2(RARE.tree[3])} en Cauchemar, ${p2(RARE.tree[4])} en Abîme. Rien en Paisible.${this.tries(k)}` }, ...eye2 || e.boss === "roirat" ? [] : [{ title: "Les failles", text: `Une fois vaincu, ce boss garde parfois une faille à partir du palier 3 : ${p2(riftOdds(3))}, et jusqu’à ${p2(riftOdds(18))} au palier 18.` }]];
       }
       if (e.zone) {
         const k = `lieu:${e.zone}`, m5 = boost(D2.luck[k] ?? 0), p2 = (x) => chance(Math.min(0.5, x * m5));
         return [{ title: dungeon2(e.zone), text: `Cet objet ne se trouve que dans ce donjon : ${p2(RARE.boss)} sur ${this.master(e.zone)}, ${p2(RARE.chest)} par coffre, ${p2(RARE.champion)} par champion.${this.tries(k)}` }];
       }
       const out = [], first = CLASS_IDS.filter((c3) => arm ? startOf(c3)[0] === id : !shield && pieceLook(startOf(c3)[1], "armor") === id), haunts = [...new Set(HAUNTS[e.theme])], T = arm ? ARM_LOOKS[id].type : null, who = T ? CLASS_IDS.filter((c3) => weaponsOf(c3).includes(T)) : [], high = e.rarity === "legendary" || e.rarity === "rare";
-      if (first.length) out.push({ title: "Équipement de départ", text: `${cap(list(first.map(trade), "ou"))} commence la partie avec.` });
+      if (first.length) out.push({ title: "Équipement de départ", text: `${cap2(list(first.map(trade), "ou"))} commence la partie avec.` });
       out.push({ title: "Butin des monstres et des coffres", text: `Dès que les monstres du lieu sont au niveau ${e.min}${lv < e.min ? ` (vous êtes au ${lv})` : ""}. ${arm ? who.length === CLASS_IDS.length ? "N’importe quel héros peut la trouver." : `Elle tombe surtout pour ${list(who.map(trade), "ou")}.` : shield ? "Il tombe surtout pour un Guerrier." : e.cls ? `Pièce par pièce, et seulement pour ${trade(e.cls)}.` : "Pièce par pièce."}` });
       if (haunts.length) out.push({ title: "Où chercher", text: `Quatre fois plus de chances ici : ${list(haunts.map((z) => z === "faille" ? "les failles" : dungeon2(z)))}.` });
       if (high) out.push({ title: "Les plus généreux", text: `Les grands boss, les monstres nommés, les coffres des îles et l’Arbre aux Épreuves en Cauchemar ou en Abîme.${e.rarity === "legendary" ? " La première victoire sur chaque grand boss donne toujours un objet légendaire, et chaque dizaine de niveaux à partir du 50 aussi." : ""}` });
@@ -45985,7 +46375,7 @@ void main(){
       );
     }
     function words() {
-      talk3.replaceChildren(...P2.log.length ? P2.log.slice(-30).map((l) => h("p", {}, h("b", { style: `color:${l.color}` }, `${l.who} : `), l.text)) : [h("p", { class: "dim" }, "Touche Entrée en jeu pour écrire aux autres.")]);
+      talk3.replaceChildren(...P2.log.length ? P2.log.slice(-30).map((l) => h("p", {}, h("b", { style: `color:${l.color}` }, `${l.who} : `), l.text)) : [h("p", { class: "dim" }, keyed("chat", "écrire aux autres, en jeu."))]);
       talk3.scrollTop = 1e6;
     }
     function together() {
@@ -45996,7 +46386,7 @@ void main(){
         says,
         h("section", {}, h("h3", {}, "Joueurs"), crew),
         h("section", {}, h("h3", {}, "Discussion"), talk3),
-        h("ul", { class: "rules" }, h("li", {}, "Les monstres sont plus coriaces quand vous êtes plusieurs autour d’eux. Le butin et l’expérience tombent pour chacun."), h("li", {}, "Le jeu ne s’arrête plus derrière une fenêtre, mais rien ne vous attaque tant qu’elle est ouverte."), h("li", {}, "Quelqu’un est à terre ? Approchez-vous et appuyez sur F pour le relever.")),
+        h("ul", { class: "rules" }, h("li", {}, "Les monstres sont plus coriaces quand vous êtes plusieurs autour d’eux. Le butin et l’expérience tombent pour chacun."), h("li", {}, "Le jeu ne s’arrête plus derrière une fenêtre, mais rien ne vous attaque tant qu’elle est ouverte."), h("li", {}, "Quelqu’un est à terre ? Approchez-vous pour le relever" + byKey("interact") + ".")),
         h("div", { class: "row" }, sure(P2.host ? "Fermer la partie" : "Quitter la partie", P2.host ? "Renvoyer tout le monde ?" : "Quitter le groupe ?", () => {
           P2.leave();
           draw();
@@ -46489,7 +46879,6 @@ void main(){
 
   // src/ui/Hud.ts
   var GESTURES = [["Saluer", "wave", 2.4, 2.4], ["Applaudir", "clap", 1], ["Danser", "jig", 1], ["Valser", "waltz", 1], ["Chanter", "sing", 2], ["Trinquer", "drink", 3.4, 3.4, "chope"], ["S’asseoir", "camp", 5], ["S’agenouiller", "pray", 5]];
-  var KEYS = ["Clic", "Clic D", "E", "R", "T"];
   var LW = 28;
   var LH = 46;
   var SPRING = 17;
@@ -46564,11 +46953,15 @@ void main(){
       this.app = app;
       const I = app.input, cv = h("canvas", { width: 320, height: 320 });
       this.map = new Minimap(cv);
-      const quick = (a, label2, key, pic) => h("button", { class: "quick", "aria-label": label2, click: () => I.press(a) }, glyph(pic, "#dfeee8"), h("kbd", {}, key), h("span", {}, label2));
+      const quick = (a, label2, pic) => {
+        const k = h("kbd");
+        this.tags.push([a, k]);
+        return h("button", { class: "quick", "aria-label": label2, click: () => I.press(a) }, glyph(pic, "#dfeee8"), k, h("span", {}, label2));
+      };
       this.boss.append(this.bossName, h("div", { class: "bossline" }, this.bossLag, this.bossFill));
       this.boss.hidden = true;
       this.timer.hidden = true;
-      this.el = h("div", { class: "hud" }, this.who, this.boss, this.timer, h("div", { class: "corner" }, h("div", { class: "mapbox" }, h("div", { class: "rosace" }, h("div", { class: "rosace" }, cv))), h("div", { class: "mapname" }, this.zoneName), this.side), h("div", { class: "belt" }, this.life.el, h("div", { class: "mid" }, this.buffs, this.bar, h("div", { class: "xp", role: "presentation" }, this.xp)), this.res.el), h("nav", { class: "menu", "aria-label": "Panneaux" }, quick("inventory", "Sac", "I", UI_GLYPHS.bag), quick("wardrobe", "Garde-robe", "H", UI_GLYPHS.robe), quick("stables", "Montures", "G", UI_GLYPHS.mount), quick("talents", "Talents", "K", UI_GLYPHS.star), quick("journal", "Journal", "J", UI_GLYPHS.book), quick("codex", "Codex", "C", UI_GLYPHS.codex), quick("beasts", "Bestiaire", "B", UI_GLYPHS.horns), quick("map", "Carte", "M", UI_GLYPHS.chart), quick("party", "Jouer à plusieurs", "O", UI_GLYPHS.folk), quick("gestures", "Gestes", "X", UI_GLYPHS.hand), quick("pause", "Pause", "Éch", UI_GLYPHS.gear)), this.touch, this.knob);
+      this.el = h("div", { class: "hud" }, this.who, this.boss, this.timer, h("div", { class: "corner" }, h("div", { class: "mapbox" }, h("div", { class: "rosace" }, h("div", { class: "rosace" }, cv))), h("div", { class: "mapname" }, this.zoneName), this.side), h("div", { class: "belt" }, this.life.el, h("div", { class: "mid" }, this.buffs, this.bar, h("div", { class: "xp", role: "presentation" }, this.xp)), this.res.el), h("nav", { class: "menu", "aria-label": "Panneaux" }, quick("inventory", "Sac", UI_GLYPHS.bag), quick("wardrobe", "Garde-robe", UI_GLYPHS.robe), quick("stables", "Montures", UI_GLYPHS.mount), quick("talents", "Talents", UI_GLYPHS.star), quick("journal", "Journal", UI_GLYPHS.book), quick("codex", "Codex", UI_GLYPHS.codex), quick("beasts", "Bestiaire", UI_GLYPHS.horns), quick("map", "Carte", UI_GLYPHS.chart), quick("party", "Jouer à plusieurs", UI_GLYPHS.folk), quick("gestures", "Gestes", UI_GLYPHS.hand), quick("pause", "Pause", UI_GLYPHS.gear)), this.touch, this.knob);
       this.who.addEventListener("click", () => I.press("inventory"));
       this.el.hidden = true;
       app.root.append(this.el);
@@ -46613,6 +47006,7 @@ void main(){
     mates = h("div", { class: "mates", role: "group", "aria-label": "Votre groupe" });
     gang = "";
     bars = /* @__PURE__ */ new Map();
+    tags = [];
     lag = 1;
     sig = "";
     money = h("b");
@@ -46630,16 +47024,20 @@ void main(){
       this.sig = "";
       this.slots.length = 0;
       const I = this.app.input;
-      const slot = (map2, color, key, title, act, locked = "") => {
+      for (const [act, k] of this.tags) k.textContent = keymap.of(act, true);
+      const slot = (map2, color, title, act, locked = "") => {
         const c3 = h("canvas", { width: 48, height: 48, class: "cool" }), n = h("b"), e = h("button", { class: `slot${locked ? " locked" : ""}`, title, "aria-label": title, pointerdown: (ev) => {
+          if (ev.button) return;
           ev.preventDefault();
           ev.stopPropagation();
           I.press(act);
-        }, pointerup: () => I.release(act), pointerleave: () => I.release(act) }, glyph(map2, color), c3, n, h("kbd", {}, locked || key));
+        }, pointerup: (ev) => {
+          if (!ev.button) I.release(act);
+        }, pointerleave: () => I.release(act) }, glyph(map2, color), c3, n, h("kbd", {}, locked || keymap.of(act, true)));
         this.slots.push({ el: e, cv: c3, n });
         return e;
       };
-      this.bar.replaceChildren(slot(UI_GLYPHS.attack, H2.color, KEYS[0], "Attaque", "attack"), ...D2.skills.map((s2, i) => slot(s2.glyph, s2.color, KEYS[i + 1], H2.level >= s2.unlock ? `${s2.name} : ${s2.blurb} Coût ${s2.cost}.` : `${s2.name}, au niveau ${s2.unlock}`, ["s1", "s2", "s3", "s4"][i], H2.level >= s2.unlock ? "" : `Niv. ${s2.unlock}`)), h("span", { class: "gap" }), slot(UI_GLYPHS.flask, "#ff6a5a", "A", "Fiole de soin", "flask"), slot(UI_GLYPHS.dash, "#dfe9dc", "Espace", "Esquive", "dash"), slot(UI_GLYPHS.mount, "#c8a878", "V", "Monture", "mount"));
+      this.bar.replaceChildren(slot(UI_GLYPHS.attack, H2.color, "Attaque", "attack"), ...D2.skills.map((s2, i) => slot(s2.glyph, s2.color, H2.level >= s2.unlock ? `${s2.name} : ${s2.blurb} Coût ${s2.cost}.` : `${s2.name}, au niveau ${s2.unlock}`, ["s1", "s2", "s3", "s4"][i], H2.level >= s2.unlock ? "" : `Niv. ${s2.unlock}`)), h("span", { class: "gap" }), slot(UI_GLYPHS.flask, "#ff6a5a", "Fiole de soin", "flask"), slot(UI_GLYPHS.dash, "#dfe9dc", "Esquive", "dash"), slot(UI_GLYPHS.mount, "#c8a878", "Monture", "mount"));
       this.touch.replaceChildren(...[["s4", 3], ["s3", 2], ["s2", 1], ["s1", 0]].map(([act, i]) => this.pad(act, H2.def.skills[i].glyph, H2.def.skills[i].color, H2.level < H2.def.skills[i].unlock)), this.pad("mount", UI_GLYPHS.mount, "#c8a878"), this.pad("flask", UI_GLYPHS.flask, "#ff6a5a"), this.pad("dash", UI_GLYPHS.dash, "#f0e4c6"), this.pad("interact", UI_GLYPHS.hand, "#ffe9a0"), this.pad("attack", UI_GLYPHS.attack, H2.color));
       this.who.replaceChildren(arch3(copy(a.portrait(dressed(H2.save))), "face"), h("span", { class: "who" }, h("b", {}, H2.save.name), h("i", {}, `${D2.name}, niveau ${H2.level}`), h("i", { class: "gold" }, this.money)));
       this.zoneName.textContent = g5.duel ? `Épreuve ${TRIALS[g5.duel.rank].name.toLowerCase()}` : g5.rift ? `Faille ${g5.rift.tier}` : g5.area?.name ?? ZONES[g5.place.zone].name;
@@ -46657,7 +47055,7 @@ void main(){
     }
     track() {
       const g5 = this.app.game, list2 = g5.running().slice(0, 4), first = !list2.length && !Object.keys(g5.hero.save.quests).length, far = (q2) => (q2.goal.type === "touch" || q2.goal.type === "talk") && q2.goal.at ? `${q2.goal.at}, ${ZONES[q2.zone].name}` : ZONES[q2.zone].name;
-      this.side.replaceChildren(...first ? [h("div", { class: "quest" }, h("b", {}, g5.town ? "Bienvenue à Haute-Cloche" : "Sans quête"), h("span", {}, g5.town ? "Parlez à ceux qui portent un point d’exclamation." : "On embauche à Haute-Cloche. Touche P pour y rentrer."))] : list2.map((q2) => {
+      this.side.replaceChildren(...first ? [h("div", { class: "quest" }, h("b", {}, g5.town ? "Bienvenue à Haute-Cloche" : "Sans quête"), h("span", {}, g5.town ? "Parlez à ceux qui portent un point d’exclamation." : `On embauche à Haute-Cloche. ${keyed("portal", "un portail pour y rentrer.")}`))] : list2.map((q2) => {
         const s2 = g5.quest(q2.id), n = g5.goalCount(q2);
         return h("div", { class: `quest${q2.main ? " main" : ""}${s2.state === "ready" ? " ready" : ""}` }, h("b", {}, q2.name), h("span", {}, s2.state === "ready" ? `Retournez voir ${midName(NPCS[q2.giver].name)}${homeOf(q2.giver) ? `, à ${townOf(q2.giver)}` : ""}` : `${q2.todo}${n > 1 ? `, ${s2.n} sur ${n}` : ""}`), h("i", {}, s2.state === "ready" ? "Haute-Cloche" : far(q2)));
       }), ...this.hunt());
@@ -46671,7 +47069,7 @@ void main(){
         this.mates.replaceChildren(...all.map((p2) => {
           const life = h("i"), at3 = placeOf(P2, p2.id);
           this.bars.set(p2.id, life);
-          return h("button", { class: `mate${at3 ? " away" : ""}${p2.dead && !at3 ? " down" : ""}`, style: `--k:${p2.color}`, title: "Votre groupe (O)", click: () => this.app.input.press("party") }, h("b", {}, p2.name), h("i", { class: "lvl" }, String(p2.level)), at3 ? h("i", { class: "at" }, at3) : p2.dead ? h("i", { class: "at" }, "À terre : F pour relever") : h("span", { class: "vital" }, life));
+          return h("button", { class: `mate${at3 ? " away" : ""}${p2.dead && !at3 ? " down" : ""}`, style: `--k:${p2.color}`, title: `Votre groupe${inKey("party")}`, click: () => this.app.input.press("party") }, h("b", {}, p2.name), h("i", { class: "lvl" }, String(p2.level)), at3 ? h("i", { class: "at" }, at3) : p2.dead ? h("i", { class: "at" }, keymap.of("interact") ? `À terre : ${keymap.of("interact")} pour relever` : "À terre") : h("span", { class: "vital" }, life));
         }));
         this.app.root.style.setProperty("--mates", `${all.length * 50}px`);
       }
@@ -46760,11 +47158,11 @@ void main(){
   // src/ui/Loading.ts
   var TIPS2 = [
     "Les bornes de pierre se réveillent quand vous passez devant. Ensuite, la carte vous y ramène.",
-    "Touche P : un portail vers Haute-Cloche. Il vous attend sur la place pour le retour.",
+    () => keyed("portal", "un portail vers Haute-Cloche. Il vous attend sur la place pour le retour."),
     "Une esquive traverse tout, même un géant. Surtout un géant.",
     "Les zones rouges au sol se remplissent avant de frapper. Vous avez le temps. Pas beaucoup.",
     "Une fiole soigne sur-le-champ. Elles se remplissent toutes en ville.",
-    "Touche H : la garde-robe. Ce que vous avez ramassé une fois, vous pouvez le porter à vie.",
+    () => keyed("wardrobe", "la garde-robe. Ce que vous avez ramassé une fois, vous pouvez le porter à vie."),
     "Les îles des étangs cachent des coffres. Il faut une monture qui nage, ou qui saute.",
     "Un champion porte son pouvoir dans son nom. Lisez avant de charger.",
     "Le coffre de la Doyenne Aude est commun à tous vos personnages.",
@@ -46828,8 +47226,9 @@ void main(){
       let i = Math.floor(Math.random() * pool.length);
       if (pool === TIPS2 && i === this.last) i = (i + 1) % pool.length;
       if (pool === TIPS2) this.last = i;
+      const tip = pool[i];
       const foe = boss2 && z.kind === "dungeon" && g5.hero.save.seen.includes(z.id) ? `${boss2.name}, ${boss2.title}` : "";
-      this.el.replaceChildren(h("div", { class: "voyage-art" }), h("div", { class: "voyage-text" }, h("h2", {}, to.title), h("p", { class: "where" }, foe ? `${to.sub} Gardien : ${foe}.` : to.sub), goal ? h("p", { class: "goal" }, `Quête principale : ${goal.zone === to.zone ? goal.todo : `${goal.todo}. ${ZONES[goal.zone].name}, tout au nord`}`) : h("p", { class: "tip" }, pool[i])), h("div", { class: "voyage-bar", role: "progressbar", "aria-label": "Chargement", "aria-valuemin": 0, "aria-valuemax": 100 }, ...this.panes));
+      this.el.replaceChildren(h("div", { class: "voyage-art" }), h("div", { class: "voyage-text" }, h("h2", {}, to.title), h("p", { class: "where" }, foe ? `${to.sub} Gardien : ${foe}.` : to.sub), goal ? h("p", { class: "goal" }, `Quête principale : ${goal.zone === to.zone ? goal.todo : `${goal.todo}. ${ZONES[goal.zone].name}, tout au nord`}`) : h("p", { class: "tip" }, typeof tip === "string" ? tip : tip())), h("div", { class: "voyage-bar", role: "progressbar", "aria-label": "Chargement", "aria-valuemin": 0, "aria-valuemax": 100 }, ...this.panes));
       this.el.classList.remove("out");
       this.el.hidden = false;
       this.lit = -1;
@@ -47742,7 +48141,7 @@ void main(){
       "div",
       { class: "talk-body" },
       h("p", { class: "big" }, `${g5.hero.save.name} s’effondre.`),
-      friend ? h("p", { class: "gold" }, "Tenez bon : un autre joueur peut encore vous relever, avec la touche F.") : "",
+      friend ? h("p", { class: "gold" }, "Tenez bon : un autre joueur peut encore vous relever.") : "",
       h("p", {}, D2 ? "L’arbre rend toujours ses morts : vous ne perdez rien." : g5.lost ? `Vous perdez ${coins(g5.lost)} pièces d’or. Votre équipement est intact.` : "Votre équipement est intact."),
       b ? h("p", { class: "dim" }, `Conseil : ${(BOSSES[b.kind]?.habits ?? [""])[Math.floor(Math.random() * 3)]}`) : "",
       h("div", { class: "row" }, D2 ? h("button", { class: "btn gold", click: () => {
@@ -47801,7 +48200,7 @@ void main(){
   }
   var DEMO = { charge: ["dash", 0.6], seisme: ["chop", 0.8], tourbillon: ["back", 0.6], danse: ["slash", 0.5], eventail: ["slash", 0.5] };
   function talents(A4, C2) {
-    const g5 = A4.game, H2 = g5.hero, S4 = H2.save, D2 = H2.def, N5 = nave2(A4, "skills", "Votre héros. Glissez pour le tourner."), gear = armed(S4), KEY2 = ["Clic droit", "E", "R", "T"], try_ = (id) => {
+    const g5 = A4.game, H2 = g5.hero, S4 = H2.save, D2 = H2.def, N5 = nave2(A4, "skills", "Votre héros. Glissez pour le tourner."), gear = armed(S4), try_ = (id) => {
       const [a, t] = DEMO[id] ?? ["cast", 0.7];
       A4.scene.play(a, t);
       A4.audio.play("swing", 0.4);
@@ -47823,14 +48222,14 @@ void main(){
       draw();
     };
     const row = (id, name, text, pic, lock2 = 0, most = MAX_RANK, sub2 = null) => {
-      const r = S4.ranks[id] ?? 0, cap2 = rankCap(id, S4.level), wait = r >= cap2 && cap2 < most, off = lock2 > H2.level, face2 = h(sub2 ? "button" : "span", sub2 ? { class: "cell", "aria-label": `Montrer ${name}`, click: () => {
+      const r = S4.ranks[id] ?? 0, cap3 = rankCap(id, S4.level), wait = r >= cap3 && cap3 < most, off = lock2 > H2.level, face2 = h(sub2 ? "button" : "span", sub2 ? { class: "cell", "aria-label": `Montrer ${name}`, click: () => {
         if (!off) try_(id);
       } } : { class: "cell" }, pic);
-      return h("div", { class: `talent${off ? " off" : ""}` }, face2, h("div", {}, h("h3", {}, name), h("p", {}, text), sub2, h("div", { class: "pips", "aria-label": `Rang ${r} sur ${most}` }, ...Array.from({ length: most }, (_, i) => h("i", { class: i < r ? "on" : i >= cap2 ? "far" : "" })))), off ? h("b", { class: "dim" }, `Niveau ${lock2}`) : h("button", { class: `mini plus${S4.points > 0 && r < cap2 ? " on" : ""}`, "aria-label": `Améliorer ${name}`, disabled: S4.points <= 0 || r >= cap2, click: () => up2(id, !!sub2) }, r >= most ? "Max" : wait ? `Niv. ${MASTERY}` : "+"));
+      return h("div", { class: `talent${off ? " off" : ""}` }, face2, h("div", {}, h("h3", {}, name), h("p", {}, text), sub2, h("div", { class: "pips", "aria-label": `Rang ${r} sur ${most}` }, ...Array.from({ length: most }, (_, i) => h("i", { class: i < r ? "on" : i >= cap3 ? "far" : "" })))), off ? h("b", { class: "dim" }, `Niveau ${lock2}`) : h("button", { class: `mini plus${S4.points > 0 && r < cap3 ? " on" : ""}`, "aria-label": `Améliorer ${name}`, disabled: S4.points <= 0 || r >= cap3, click: () => up2(id, !!sub2) }, r >= most ? "Max" : wait ? `Niv. ${MASTERY}` : "+"));
     };
     const draw = () => {
       const a = N5.left.scrollTop, b = N5.right.scrollTop;
-      N5.left.replaceChildren(h("h3", {}, "Compétences", h("small", {}, "+14 % de dégâts par rang")), ...D2.skills.map((s2, i) => row(s2.id, s2.name, s2.blurb, glyph(s2.glyph, s2.color), s2.unlock, MAX_RANK, h("p", { class: "dim cost" }, h("kbd", {}, KEY2[i]), `Coût ${s2.cost}, recharge ${String(s2.cd).replace(".", ",")} s`))), h("p", { class: "dim" }, D2.trait));
+      N5.left.replaceChildren(h("h3", {}, "Compétences", h("small", {}, "+14 % de dégâts par rang")), ...D2.skills.map((s2, i) => row(s2.id, s2.name, s2.blurb, glyph(s2.glyph, s2.color), s2.unlock, MAX_RANK, h("p", { class: "dim cost" }, h("kbd", {}, keymap.of(["s1", "s2", "s3", "s4"][i])), `Coût ${s2.cost}, recharge ${String(s2.cd).replace(".", ",")} s`))), h("p", { class: "dim" }, D2.trait));
       N5.right.replaceChildren(h("h3", {}, "Constitution"), ...PASSIVES.map((p2, i) => row(p2.id, p2.name, p2.blurb, glyph([UI_GLYPHS.attack, UI_GLYPHS.flask, UI_GLYPHS.dash, D2.skills[3].glyph, SLOT_GLYPH.shield, UI_GLYPHS.mount, SLOT_GLYPH.amulet, SLOT_GLYPH.ring][i], D2.color), p2.from > 1 ? p2.from : 0, MAX_PASSIVE)));
       N5.foot.replaceChildren(h("p", { class: `plaque${S4.points ? " lit" : ""}` }, h("b", {}, S4.points ? `${S4.points} point${S4.points > 1 ? "s" : ""} à dépenser` : S4.level >= MAX_LEVEL ? "Niveau 100" : `Niveau ${S4.level}`), S4.points ? "Touchez une compétence pour la voir." : S4.level >= MAX_LEVEL ? "Tous vos points sont dépensés." : "Prochain point au niveau suivant."));
       N5.left.scrollTop = a;
@@ -48915,7 +49314,7 @@ void main(){
   }
 
   // src/ui/Interface.ts
-  var PAGES = [["inventory", "Sac", "I", UI_GLYPHS.bag], ["wardrobe", "Garde-robe", "H", UI_GLYPHS.robe], ["stables", "Montures", "G", UI_GLYPHS.mount], ["talents", "Talents", "K", UI_GLYPHS.star], ["journal", "Journal", "J", UI_GLYPHS.book], ["codex", "Codex", "C", UI_GLYPHS.codex], ["beasts", "Bestiaire", "B", UI_GLYPHS.horns], ["map", "Carte", "M", UI_GLYPHS.chart]];
+  var PAGES = [["inventory", "Sac", UI_GLYPHS.bag], ["wardrobe", "Garde-robe", UI_GLYPHS.robe], ["stables", "Montures", UI_GLYPHS.mount], ["talents", "Talents", UI_GLYPHS.star], ["journal", "Journal", UI_GLYPHS.book], ["codex", "Codex", UI_GLYPHS.codex], ["beasts", "Bestiaire", UI_GLYPHS.horns], ["map", "Carte", UI_GLYPHS.chart]];
   var PANELS2 = PAGES.map((p2) => p2[0]);
   var Interface = class {
     constructor(app) {
@@ -48939,7 +49338,7 @@ void main(){
       addEventListener("pointerdown", skip, { capture: true });
       addEventListener("keydown", (e) => {
         if (!this.busy || this.win.open || e.ctrlKey || e.metaKey || e.altKey) return;
-        if (e.key.toLowerCase() === "n" || e.key === "Tab") return;
+        if (this.app.input.map.find(e) === "mute" || e.key === "Tab") return;
         e.preventDefault();
         e.stopImmediatePropagation();
         if (e.repeat) return;
@@ -49006,7 +49405,7 @@ void main(){
       W3.dataset.title = title;
       const purse = S4 && !this.locked && !/\bband\b/.test(cls) ? h("b", { class: "purse-top gold" }, `${coins(S4.gold)} or`) : null, out = this.locked ? null : h("button", { class: "x", "aria-label": "Fermer", title: "Fermer (Échap)", click: () => this.close() }, "×");
       W3.className = `win ${cls}`;
-      W3.replaceChildren(h("div", { class: "sheet-win", tabindex: -1, autofocus: true }, h("header", { class: "bar" }, h("h2", { id: "win-title" }, title), here ? h("nav", { class: "bays", "aria-label": "Pages" }, ...PAGES.map(([a, name, key, pic]) => h("button", { class: `bay arch${a === here ? " on" : ""}`, "aria-current": a === here ? "page" : false, title: `${name} (${key})`, click: () => {
+      W3.replaceChildren(h("div", { class: "sheet-win", tabindex: -1, autofocus: true }, h("header", { class: "bar" }, h("h2", { id: "win-title" }, title), here ? h("nav", { class: "bays", "aria-label": "Pages" }, ...PAGES.map(([a, name, pic]) => h("button", { class: `bay arch${a === here ? " on" : ""}`, "aria-current": a === here ? "page" : false, title: `${name}${inKey(a)}`, click: () => {
         if (a !== here) this.open(a);
       } }, glyph(pic, "#cfe3dc"), h("span", {}, name)))) : null, purse, out), body3));
       W3.setAttribute("aria-labelledby", "win-title");
@@ -49191,7 +49590,7 @@ void main(){
         dist2.textContent = times((+e2.value).toFixed(2));
         e2.style.setProperty("--v", part(e2.value));
       }, change: apply2, style: `--v:${part(back)}` }), dist2);
-      const q2 = [["auto", "Automatique"], ["haute", "Haute"], ["basse", "Basse"]], keys = [["ZQSD ou WASD", "Se déplacer"], ["Clic gauche", "Attaquer, parler"], ["Clic droit, E, R, T", "Compétences"], ["Espace", "Esquiver"], ["A ou 6", "Boire une fiole"], ["F", "Interagir, ramasser"], ["V", "Monture"], ["P", "Portail vers la capitale"], ["I, K, J", "Sac, talents, journal"], ["H", "Garde-robe, défis et trésors"], ["G", "Choisir sa monture"], ["X", "Gestes : danser, saluer, s’asseoir"], ["Molette, Page haut et bas", "Rapprocher ou éloigner la vue"], ["M", "Carte"], ["B", "Bestiaire"], ["C", "Codex : tous les objets et où les trouver"], ["O", "Jouer à plusieurs"], ["Entrée", "Écrire aux autres joueurs"], ["N", "Couper le son"], ...shut2() ? [["F11", "Plein écran"]] : []];
+      const q2 = [["auto", "Automatique"], ["haute", "Haute"], ["basse", "Basse"]], keys = [["ZQSD ou flèches", "Se déplacer"], ["Échap", "Pause"], ["Molette", "Rapprocher ou éloigner la vue"], ...shut2() ? [["F11", "Plein écran"]] : []];
       return h(
         "div",
         { class: "talk-body" },
@@ -49215,8 +49614,13 @@ void main(){
             b.setAttribute("aria-pressed", String(b === e.currentTarget));
           }
         } }, t)))), far, tick("Secousses de caméra", "shake", "Désactivez si le mouvement vous gêne."), tick("Chiffres de dégâts", "numbers", "Au-dessus des ennemis touchés."), tick("Pseudos", "names", "Au-dessus de votre personnage et des autres joueurs.")),
-        h("section", {}, h("h3", {}, "Commandes"), h("dl", { class: "keys" }, ...keys.flatMap(([k, t]) => [h("dt", {}, k), h("dd", {}, t)])))
+        shortcuts(A4, this.inGame),
+        h("section", {}, h("h3", {}, "Touches fixes"), h("dl", { class: "keys" }, ...keys.flatMap(([k, t]) => [h("dt", {}, k), h("dd", {}, t)])))
       );
+    }
+    /** Shortcuts have moved, or the keyboard has said what is printed on its keys. */
+    rekeyed() {
+      if (this.inGame) this.hud.refresh();
     }
     // ---- shortcuts ----------------------------------------------------------------------------------
     act(a) {
@@ -49355,7 +49759,7 @@ void main(){
   var HAIR_NAMES = ["Rasé", "Court", "Long", "Queue", "Nattes", "Crête", "Boucles", "Chignon"];
   var BEARD_NAMES = ["Aucune", "Courte", "Pleine", "Longue"];
   var MARK_NAMES = ["Aucune", "Cicatrice", "Crâne peint", "Masque noir", "Runes", "Cache-œil"];
-  var NAMES = ["Aldric", "Maude", "Yseult", "Corentin", "Ombeline", "Gauvain", "Sibylle", "Thibaut", "Hersende", "Lancelin", "Bertille", "Evrard", "Mélisande", "Renaud", "Aélis", "Foulques"];
+  var NAMES2 = ["Aldric", "Maude", "Yseult", "Corentin", "Ombeline", "Gauvain", "Sibylle", "Thibaut", "Hersende", "Lancelin", "Bertille", "Evrard", "Mélisande", "Renaud", "Aélis", "Foulques"];
   var pick2 = (a) => a[Math.floor(Math.random() * a.length)];
   var Lobby = class {
     constructor(app) {
@@ -49368,7 +49772,7 @@ void main(){
     el;
     chosen = null;
     look = this.random("guerrier");
-    name = pick2(NAMES);
+    name = pick2(NAMES2);
     suit = 0;
     on = false;
     open() {
@@ -49518,7 +49922,7 @@ void main(){
       } }, "Au hasard")), ...face2.filter((x) => x !== null));
       N5.foot.replaceChildren(h("form", { class: "naming", submit: (e) => {
         e.preventDefault();
-        const n = this.name.trim() || pick2(NAMES), s2 = newHero(n, this.look);
+        const n = this.name.trim() || pick2(NAMES2), s2 = newHero(n, this.look);
         if (!this.helm) s2.mog.helm = "none";
         A4.store.gather(s2);
         A4.store.data.heroes.push(s2);
@@ -49791,6 +50195,8 @@ void main(){
     renderer.onTier = fit2;
     addEventListener("resize", fit2);
     input.onAction = (a) => ui.act(a);
+    input.map.load(store.data.settings.keys);
+    input.map.onChange = () => ui.rekeyed();
     let kept = 0;
     input.onZoom = (n) => {
       if (!ui.inGame) return;

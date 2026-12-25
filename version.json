@@ -1,16 +1,17 @@
 {
- "version": "0.19.1",
+ "version": "0.20.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Codex : plus d’aperçu au centre, la liste en grand",
-  "Montures : images entières, plus rien de coupé"
+  "Réglages : tous les raccourcis de sorts à votre goût",
+  "Touches, clic droit, clic molette, boutons latéraux",
+  "Clic droit pris en compte pendant que le gauche tient"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3050033,
-   "sha256": "09ce5d1d95db0e5ffc3f1e66563eb4d59054d2d9b08892d4903954c0f9b54343"
+   "size": 3065045,
+   "sha256": "e006386e9eafe749abdff27112afbc9032eb8823799376c5bd5a531965dc52ec"
   },
   {
    "path": "lanceur.css",
