@@ -19,6 +19,19 @@ const press = (list, b) => { for (const o of list) o.setAttribute('aria-pressed'
 const arms = all('.ratelier button'); for (const b of arms) b.addEventListener('click', () => { press(arms, b); swap($('#arme'), `img/arme-${b.dataset.id}.webp`); $('#arme-nom').textContent = b.getAttribute('aria-label'); $('#arme-ou').textContent = b.dataset.ou; $('#arme-mot').textContent = b.dataset.mot; });
 const foes = all('.gardiens button'); for (const b of foes) b.addEventListener('click', () => { press(foes, b); swap($('#gardien'), `img/${b.dataset.id}.webp`); $('#g-nom').textContent = b.textContent; $('#g-titre').textContent = b.dataset.titre; $('#g-mot').textContent = b.dataset.mot; });
 
+/* La bande-annonce part au clic, jamais toute seule. Sans script, la vidéo garde ses propres commandes. */
+{
+  const v = $('#film'), b = $('#lancer'), go = () => { b.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); }; v.controls = false; b.hidden = false;
+  b.addEventListener('click', go); v.addEventListener('click', () => { if (!b.hidden) go(); }); v.addEventListener('ended', () => { b.textContent = 'Revoir la bande-annonce'; b.hidden = false; v.controls = false; v.load(); });
+  $('#voir').addEventListener('click', go); new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused && !document.fullscreenElement) v.pause(); }).observe(v);
+}
+
+/* Les fenêtres du jeu : un onglet, une image. Les flèches passent de l'un à l'autre. */
+{
+  const tabs = all('.fenetres [role="tab"]'), show = (b, focus) => { for (const o of tabs) { const on = o === b; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; } const i = $('#f-img'); swap(i, `img/ui-${b.dataset.id}.webp`); i.alt = b.dataset.alt; $('#f-mot').textContent = b.dataset.mot; $('#fenetre').setAttribute('aria-labelledby', b.id); if (focus) b.focus(); };
+  tabs.forEach((b, i) => { b.addEventListener('click', () => show(b)); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
+}
+
 /* Les vitraux s'ouvrent au clic, au clavier, ou quand la souris s'y arrête. */
 {
   const items = all('.verriere li'), open = (li) => { for (const o of items) { const on = o === li; o.classList.toggle('ouvert', on); o.firstElementChild.setAttribute('aria-expanded', on); } }; let wait = 0;

@@ -4,35 +4,43 @@
 <meta charset="utf-8">
 <title>Arkenfall, action-RPG gothique en voxels</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Téléchargez Arkenfall pour Windows : cinq vocations, douze régions, huit gardiens, 193 armes et 68 montures, bâties cube par cube.">
+<meta name="description" content="Téléchargez Arkenfall pour Windows : cinq vocations, douze régions, huit gardiens, 193 armes et 69 montures, seul ou à quatre sur le même réseau.">
 <meta name="theme-color" content="#06161a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="Arkenfall"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
 <meta property="og:description" content="Un action-RPG gothique bâti cube par cube, pour Windows.">
-<meta property="og:image" content="https://raw.githubusercontent.com/EXCELIAPGI/LE-NEF-ENGLOUTI/main/docs/img/partage.jpg">
+<meta property="og:image" content="https://raw.githubusercontent.com/EXCELIAPGI/LE-NEF-ENGLOUTI/main/docs/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arkenfall : quatre héros sous le dragon du néant, une nuit de pleine lune."><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icone-192.png">
-<link rel="preload" as="image" href="img/place.webp"><link rel="stylesheet" href="site.css">
+<link rel="preload" as="image" href="img/une.webp"><link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#installer">Aller au téléchargement</a>
 <header class="surface">
-  <img class="ville" src="img/place.webp" width="2400" height="1350" alt="La grande place de Haute-Cloche au crépuscule : la cloche fendue au-dessus de sa fontaine, la cathédrale à gauche, les halles à droite.">
-  <nav aria-label="Dans la page"><a href="#armes">Armes</a><a href="#montures">Montures</a><a href="#regions">Régions</a><a href="#gardiens">Gardiens</a><a href="#installer">Installer</a></nav>
+  <img class="ville" src="img/une.webp" width="2560" height="1440" alt="Sous une lune énorme, un dragon noir et violet passe au-dessus de quatre héros : une voleuse en renard, un guerrier cornu, un démoniste à tête de bouc et un alchimiste.">
+  <nav aria-label="Dans la page"><a href="#armes">Armes</a><a href="#montures">Montures</a><a href="#regions">Régions</a><a href="#gardiens">Gardiens</a><a href="#plusieurs">À plusieurs</a><a href="#affiches">Affiches</a><a href="#installer">Installer</a></nav>
   <div class="titre">
     <h1>Arkenfall</h1>
     <p class="chapeau">Un action-RPG gothique bâti cube par cube. La mer s’est retirée de Haute-Cloche. En dessous, les cloches sonnent encore.</p>
-    <div class="gestes"><a class="or" href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe">Télécharger pour Windows</a></div>
-    <p class="menu">Version 0.15.1, 96 Mo, Windows 10 et 11. Gratuit, sans compte.</p>
+    <div class="gestes"><a class="or" href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe">Télécharger pour Windows</a><a class="pale" id="voir" href="#bande">Voir la bande-annonce</a></div>
+    <p class="menu">Version 0.21.1, 96 Mo, Windows 10 et 11. Gratuit, sans compte.</p>
   </div>
   <canvas id="eau" aria-hidden="true"></canvas>
 </header>
 
 <main>
+<section class="bande" id="bande" aria-labelledby="t-ban">
+  <div class="tete"><h2 id="t-ban">La bande-annonce</h2><p>Cinquante secondes tournées dans le jeu, avec sa musique.</p></div>
+  <div class="ecran"><video id="film" src="video/bande.mp4" poster="img/bande.webp" width="1600" height="900" preload="none" controls playsinline></video><button type="button" class="or" id="lancer" hidden>Lancer la bande-annonce</button></div>
+</section>
+
 <section class="recit">
   <h2>Huit actes pour refaire une cloche</h2>
   <p>On l’a fendue pour ne plus l’entendre. Depuis, chaque région paie sa part : un marais qui appelle les gens par leur prénom, un comté où il est midi depuis trop longtemps, un prieur resté dans son église quand l’eau est montée.</p>
   <p>Vous partez de Haute-Cloche, dernière ville debout, avec une arme ordinaire et une mauvaise raison de descendre.</p>
 </section>
+
+<figure class="cite"><img src="img/place.webp" width="2400" height="1350" loading="lazy" alt="La grande place de Haute-Cloche au crépuscule : la cloche fendue au-dessus de sa fontaine, la cathédrale à gauche, les halles à droite.">
+  <figcaption><h3>Haute-Cloche, la dernière ville debout</h3><p>Une cathédrale où l’on entre, une taverne où l’on chante, un arbre qui mène aux gardiens. Et un chat roux, qui a neuf vies et presque autant de cachettes.</p></figcaption></figure>
 
 <section class="vocations" aria-labelledby="t-voc">
   <h2 id="t-voc">Cinq vocations</h2>
@@ -58,9 +66,11 @@
 </section>
 
 <section class="montures" id="montures" aria-labelledby="t-mon">
-  <h2 id="t-mon">Soixante-huit montures, de la poule au dragon</h2>
+  <h2 id="t-mon">Soixante-neuf montures, de la poule au dragon</h2>
   <p>Toutes à la même échelle. Les chevaux s’achètent aux écuries, le reste se mérite : marchands, quêtes, défis.</p>
-  <ul class="defile" tabindex="0" aria-label="Quelques montures"><li><img src="img/monture-hen.webp" width="272" height="271" style="width:169px" loading="lazy" alt=""><span>Poule de combat</span></li><li><img src="img/monture-warhorse.webp" width="363" height="320" style="width:225px" loading="lazy" alt=""><span>Destrier bardé</span></li><li><img src="img/monture-ballon.webp" width="362" height="788" style="width:224px" loading="lazy" alt=""><span>Ballon des hauteurs</span></li><li><img src="img/monture-bonedragon.webp" width="1142" height="642" style="width:708px" loading="lazy" alt=""><span>Dragon squelette</span></li><li><img src="img/monture-snail.webp" width="407" height="437" style="width:252px" loading="lazy" alt=""><span>Escargot de siège</span></li><li><img src="img/monture-griffon.webp" width="383" height="290" style="width:237px" loading="lazy" alt=""><span>Griffon du Col</span></li><li><img src="img/monture-carrosse.webp" width="574" height="458" style="width:356px" loading="lazy" alt=""><span>Carrosse sans chevaux</span></li><li><img src="img/monture-chameau.webp" width="460" height="411" style="width:285px" loading="lazy" alt=""><span>Chameau des caravanes</span></li><li><img src="img/monture-hibou.webp" width="401" height="469" style="width:249px" loading="lazy" alt=""><span>Hibou grand-duc</span></li><li><img src="img/monture-loco.webp" width="596" height="526" style="width:370px" loading="lazy" alt=""><span>La Petite Vapeur</span></li><li><img src="img/monture-lion.webp" width="480" height="343" style="width:298px" loading="lazy" alt=""><span>Lion de cristal</span></li><li><img src="img/monture-rhino.webp" width="571" height="345" style="width:354px" loading="lazy" alt=""><span>Rhinocéros de basalte</span></li><li><img src="img/monture-raie.webp" width="779" height="433" style="width:483px" loading="lazy" alt=""><span>Raie manta</span></li><li><img src="img/monture-hydra.webp" width="764" height="429" style="width:474px" loading="lazy" alt=""><span>Hydre des marais</span></li><li><img src="img/monture-serpent.webp" width="459" height="407" style="width:285px" loading="lazy" alt=""><span>Serpent-nuage</span></li><li><img src="img/monture-cygne.webp" width="494" height="579" style="width:306px" loading="lazy" alt=""><span>Cygne géant</span></li><li><img src="img/monture-whale.webp" width="920" height="522" style="width:570px" loading="lazy" alt=""><span>Baleine des brumes</span></li></ul>
+  <ul class="defile" tabindex="0" aria-label="Quelques montures"><li><img src="img/monture-hen.webp" width="272" height="271" style="width:169px" loading="lazy" alt=""><span>Poule de combat</span></li><li><img src="img/monture-warhorse.webp" width="363" height="320" style="width:225px" loading="lazy" alt=""><span>Destrier bardé</span></li><li><img src="img/monture-ballon.webp" width="362" height="788" style="width:224px" loading="lazy" alt=""><span>Ballon des hauteurs</span></li><li><img src="img/monture-nightwyrm.webp" width="1719" height="915" style="width:1066px" loading="lazy" alt=""><span>Dragon du néant</span></li><li><img src="img/monture-snail.webp" width="407" height="437" style="width:252px" loading="lazy" alt=""><span>Escargot de siège</span></li><li><img src="img/monture-griffon.webp" width="383" height="290" style="width:237px" loading="lazy" alt=""><span>Griffon du Col</span></li><li><img src="img/monture-mimine.webp" width="387" height="317" style="width:240px" loading="lazy" alt=""><span>Mimine, en grand</span></li><li><img src="img/monture-carrosse.webp" width="574" height="458" style="width:356px" loading="lazy" alt=""><span>Carrosse sans chevaux</span></li><li><img src="img/monture-chameau.webp" width="460" height="411" style="width:285px" loading="lazy" alt=""><span>Chameau des caravanes</span></li><li><img src="img/monture-hibou.webp" width="401" height="469" style="width:249px" loading="lazy" alt=""><span>Hibou grand-duc</span></li><li><img src="img/monture-loco.webp" width="596" height="526" style="width:370px" loading="lazy" alt=""><span>La Petite Vapeur</span></li><li><img src="img/monture-lion.webp" width="480" height="343" style="width:298px" loading="lazy" alt=""><span>Lion de cristal</span></li><li><img src="img/monture-frostwyrm.webp" width="1361" height="642" style="width:844px" loading="lazy" alt=""><span>Dragon de givre</span></li><li><img src="img/monture-rhino.webp" width="571" height="345" style="width:354px" loading="lazy" alt=""><span>Rhinocéros de basalte</span></li><li><img src="img/monture-raie.webp" width="779" height="433" style="width:483px" loading="lazy" alt=""><span>Raie manta</span></li><li><img src="img/monture-hydra.webp" width="764" height="429" style="width:474px" loading="lazy" alt=""><span>Hydre des marais</span></li><li><img src="img/monture-serpent.webp" width="459" height="407" style="width:285px" loading="lazy" alt=""><span>Serpent-nuage</span></li><li><img src="img/monture-bonedragon.webp" width="1142" height="642" style="width:708px" loading="lazy" alt=""><span>Dragon squelette</span></li><li><img src="img/monture-phoenix.webp" width="446" height="380" style="width:277px" loading="lazy" alt=""><span>Phénix</span></li><li><img src="img/monture-cygne.webp" width="494" height="579" style="width:306px" loading="lazy" alt=""><span>Cygne géant</span></li><li><img src="img/monture-whale.webp" width="920" height="522" style="width:570px" loading="lazy" alt=""><span>Baleine des brumes</span></li></ul>
+  <div class="exploits"><div><h3>Celles qu’aucun marchand ne vend</h3><p>Elles font leur entrée la première fois : du ciel, de sous la terre ou au grand galop.</p></div>
+    <dl><div><dt>Dragon de givre</dt><dd>Refermer cent failles dans les temps.</dd></div><div><dt>Dragon du néant</dt><dd>Vaincre les huit gardiens à l’Arbre aux Épreuves, en Abîme, la pire des cinq difficultés.</dd></div><div><dt>Dragon squelette</dt><dd>Battre Kharn-Aza quarante fois, dont une en Abîme.</dd></div><div><dt>Phénix</dt><dd>Vaincre dix gardiens sans être touché.</dd></div></dl></div>
 </section>
 
 <section class="regions" id="regions" aria-labelledby="t-reg">
@@ -82,10 +92,38 @@
   </ul>
 </section>
 
+<section class="scenes" aria-labelledby="t-sce">
+  <div><h2 id="t-sce">On n’arrive nulle part sans être vu</h2>
+    <p>La première fois qu’on entre dans une région, la caméra en fait le tour : son monument, son bourg, la porte de son donjon. Les huit gardiens ont droit à leur réveil, puis à leur chute.</p>
+    <p>Et pendant le trajet, l’écran de chargement montre déjà l’endroit où vous allez. Échap passe une scène ; les réglages les rejouent à chaque fois, ou plus jamais.</p></div>
+  <img class="haut" src="img/reveil.webp" width="1600" height="900" loading="lazy" alt="Kharn-Aza, le Dragon d’Os, se redresse parmi les cristaux de glace.">
+  <img class="gauche" src="img/charge-nues.webp" width="1600" height="900" loading="lazy" alt="Écran de chargement de l’Archipel des Nues : le héros de dos devant un temple suspendu, et la route qu’il reste à faire.">
+  <img class="droite" src="img/charge-corail.webp" width="1600" height="900" loading="lazy" alt="Écran de chargement des Jardins de Corail : le héros de dos parmi les coraux et les méduses.">
+</section>
+
 <section class="gardiens" id="gardiens" aria-labelledby="t-gar">
   <img id="gardien" src="img/prieur.webp" loading="lazy" width="1920" height="1080" alt="">
   <div class="fiche" aria-live="polite"><h2 id="t-gar">Au fond, huit gardiens</h2><p class="nom" id="g-nom">Anselme</p><p class="role" id="g-titre">le Prieur englouti</p><p id="g-mot">Il a refusé d’abandonner son église. Elle non plus ne l’a pas lâché.</p></div>
   <ul><li><button type="button" data-id="prieur" data-titre="le Prieur englouti" data-mot="Il a refusé d’abandonner son église. Elle non plus ne l’a pas lâché." aria-pressed="true">Anselme</button></li><li><button type="button" data-id="roirat" data-titre="le Roi-Rat" data-mot="Les rats l’ont élu. Puis nourri. Puis ils n’ont plus osé arrêter." aria-pressed="false">Rognard</button></li><li><button type="button" data-id="mere" data-titre="la Mère des Racines" data-mot="La forêt avait une mère. On lui a pendu ses enfants." aria-pressed="false">Ysmère</button></li><li><button type="button" data-id="colosse" data-titre="le Colosse de Forge" data-mot="Le dernier ouvrage de la forge. Il a fini le travail, puis les ouvriers." aria-pressed="false">Vorgrim</button></li><li><button type="button" data-id="dragon" data-titre="le Dragon d’Os" data-mot="Mort depuis mille ans. Personne n’a osé le lui dire." aria-pressed="false">Kharn-Aza</button></li><li><button type="button" data-id="comtesse" data-titre="la Comtesse écarlate" data-mot="Elle n’a jamais tué personne. Elle leur prend leur avenir, et il se trouve qu’ils en avaient besoin." aria-pressed="false">Vespre</button></li><li><button type="button" data-id="aude" data-titre="l’Heure arrêtée" data-mot="Elle a signé la sentence des enfants, puis elle a arrêté l’horloge pour ne pas entendre la cloche." aria-pressed="false">Aude la Première</button></li><li><button type="button" data-id="oeil" data-titre="le dernier trou du monde" data-mot="Il n’est pas entré dans le monde. C’est le monde qui est dedans." aria-pressed="false">L’Œil sans Fond</button></li></ul>
+</section>
+
+<section class="plusieurs" id="plusieurs" aria-labelledby="t-plu">
+  <img src="img/quatre.webp" width="2240" height="1260" loading="lazy" alt="Corvin, Aubrac, Maude et Isolde, leur nom au-dessus de la tête, autour du colosse Vorgrim qui frappe le sol.">
+  <div class="propos"><div><h2 id="t-plu">À quatre sur le même réseau</h2>
+    <p>Chacun sur son PC, avec son héros, son butin et ses quêtes. La carte se découvre ensemble, on se relève les uns les autres, on s’écrit sans lâcher son arme. Les monstres, eux, ont compté combien vous étiez.</p></div>
+    <div><ol><li>L’un appuie sur O, puis sur « Ouvrir ».</li><li>Windows lui demande si Arkenfall peut utiliser le réseau privé. Sans cet accord, les autres ne trouvent pas la partie.</li><li>Les autres appuient sur O : la partie apparaît, il reste à la rejoindre.</li></ol>
+    <p class="note">Il faut la même version pour tous. Le lanceur s’en occupe à chaque ouverture.</p></div></div>
+</section>
+
+<section class="fenetres" aria-labelledby="t-fen">
+  <div class="tete"><h2 id="t-fen">Tout tombe sous la main</h2>
+    <ul role="tablist" aria-label="Fenêtres du jeu"><li role="presentation"><button type="button" role="tab" id="o-sac" aria-controls="fenetre" aria-selected="true" tabindex="0" data-id="sac" data-mot="120 places dans une petite fenêtre qui se déplace, pendant que le monde continue derrière. Ce que chaque objet changerait s’affiche en vert ou en rouge avant de l’équiper." data-alt="Le sac ouvert en jeu : la grille des objets, la fiche d’un marteau légendaire et les statistiques du héros.">Sac</button></li><li role="presentation"><button type="button" role="tab" id="o-codex" aria-controls="fenetre" aria-selected="false" tabindex="-1" data-id="codex" data-mot="Les 380 objets du jeu, et pour chacun tous les moyens de l’obtenir : régions, gardiens et chances exactes, défis, marchands et prix." data-alt="Le codex à la page des montures, avec la fiche du dragon du néant.">Codex</button></li><li role="presentation"><button type="button" role="tab" id="o-raccourcis" aria-controls="fenetre" aria-selected="false" tabindex="-1" data-id="raccourcis" data-mot="Chaque sort et chaque menu prend la touche ou le bouton de souris que vous voulez, deux par action. Une touche déjà prise s’échange toute seule." data-alt="Les réglages des raccourcis : deux cases par action, clavier ou souris.">Raccourcis</button></li><li role="presentation"><button type="button" role="tab" id="o-carte" aria-controls="fenetre" aria-selected="false" tabindex="-1" data-id="carte" data-mot="Haute-Cloche et les douze régions en relief. On voyage de borne en borne, et l’on voit où la quête attend." data-alt="La carte en relief de Haute-Cloche, avec ses marchands et ses quêtes.">Carte</button></li></ul></div>
+  <div id="fenetre" role="tabpanel" aria-labelledby="o-sac"><img id="f-img" src="img/ui-sac.webp" width="1600" height="900" loading="lazy" alt="Le sac ouvert en jeu : la grille des objets, la fiche d’un marteau légendaire et les statistiques du héros."><p id="f-mot">120 places dans une petite fenêtre qui se déplace, pendant que le monde continue derrière. Ce que chaque objet changerait s’affiche en vert ou en rouge avant de l’équiper.</p></div>
+</section>
+
+<section class="affiches" id="affiches" aria-labelledby="t-aff">
+  <div class="tete"><h2 id="t-aff">Des affiches en 4K</h2><p>Pour un fond d’écran, un mur ou un message à quelqu’un. Un clic ouvre l’image en grand. <a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-promo.zip">Toutes les affiches et les logos (zip)</a></p></div>
+  <ul><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-neant.jpg"><img src="img/affiche-neant.webp" width="960" height="540" loading="lazy" alt=""><span>Quatre héros sous le dragon du néant</span></a></li><li style="--r:0.667"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-neant-haut.jpg"><img src="img/affiche-neant-haut.webp" width="600" height="900" loading="lazy" alt=""><span>La même nuit, en hauteur</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-quatre.jpg"><img src="img/affiche-quatre.webp" width="960" height="540" loading="lazy" alt=""><span>À quatre contre Vorgrim</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-kharn-aza.jpg"><img src="img/affiche-kharn-aza.webp" width="960" height="540" loading="lazy" alt=""><span>Le réveil de Kharn-Aza</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-givre.jpg"><img src="img/affiche-givre.webp" width="960" height="540" loading="lazy" alt=""><span>Le dragon de givre au Col</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-aude.jpg"><img src="img/affiche-aude.webp" width="960" height="540" loading="lazy" alt=""><span>Le réveil d’Aude la Première</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-oeil.jpg"><img src="img/affiche-oeil.webp" width="960" height="540" loading="lazy" alt=""><span>Le réveil de l’Œil sans Fond</span></a></li><li style="--r:0.800"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-arche.jpg"><img src="img/affiche-arche.webp" width="600" height="750" loading="lazy" alt=""><span>L’arche échouée</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-ailes.jpg"><img src="img/affiche-ailes.webp" width="960" height="540" loading="lazy" alt=""><span>Les ailes du niveau 100</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-montures.jpg"><img src="img/affiche-montures.webp" width="960" height="540" loading="lazy" alt=""><span>La grande parade</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-faux.jpg"><img src="img/affiche-faux.webp" width="960" height="540" loading="lazy" alt=""><span>La faux et la lune</span></a></li><li style="--r:1.778"><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-taverne.jpg"><img src="img/affiche-taverne.webp" width="960" height="540" loading="lazy" alt=""><span>Un soir à La Chope Percée</span></a></li></ul>
 </section>
 
 <section class="installer" id="installer" aria-labelledby="t-ins">
@@ -95,11 +133,12 @@
       <h3>Le lanceur pour Windows</h3>
       <p>Il pose une icône sur le Bureau, ne demande pas de mot de passe d’administrateur et se met à jour tout seul à chaque ouverture. Une fois installé, il se passe d’Internet.</p>
       <a class="or" href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe">Télécharger pour Windows</a>
-      <dl><div><dt>Version</dt><dd>0.15.1, du 25 décembre 2026</dd></div><div><dt>Taille</dt><dd>96 Mo</dd></div><div><dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd></div><div><dt>Empreinte</dt><dd><code id="empreinte">9d68f20f1913d974a274c4b565fb1de31a7ecef98b969fc180c50d4026006346</code><button type="button" id="copier">Copier</button></dd></div></dl>
-      <div class="nouveau"><h3>Nouveau en 0.15.1</h3><ul><li>Nouvelle icône : réinstallez le jeu pour l’avoir</li></ul></div>
+      <dl><div><dt>Version</dt><dd>0.21.1, du 25 décembre 2026</dd></div><div><dt>Taille</dt><dd>96 Mo</dd></div><div><dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd></div><div><dt>Empreinte</dt><dd><code id="empreinte">c809135d15c30993471727e33c26006477312c2669b78161c9465d00396672e4</code><button type="button" id="copier">Copier</button></dd></div></dl>
+      <div class="nouveau"><h3>Nouveau en 0.21.1</h3><ul><li>Écrans de chargement refaits, en scènes vivantes</li><li>Cinématiques : régions, réveil et chute des géants</li><li>Chargements bien plus courts sur un petit PC</li></ul></div>
     </article>
     <img src="img/arche.webp" width="1000" height="1250" loading="lazy" alt="Un guerrier à crinière de lion, faux en main, devant l’arche échouée parmi les coraux.">
   </div>
+  <div class="suite">
   <div class="alerte">
     <h3>Pourquoi Windows prévient au premier lancement</h3>
     <p>Le lanceur n’a pas encore de signature d’éditeur. Windows affiche « Windows a protégé votre ordinateur » devant tout programme peu connu et non signé : c’est un avertissement, pas un virus trouvé. Il s’affichera tant que le lanceur ne sera pas signé.</p>
@@ -107,9 +146,11 @@
     <pre><code>Get-FileHash .\Arkenfall-Installation.exe</code></pre>
     <p>Si elle diffère, supprimez le fichier et téléchargez-le à nouveau depuis cette page.</p>
   </div>
+  <div class="journal"><h3>Ce qui a changé</h3><dl><div><dt>0.21</dt><dd>Écrans de chargement en scènes vivantes. Cinématiques des régions et des géants.</dd></div><div><dt>0.20</dt><dd>Tous les raccourcis se changent, au clavier et à la souris. Des régions moins encombrées de monstres.</dd></div><div><dt>0.19</dt><dd>Le codex : 380 objets et la façon de les obtenir.</dd></div><div><dt>0.18</dt><dd>Butin plus rare, montures légendaires par exploits. Bruitages et effets de combat refaits.</dd></div><div><dt>0.17</dt><dd>Jeu à plusieurs sur un même réseau. Le dragon du néant arrive.</dd></div><div><dt>0.16</dt><dd>Combats plus durs, sac de 120 places, pentes franchissables. La partie reprend à l’endroit exact où on l’a laissée.</dd></div><div><dt>0.15</dt><dd>Le jeu prend le nom d’Arkenfall. Zoom à la molette.</dd></div></dl></div>
+  </div>
 </section>
 </main>
-<footer><p>Arkenfall. Images tirées du jeu, sans retouche.</p><p><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI">Fichiers sur GitHub</a> <a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/tree/main/licences">Licences des polices</a></p></footer>
+<footer><p>Arkenfall. Images et bande-annonce tirées du jeu.</p><p><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI">Fichiers sur GitHub</a> <a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/tree/main/licences">Licences des polices</a></p></footer>
 <script src="site.js"></script>
 </body>
 </html>

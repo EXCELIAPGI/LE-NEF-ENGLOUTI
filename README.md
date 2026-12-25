@@ -1,9 +1,22 @@
 # Arkenfall
 
+![Quatre héros sous le dragon du néant](promo/arkenfall-neant.jpg)
+
 Action-RPG gothique en voxels, pour Windows 10 et 11 (64 bits).
 
-**[Le site du jeu](https://exceliapgi.github.io/LE-NEF-ENGLOUTI/)** : les armes, les montures, les régions, et le téléchargement.
+**[Le site du jeu](https://exceliapgi.github.io/LE-NEF-ENGLOUTI/)** : la bande-annonce, les armes, les montures, les régions, les affiches et le téléchargement.
 **[Télécharger l'installateur](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe)** : une fois installé, le jeu se met à jour tout seul à chaque ouverture.
+**[La bande-annonce](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-bande-annonce.mp4)** : cinquante secondes tournées dans le jeu, avec sa musique (1080p, 48 Mo).
+
+## Ce qu'on y trouve
+
+- Cinq vocations, cent niveaux, une quête principale en huit actes et 75 quêtes annexes
+- Une capitale, douze régions avec chacune son bourg, sept donjons, des failles sans fin
+- Huit gardiens géants à cinq niveaux de difficulté, 26 créatures, un bestiaire à remplir
+- 193 armes, 15 boucliers, 83 tenues, 69 montures, des ailes à partir du niveau 50 : le codex dit comment tout obtenir
+- Des cinématiques à la découverte des régions, au réveil et à la chute des gardiens
+- Quarante musiques composées pour le jeu
+- Tous les raccourcis se changent, au clavier comme à la souris
 
 ## Jouer à plusieurs
 
@@ -23,7 +36,7 @@ L'empreinte SHA-256 du fichier est affichée sur le site, pour vérifier votre t
 - `Arkenfall-Installation.exe` : l'installateur ; `La-Nef-Engloutie-Installation.exe` est le même fichier, pour les liens déjà partagés
 - `docs/` : le site, servi par GitHub Pages (Settings, Pages, branche `main`, dossier `/docs`)
 - `Arkenfall-site.zip` : le même site, à déposer chez un autre hébergeur
-- `promo/` : affiches en 4K, bannière et logos ; `Arkenfall-promo.zip` les contient toutes
+- `promo/` : bande-annonce, affiches en 4K, bannière et logos ; `Arkenfall-promo.zip` contient toutes les images
 - `version.json` : la version en ligne, ses nouveautés et l'empreinte de chaque fichier
 - `f/` : les fichiers du jeu, rangés par empreinte
 - `licences/` : les licences des polices
