@@ -1,17 +1,17 @@
 {
- "version": "0.21.0",
+ "version": "0.21.1",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
   "Écrans de chargement refaits, en scènes vivantes",
   "Cinématiques : régions, réveil et chute des géants",
-  "Échap passe une cinématique, choix dans les réglages"
+  "Chargements bien plus courts sur un petit PC"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3111485,
-   "sha256": "fe9404dd1580b81e12787680a0af7878bd56165836b3a8293adb12a25bd1e65e"
+   "size": 3111881,
+   "sha256": "36b78a784f9a59744d4597de2f220cad2daa599f5a85fcbb912388ed795f2187"
   },
   {
    "path": "lanceur.css",
