@@ -1,17 +1,17 @@
 {
- "version": "0.20.2",
+ "version": "0.21.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "À plusieurs : l’invité garde la carte qu’il découvre",
-  "Même terrain pour tous les joueurs de la partie",
-  "Au même endroit, vous découvrez la carte ensemble"
+  "Écrans de chargement refaits, en scènes vivantes",
+  "Cinématiques : régions, réveil et chute des géants",
+  "Échap passe une cinématique, choix dans les réglages"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3066342,
-   "sha256": "cc9907f4cfc069b25eafff99b2a6f0689c1c41dcdbc8c655d754a6f1aa3c90cd"
+   "size": 3111485,
+   "sha256": "fe9404dd1580b81e12787680a0af7878bd56165836b3a8293adb12a25bd1e65e"
   },
   {
    "path": "lanceur.css",
