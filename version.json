@@ -1,17 +1,17 @@
 {
- "version": "0.15.2",
+ "version": "0.16.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Molette : reculez la vue pour voir deux fois plus loin",
-  "Dézoomé, monstres et décors apparaissent de plus loin",
-  "Réglages : curseur « Distance de la vue »"
+  "Monstres et boss bien plus coriaces dès le début",
+  "Sac flottant de 120 places, clic droit pour équiper",
+  "Pentes franchissables, attaques à plus longue portée"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 2799434,
-   "sha256": "360d26fe7f67ef57335d9f5ddc98bfa06d431d0e7e72240372179373a3b82726"
+   "size": 2814064,
+   "sha256": "0130ab24e0f5164180dd49d888f58162fccd152953e3ee2784b2f2cbd5cb218f"
   },
   {
    "path": "lanceur.css",

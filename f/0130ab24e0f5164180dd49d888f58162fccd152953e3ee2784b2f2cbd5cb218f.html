@@ -59,7 +59,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 .cell.on { outline: 3px solid var(--brass); outline-offset: -3px; } .cell.seen:not(.on) { outline: 3px solid var(--pearl); outline-offset: -3px; } .cell.unfit > canvas { filter: grayscale(.9) brightness(.6); } .cell.fresh::before { content: ""; position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; background: var(--brass-lit); z-index: 1; }
 .up { position: absolute; right: 5px; top: 5px; width: 12px; height: 13px; background: #8ff0b0; clip-path: polygon(50% 0, 100% 50%, 70% 50%, 70% 100%, 30% 100%, 30% 50%, 0 50%); } .unseen { position: absolute; left: 4px; bottom: 6px; width: 12px; height: 12px; background: #93f0d2; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .cell.unknown > canvas, .figure.unknown canvas { filter: brightness(.2) saturate(.5); } .cell.unknown:hover > canvas, .figure.unknown:hover canvas { filter: brightness(.45) saturate(.6); } .shade { filter: brightness(0) opacity(.6); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, 64px); gap: 5px; } .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .head h3 { flex: 1; } .packs { display: grid; gap: 12px; align-content: start; } .packs .grid + .head { margin-top: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 64px); gap: 5px; } .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .head h3 { flex: 1; }
 .sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 22px; } .sheet li { display: flex; justify-content: space-between; gap: 8px; } .sheet span { color: var(--mist); } .habits { display: grid; gap: 6px; } .habits li { padding-left: 18px; position: relative; } .habits li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 8px; height: 8px; background: var(--ruby); }
 .detail { display: grid; gap: 10px; align-content: start; } .ttl { display: flex; gap: 14px; align-items: center; } .ttl canvas { width: 76px; height: 76px; flex: none; } .ttl h3 { color: var(--r); font-size: 25px; } .ttl p { color: var(--mist); line-height: 1.22; } .detail > ul { display: grid; gap: 3px; } .detail .main { display: flex; gap: 12px; align-items: center; } .detail .main > b { font: 700 36px/1 var(--name); } .detail .main span { line-height: 1.15; } .detail .main small { display: block; } .detail em { font-weight: 700; } .more { color: #8ff0b0; } .less, .lost { color: var(--ember); } .power { color: #ffc27a; } .suit { background: rgba(6, 22, 26, .6); padding: 9px 12px; } .suit li { color: var(--mist); } .suit li.lit { color: #93dcc8; }
 
@@ -75,10 +75,17 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 .leaf { display: grid; gap: 12px; } .leaf h2 { font-size: 40px; } .leaf p { max-width: 58ch; } .leaf h3 { margin-top: 8px; } .leaf.small { margin-top: 14px; padding-top: 16px; box-shadow: inset 0 3px 0 var(--lead); } .leaf .ask { font-size: 21px; line-height: 1.36; } .epithet { font: 700 21px/1.1 var(--name); color: var(--brass-lit); }
 .entry { display: grid; gap: 1px; width: 100%; padding: 9px 14px 11px; background: var(--pane); } .entry b { font: 700 20px/1.12 var(--name); } .entry span { color: var(--mist); line-height: 1.24; } .entry:hover { background: var(--pane-lit); } .entry.on { box-shadow: inset 4px 0 0 var(--brass); background: var(--pane-lit); } .entry.ready span { color: #93dcc8; } .journal .west { gap: 7px; } .count { display: flex; gap: 14px; align-items: center; } .count b { white-space: nowrap; }
 
-/* Bag and shops */
-.foot .worn { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; pointer-events: none; } .worn .slots { display: grid; gap: 7px; align-content: end; pointer-events: auto; } .worn .cell { background-color: rgba(19, 40, 45, .9); } .worn .cell.r-magic { background: #1a3353; } .worn .cell.r-rare { background: #3f3a18; } .worn .cell.r-legendary { background: #4c2b13; } .worn .cell.r-mythic { background: #4d1730; }
-.packs .grid { grid-template-columns: repeat(6, minmax(0, 64px)); } .packs .cell { width: auto; height: auto; aspect-ratio: 1; } .beasts .west .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .beasts .west .cell { width: auto; height: auto; aspect-ratio: 1; }
-.about-me { display: grid; gap: 10px; padding-top: 16px; margin-top: 4px; box-shadow: inset 0 3px 0 var(--lead); } .bag .east { padding-right: 18px; } .bag .packs .face { margin: -4px 0; }
+/* The bag: a small window that floats over the world, moved by its bar. --c is a cell. */
+.beasts .west .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .beasts .west .cell { width: auto; height: auto; aspect-ratio: 1; }
+.sack { --c: clamp(35px, min(2.55vw, 4.6vh), 60px); position: absolute; left: 0; top: 0; width: max-content; pointer-events: auto; background: rgba(11, 29, 34, .96); box-shadow: 0 0 0 3px var(--lead), 0 14px 40px rgba(2, 8, 10, .6); font-size: 16px; line-height: 1.28; animation: sack .14s ease-out; } @keyframes sack { from { opacity: 0; translate: 0 8px; } }
+.grip { display: flex; align-items: center; gap: 14px; height: 50px; padding: 0 4px 0 18px; background: var(--deep); box-shadow: inset 0 -3px 0 var(--lead); cursor: grab; touch-action: none; } .grip:active { cursor: grabbing; } .grip h2 { flex: 1; font-size: 34px; line-height: 1; } .grip .face { --w: 42px; height: 46px; align-self: end; margin-left: -6px; } .grip .face > .arch { object-position: 50% 24%; } .grip .x { width: 44px; height: 44px; margin-bottom: 3px; }
+.sack .cols { display: flex; align-items: stretch; } .lot { display: grid; gap: 9px; align-content: start; padding: 12px 16px 14px; } .lot + .lot { box-shadow: inset 3px 0 0 var(--lead); padding-left: 19px; } .sack .head { min-height: 32px; gap: 8px; } .sack .head h3 { font-size: 20px; } .sack .head .mini { min-height: 32px; padding: 3px 12px 5px; font-size: 16px; line-height: 1.2; }
+.sack .grid { grid-template-columns: repeat(var(--n), var(--c)); gap: 3px; } .sack .cell { width: var(--c); height: var(--c); } .sack .cell > canvas { width: 86%; height: 86%; } .sack .cell.void .glyph { width: 62%; height: 62%; image-rendering: auto; } .sack .cell .up { right: 3px; top: 3px; width: 10px; height: 11px; } .sack .cell .unseen { left: 3px; bottom: 5px; width: 8px; height: 8px; } .sack .cell.fresh::before { left: 3px; top: 3px; width: 6px; height: 6px; }
+.self { width: 264px; } .self .doll { --n: 3; --c: clamp(44px, min(3vw, 5.6vh), 66px); justify-content: center; gap: 5px; } .self .sheet { display: block; margin-top: 3px; } .self .sheet li { display: grid; grid-template-columns: minmax(0, 1fr) auto 52px; gap: 6px; align-items: baseline; justify-content: normal; } .self .sheet em { font-weight: 700; text-align: right; } .self .sheet.done em { animation: done 2.6s both; } @keyframes done { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.suits { padding-top: 8px; box-shadow: inset 0 2px 0 var(--lead); } .suits:empty { display: none; } .suits li { display: flex; justify-content: space-between; gap: 8px; color: #93dcc8; } .suits b { white-space: nowrap; }
+.sack footer { padding: 8px 18px 10px; background: var(--deep); box-shadow: inset 0 3px 0 var(--lead); } .sack footer .warn:not(:empty) + .dim { display: none; } .sack footer .warn { font-weight: 700; }
+.tip { position: absolute; z-index: 2; width: 318px; padding: 14px 16px 15px; gap: 8px; background: rgba(6, 20, 24, .985); box-shadow: 0 0 0 3px var(--r, var(--lead)), 0 10px 30px rgba(2, 8, 10, .7); pointer-events: none; } .tip .ttl { gap: 12px; } .tip .ttl canvas { width: 58px; height: 58px; } .tip .ttl h3 { font-size: 21px; } .tip .main > b { font-size: 30px; } .tip small { font-size: 15px; } .tip .suit { padding: 7px 10px; }
+.ctx { position: absolute; z-index: 3; display: grid; min-width: 178px; background: var(--ink); box-shadow: 0 0 0 3px var(--brass-low), 0 10px 26px rgba(2, 8, 10, .7); } .ctx button { display: flex; justify-content: space-between; gap: 18px; padding: 8px 14px 9px; font-size: 18px; font-weight: 700; } .ctx button:hover:not(:disabled) { background: var(--brass); color: #1c1303; } .ctx button:hover:not(:disabled) .gold { color: inherit; } .ctx .toss { color: var(--ember); box-shadow: inset 0 2px 0 var(--lead); } .ctx .toss:hover:not(:disabled) { background: #7c1f28; color: var(--pearl); } .ctx button:disabled { color: #7d9893; font-weight: 400; }
 /* Talents */
 .talent { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 4px 0; } .talent .cell { width: 60px; height: 60px; } .talent .cell .glyph { width: 36px; height: 36px; } .talent h3 { font-size: 20px; } .talent p { line-height: 1.24; } .talent.off { opacity: .58; } .cost { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .cost kbd { color: var(--brass-lit); white-space: nowrap; } .pips { display: flex; gap: 3px; margin-top: 6px; } .pips i { width: 16px; height: 8px; background: #35565a; } .pips i.on { background: var(--patina); } .pips i.far { background: none; box-shadow: inset 0 0 0 2px #35565a; } .plus { min-width: 46px; min-height: 46px; font-size: 24px; line-height: 1; } .plus:disabled { font-size: 17px; background: none; } .nave.skills { grid-template-columns: 430px minmax(0, 1fr) 430px; } .skills .aisle { gap: 12px; } .skills .east .talent .cell { width: 48px; height: 48px; } .skills .east { gap: 6px; } .skills .west { padding-right: 16px; } .skills .west .talent .cell { width: 52px; height: 52px; }
 /* Stables */
@@ -162,8 +169,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 @media (max-width: 1280px) { .nave { grid-template-columns: 320px minmax(0, 1fr) 356px; } .bay { --w: 68px; height: 70px; } .bay.on { height: 74px; } .bay span { font-size: 13.5px; } .bar h2 { font-size: 36px; } .page .bar, .map .bar { height: 76px; } .nave.title { grid-template-columns: 400px minmax(0, 1fr) 220px; } .nave.create { grid-template-columns: 350px minmax(0, 1fr) 380px; } .slot { width: 50px; height: 50px; } .slot .cool { width: 46px; height: 46px; } .corner { width: 230px; } .mapbox canvas { width: 160px; height: 160px; } .mapname { width: 170px; font-size: 19px; } }
 @media (max-width: 1280px) { .nave.skills { grid-template-columns: 390px minmax(0, 1fr) 390px; } }
 /* Large screens: wider aisles, larger words. */
-@media (min-width: 1900px) and (min-height: 960px) { html, body { font-size: 19px; } .nave { grid-template-columns: 450px minmax(0, 1fr) 520px; } .nave.skills { grid-template-columns: 480px minmax(0, 1fr) 480px; } .aisle { padding: 28px 28px 30px 34px; } .packs .grid { grid-template-columns: repeat(6, minmax(0, 72px)); } .stall, .figures { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .win.side { width: 620px; } .win.rest { width: 1020px; } }
-@media (min-width: 2400px) and (min-height: 1300px) { html, body { font-size: 21px; } small, .quest i, .beast i, .figure i { font-size: 18px; } h3, .entry b, .rail-row b, .talent h3 { font-size: 24px; } .nave { grid-template-columns: 560px minmax(0, 1fr) 640px; } .nave.skills { grid-template-columns: 580px minmax(0, 1fr) 580px; } .packs .grid { grid-template-columns: repeat(6, minmax(0, 88px)); } .packs .cell > canvas { width: 72px; height: 72px; } .worn .cell { width: 84px; height: 84px; } .worn .cell > canvas { width: 72px; height: 72px; } .win.side { width: 720px; } .win.rest { width: 1180px; } .btn { font-size: 21px; } .bay { --w: 112px; } .bay span { font-size: 18px; } .slot { width: 70px; height: 70px; } .slot .cool { width: 66px; height: 66px; } .slot .glyph { width: 48px; height: 48px; } .lancet { width: 112px; height: 184px; } .lancet b { font-size: 30px; bottom: 20px; } .corner { width: 340px; } .mapbox canvas { width: 268px; height: 268px; } .mapname { width: 278px; font-size: 25px; } .quest b { font-size: 23px; } .menu { grid-template-columns: repeat(9, 56px); } .quick { width: 56px; height: 56px; } .quick .glyph { width: 36px; height: 36px; } .quick span { bottom: 64px; } .quick kbd { font-size: 15px; } .who-am-i .face { --w: 88px; height: 108px; } .who-am-i .who b { font-size: 30px; } .toasts { top: 142px; } }
+@media (min-width: 1900px) and (min-height: 960px) { html, body { font-size: 19px; } .nave { grid-template-columns: 450px minmax(0, 1fr) 520px; } .nave.skills { grid-template-columns: 480px minmax(0, 1fr) 480px; } .aisle { padding: 28px 28px 30px 34px; } .stall, .figures { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .win.side { width: 620px; } .win.rest { width: 1020px; } }
+@media (min-width: 2400px) and (min-height: 1300px) { html, body { font-size: 21px; } small, .quest i, .beast i, .figure i { font-size: 18px; } h3, .entry b, .rail-row b, .talent h3 { font-size: 24px; } .nave { grid-template-columns: 560px minmax(0, 1fr) 640px; } .nave.skills { grid-template-columns: 580px minmax(0, 1fr) 580px; } .win.side { width: 720px; } .win.rest { width: 1180px; } .btn { font-size: 21px; } .bay { --w: 112px; } .bay span { font-size: 18px; } .slot { width: 70px; height: 70px; } .slot .cool { width: 66px; height: 66px; } .slot .glyph { width: 48px; height: 48px; } .lancet { width: 112px; height: 184px; } .lancet b { font-size: 30px; bottom: 20px; } .corner { width: 340px; } .mapbox canvas { width: 268px; height: 268px; } .mapname { width: 278px; font-size: 25px; } .quest b { font-size: 23px; } .menu { grid-template-columns: repeat(9, 56px); } .quick { width: 56px; height: 56px; } .quick .glyph { width: 36px; height: 36px; } .quick span { bottom: 64px; } .quick kbd { font-size: 15px; } .who-am-i .face { --w: 88px; height: 108px; } .who-am-i .who b { font-size: 30px; } .toasts { top: 142px; } }
 /* Low windows: the hero gives way before the words do. */
 @media (max-height: 760px) { .quest:nth-child(n+4) { display: none; } .logo h1 { font-size: 104px; } .banner { top: 13vh; } .lancet { width: 56px; height: 92px; } .lancet b { font-size: 18px; bottom: 9px; } .bust { --w: 124px; height: 156px; } .parley .bust { --w: 140px; height: 176px; margin-top: -50px; } .side .bar { margin-bottom: 8px; } }
 
@@ -172,7 +179,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   html, body { font-size: 17px; }
   .sheet-win { grid-template-rows: auto minmax(0, 1fr); } .page .bar, .map .bar { height: 56px; padding: 0 4px 0 16px; gap: 10px; } .page .bar h2, .map .bar h2 { font-size: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; } .bays { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; gap: 0; padding-top: 6px; background: linear-gradient(transparent, var(--deep) 30%); justify-content: center; } .bay { --w: calc(100vw / 7); max-width: 96px; height: 58px; padding-bottom: 6px; } .bay.on { height: 62px; } .bay::before { inset: 2px 2px 0; } .bay .glyph { width: 24px; height: 24px; } .bay span { font-size: 11.5px; letter-spacing: -.01em; }
   .page .sheet-win:has(.bays) .aisles { padding-bottom: 84px; } .nave { grid-template: 38dvh minmax(0, 1fr) / minmax(0, 1fr) !important; } .dais { grid-area: 1 / 1; } .aisles { grid-area: 2 / 1; display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; overflow: auto; background: var(--glass); box-shadow: inset 0 4px 0 var(--lead); padding: 18px 14px 26px; } .aisle.aisle { display: contents; } .aisle > h3:not(:first-child) { margin-top: 6px; } .foot { bottom: 10px; gap: 6px; } .plaque { font-size: 16px; } .plaque b { font-size: 20px; }
-  .bag .detail { order: 1; } .bag .packs { order: 2; } .bag .about-me { order: 3; } .bag .detail > :is(.lore, .charm, .dim) { display: none; } .grid { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); } .packs .cell, .beasts .cell { width: auto; height: auto; aspect-ratio: 1; } .worn .cell { width: 44px; height: 44px; } .worn .cell > canvas { width: 38px; height: 38px; } .worn .slots { gap: 4px; } .worn .cell.void .glyph { width: 24px; height: 24px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); } .beasts .cell { width: auto; height: auto; aspect-ratio: 1; }
   .journal .leaf { order: -1; } .leaf h2, .ring h2 { font-size: 34px; } .stall { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } .beasts .detail { order: -1; }
   .wardrobe.wardrobe { grid-template-rows: 46dvh minmax(0, 1fr) !important; } .wardrobe .rail { order: 2; display: flex; overflow-x: auto; margin: 0 -14px; padding: 0 14px; } .wardrobe .west > h3 { display: none; } .rail-row { flex: 0 0 auto; padding-right: 12px; } .rail-row i { display: none; } .wardrobe .tabs { order: 1; } .closet { order: 3; overflow: visible; padding: 0; } .east > .look-card { order: 2; margin: 0; padding: 14px; max-height: none; box-shadow: none; } .wardrobe .kept, .wardrobe .west > .dim { order: 5; } .wardrobe .foot { bottom: 8px; } .stand .btn { padding-inline: 13px; font-size: 17px; } .stand p { font-size: 15px; line-height: 1.15; } .tabs { gap: 18px; overflow-x: auto; } .tab { white-space: nowrap; font-size: 18px; }
   .win.side { width: 100vw; background: var(--glass); } .win.side:not(.rest) { height: auto; max-height: 86dvh; margin: auto 0 0; box-shadow: inset 0 5px 0 var(--lead); } .win.side::backdrop { background: linear-gradient(transparent, rgba(5, 15, 18, .8)); } .side .sheet-win { padding: 18px 12px 0 16px; max-height: inherit; } .side:not(.rest) .sheet-win { height: auto; } .side .bar h2 { font-size: 34px; } .rest .talk-body { grid-template-columns: minmax(0, 1fr); } .keys { grid-template-columns: auto 1fr; } .bust { --w: 108px; height: 136px; } blockquote { font-size: 19px; } .leave .btn { flex: 1 1 100%; }
@@ -310,6 +317,107 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   }
   var noise2 = (x, y) => noise3(x, y, 7.31);
   var fbm2 = (x, y) => noise2(x, y) * 0.55 + noise2(x * 2.1 + 5, y * 2.1) * 0.28 + noise2(x * 4.3, y * 4.3 + 9) * 0.17;
+
+  // src/engine/iso.ts
+  var TW = 96;
+  var TH = 48;
+  var ZH = 58.8;
+  var isoX = (x, y) => (x - y) * (TW / 2);
+  var isoY = (x, y, z = 0) => (x + y) * (TH / 2) - z * ZH;
+  var worldX = (sx, sy) => sx / TW + sy / TH;
+  var worldY = (sx, sy) => sy / TH - sx / TW;
+
+  // src/engine/Camera.ts
+  var NEAREST = 1.25;
+  var FARTHEST = 1 / 1.5;
+  var Camera = class {
+    x = 0;
+    y = 0;
+    /** Height of the ground under the point it follows, already part of `y`. */
+    z = 0;
+    w = 1;
+    h = 1;
+    zoom = 1;
+    /** Slow zoom target set by context: mounted, boss, normal. */
+    target = 1;
+    /** The player's own distance, from FARTHEST to NEAREST, on top of what the context asks for. */
+    view = 1;
+    /** 0..1, lowered by the reduced-motion setting. */
+    motion = 1;
+    ox = 0;
+    oy = 0;
+    kx = 0;
+    ky = 0;
+    kt = 9;
+    trauma = 0;
+    punch = 0;
+    time = 0;
+    base() {
+      return clamp(Math.min(this.h / 760, this.w / 900), 0.62, 1.5);
+    }
+    snap(x, y, z = 0) {
+      this.z = z;
+      this.x = isoX(x, y);
+      this.y = isoY(x, y, z) - 30;
+      this.zoom = this.base() * this.target;
+    }
+    /** Set the context's distance, bent by the player's: whatever pulls the view back already never adds up beyond the farthest one. */
+    frame(ctx) {
+      this.target = clamp(ctx * this.view, Math.min(ctx, FARTHEST), Math.max(ctx, NEAREST));
+    }
+    /** How far the corner of the view is from its middle, in tiles of flat ground. */
+    get reach() {
+      return Math.hypot(this.w / 2 / 67.88, this.h / 2 / 33.94) / this.zoom;
+    }
+    /** Short oscillation along the hit direction, given in world tiles. */
+    kick(dx, dy, px) {
+      const sx = isoX(dx, dy), sy = isoY(dx, dy), l = Math.hypot(sx, sy) || 1;
+      if (this.kt < 0.06 && Math.hypot(this.kx, this.ky) > px) return;
+      this.kx = sx / l * px;
+      this.ky = sy / l * px;
+      this.kt = 0;
+    }
+    rumble(t) {
+      this.trauma = Math.min(1, this.trauma + t);
+    }
+    /** Micro-zoom, a few percent at most. */
+    pinch(z) {
+      this.punch = Math.max(this.punch, z);
+    }
+    update(dt, px, py, leadX, leadY, pz = 0) {
+      this.time += dt;
+      this.kt += dt;
+      const tx = isoX(px, py) + leadX, ty = isoY(px, py) - 30 + leadY, flat = damp(this.y + this.z * ZH, ty, 7, dt);
+      this.x = damp(this.x, tx, 7, dt);
+      this.z = damp(this.z, pz, 6, dt);
+      this.y = flat - this.z * ZH;
+      this.punch = damp(this.punch, 0, 9, dt);
+      this.zoom = lerp(this.zoom, this.base() * this.target * (1 + this.punch * this.motion), 1 - Math.exp(-6 * dt));
+      this.trauma = Math.max(0, this.trauma - dt * 1.9);
+      const k = Math.exp(-this.kt * 17) * Math.cos(this.kt * 62) * this.motion, r = this.trauma ** 2 * 11 * this.motion;
+      this.ox = this.kx * k + Math.sin(this.time * 71) * r;
+      this.oy = this.ky * k + Math.sin(this.time * 83 + 2) * r * 0.7;
+    }
+    /** Screen (CSS px) to world tiles: walks down the line of sight until it meets the ground. */
+    toWorld(sx, sy, ground3) {
+      const px = (sx - this.w / 2) / this.zoom + this.x, py = (sy - this.h / 2) / this.zoom + this.y;
+      if (ground3) for (let z = this.z + 7; z > this.z - 9; z -= 0.12) {
+        const q3 = py + z * ZH, x = worldX(px, q3), y = worldY(px, q3);
+        if (ground3(x, y) >= z) return { x, y };
+      }
+      const q2 = py + this.z * ZH;
+      return { x: worldX(px, q2), y: worldY(px, q2) };
+    }
+    apply(g5, scale) {
+      const z = this.zoom * scale;
+      g5.setTransform(z, 0, 0, z, (this.w / 2 + this.ox) * scale - this.x * z, (this.h / 2 + this.oy) * scale - this.y * z);
+    }
+    /** Is a world-pixel point within the view, with a margin? */
+    sees(px, py, m5) {
+      const hw = this.w / 2 / this.zoom + m5, hh = this.h / 2 / this.zoom + m5;
+      return Math.abs(px - this.x) < hw && Math.abs(py - this.y) < hh;
+    }
+  };
 
   // src/assets/Vox.ts
   function ink(hex, o = {}) {
@@ -639,8 +747,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: false,
       style: "slash",
       element: "physical",
-      reach: 1.8,
-      arc: 120,
+      reach: 2.55,
+      arc: 130,
       damage: [9, 14],
       speed: 1.75,
       heft: 34,
@@ -653,8 +761,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: true,
       style: "chop",
       element: "physical",
-      reach: 2,
-      arc: 100,
+      reach: 2.85,
+      arc: 112,
       damage: [19, 31],
       speed: 1.08,
       heft: 58,
@@ -667,8 +775,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: false,
       style: "slash",
       element: "frost",
-      reach: 1.95,
-      arc: 125,
+      reach: 2.75,
+      arc: 135,
       damage: [12, 18],
       speed: 1.5,
       heft: 38,
@@ -681,8 +789,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: false,
       style: "slash",
       element: "fire",
-      reach: 2.1,
-      arc: 210,
+      reach: 2.95,
+      arc: 215,
       damage: [13, 22],
       speed: 1.25,
       heft: 46,
@@ -695,8 +803,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: true,
       style: "bolt",
       element: "storm",
-      reach: 2,
-      arc: 80,
+      reach: 2.6,
+      arc: 95,
       damage: [11, 17],
       speed: 1.45,
       heft: 30,
@@ -709,8 +817,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: true,
       style: "slash",
       element: "soul",
-      reach: 2.25,
-      arc: 190,
+      reach: 3.2,
+      arc: 200,
       damage: [13, 21],
       speed: 1.25,
       heft: 46,
@@ -723,9 +831,9 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: false,
       style: "slash",
       element: "physical",
-      reach: 1.5,
-      arc: 110,
-      damage: [6, 10],
+      reach: 2.2,
+      arc: 125,
+      damage: [7, 11],
       speed: 2.6,
       heft: 24,
       blurb: "Une paire. Rien ne frappe plus vite."
@@ -737,8 +845,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: false,
       style: "bolt",
       element: "fire",
-      reach: 1.6,
-      arc: 90,
+      reach: 2.1,
+      arc: 100,
       damage: [10, 16],
       speed: 1.55,
       heft: 28,
@@ -751,8 +859,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: true,
       style: "lob",
       element: "acid",
-      reach: 2.1,
-      arc: 70,
+      reach: 2.8,
+      arc: 85,
       damage: [11, 18],
       speed: 1.35,
       heft: 30,
@@ -765,8 +873,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: true,
       style: "slash",
       element: "physical",
-      reach: 2.35,
-      arc: 150,
+      reach: 3.3,
+      arc: 160,
       damage: [18, 28],
       speed: 1.12,
       heft: 54,
@@ -779,14 +887,15 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       twoHanded: true,
       style: "chop",
       element: "physical",
-      reach: 1.95,
-      arc: 95,
+      reach: 2.8,
+      arc: 108,
       damage: [22, 35],
       speed: 0.95,
       heft: 66,
       blurb: "Le plus lent, le plus lourd. Chaque coup secoue tout ce qui se tient autour."
     }
   };
+  var RODS = /* @__PURE__ */ new Set(["staff", "scepter", "lance"]);
   var WEAPON_IDS = Object.keys(WEAPONS);
 
   // src/assets/Brush.ts
@@ -1099,13 +1208,13 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
   }
   function blade(v12, p2, form, z0, n, w2 = 1) {
-    const one2 = BACKED.includes(form), old = p2.b === C.rust, wide3 = form !== "needle", deep4 = shade(p2.b, 0.7), dim = shade(p2.b, 0.87), R10 = v12.k > 1;
+    const one3 = BACKED.includes(form), old = p2.b === C.rust, wide3 = form !== "needle", deep4 = shade(p2.b, 0.7), dim = shade(p2.b, 0.87), R10 = v12.k > 1;
     v12.carve(-14, 0, z0, 15, 1, z0 + n, (x, y, z) => {
       const i = z - z0, t = i / n, X = x - 0.5, Y2 = Math.abs(y - 0.5);
       let [a, b] = sides(form, i, n, w2);
       if (old && hash3(Math.floor(i * 2), n, 4) < 0.16) b -= 0.4;
       if (X < a || X > b) return !R10 && b - a < 1 && Math.abs(X - (a + b) / 2) <= 0.5 ? p2.e : void 0;
-      const mid = (a + b) / 2, u = X - mid, cut = b - X, back = X - a, near3 = one2 ? cut : Math.min(cut, back);
+      const mid = (a + b) / 2, u = X - mid, cut = b - X, back = X - a, near3 = one3 ? cut : Math.min(cut, back);
       if (form === "fork" && t > 0.42) {
         const q2 = 0.85 * ease(0.42, 0.62, t);
         if (Math.abs(u) < q2) return void 0;
@@ -10400,8 +10509,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     } else if (grip2 === "reap") {
       p2.twist = 0.06;
       p2.handR = v3(0.2, -0.5, 1.04 + b * 0.01);
-      p2.dir = norm([0.07, -0.07, 1]);
-      p2.edge = edgeFor(p2.dir, [0.52, 0.85, 0]);
+      p2.dir = norm([0.1, -0.13, 1]);
+      p2.edge = edgeFor(p2.dir, [0.6, -0.8, 0]);
       p2.gap = BUTT;
       p2.hold = 0;
       p2.handL = v3(0.16, 0.42, 0.86 + b * 0.012);
@@ -10427,7 +10536,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
     p2.handR = v3(0.27 + c3 * 0.02, -0.29, 1.03 + s2 * 0.015);
     p2.dir = norm([-0.66, -0.16, 0.7 + s2 * 0.04]);
-    p2.edge = edgeFor(p2.dir, grip2 === "great" ? [0.7, 0, 0.7] : grip2 === "reap" ? [-0.2, 0.95, 0] : [0.2, -0.95, 0]);
+    p2.edge = edgeFor(p2.dir, grip2 === "great" ? [0.7, 0, 0.7] : grip2 === "reap" ? [-0.35, -0.55, -0.8] : [0.2, -0.95, 0]);
     p2.handL = v3(0.08 - c3 * 0.24, 0.31, 0.83 + c3 * c3 * 0.05);
     p2.swing = 0;
     return p2;
@@ -11358,8 +11467,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     p2.torso.box(-3, -3, 9, 3, 3, 11, 0);
     p2.torso.box(-2, -2, 9, 2, 2, 11, shade(k, 0.6));
   };
-  var buttons = (p2, x, k, two = false) => {
-    for (const z of [1, 3, 5, 7]) if (two) p2.torso.pair(x, 1, z, x + 1, 2, z + 1, k);
+  var buttons = (p2, x, k, two2 = false) => {
+    for (const z of [1, 3, 5, 7]) if (two2) p2.torso.pair(x, 1, z, x + 1, 2, z + 1, k);
     else p2.torso.box(x, 0, z, x + 1, 1, z + 1, k);
   };
   var sash = (p2, x, k) => {
@@ -14578,6 +14687,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     block: { name: "Blocage", text: (v12) => `${v12} % de chance de bloquer`, base: 6, per: 0.5, slots: ["shield"] },
     gold: { name: "Fortune", text: (v12) => `+${v12} % d’or et de chance`, base: 8, per: 1.5, slots: ["ring", "amulet", "bridle", "back"] }
   };
+  var BAG = 120;
+  var CHEST = 120;
   var STAT_IDS = Object.keys(STATS);
   var POWERS = {
     serment: "Votre troisième coup libère une onde qui traverse les rangs.",
@@ -14805,7 +14916,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   function toadstool(v12) {
     const [cap2, capD, dot, gill] = [[V6("#2f7a86", 2), V6("#225a68", 2), teal, tealD], [V6("#a84a34", 2), V6("#803228", 2), V6("#ecd8b4", 1), ink("#e8a05a", { glow: 0.35 })], [V6("#6c4a94", 2), V6("#4e3472", 2), ink("#e08aff", { glow: 0.8 }), ink("#9a4ad0", { glow: 0.5 })]][v12 % 3];
     return G3(56, 56, 70, (g5) => {
-      const one2 = (x, y, H2, r, s2) => {
+      const one3 = (x, y, H2, r, s2) => {
         const lx = x + (R2(s2, 1) - 0.5) * 7, ly = y + (R2(s2, 2) - 0.5) * 7;
         g5.seg(x, y, -1, lx, ly, H2, r * 0.24 + 0.8, r * 0.16 + 0.6, stem);
         g5.seg(x + 1, y + 1, 0, lx + 1, ly + 1, H2 * 0.8, 0.8, 0.5, stemD);
@@ -14817,9 +14928,9 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
           g5.box(Math.round(lx + Math.cos(a) * r * 0.8), Math.round(ly + Math.sin(a) * r * 0.8), Math.round(H2 - 4 - R2(i, s2) * 6), Math.round(lx + Math.cos(a) * r * 0.8) + 1, Math.round(ly + Math.sin(a) * r * 0.8) + 1, H2 - 1, gill);
         }
       };
-      one2(-2, -2, 38 + v12 * 5, 15 + v12, v12 + 1);
-      one2(9, 4, 20 + v12 * 2, 8, v12 + 7);
-      one2(-6, 10, 13, 6, v12 + 13);
+      one3(-2, -2, 38 + v12 * 5, 15 + v12, v12 + 1);
+      one3(9, 4, 20 + v12 * 2, 8, v12 + 7);
+      one3(-6, 10, 13, 6, v12 + 13);
       for (let i = 0; i < 5; i++) {
         const a = i * 1.3 + v12;
         g5.ell(Math.cos(a) * 8, Math.sin(a) * 8, 0, 4, 4, 1.6, (_a, _b, z) => z < 0 ? 0 : moss);
@@ -16731,7 +16842,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
   });
   var colonne = (v12) => G6(40, 40, 62, (g5) => {
-    const one2 = (x, y, H2, whole2) => {
+    const one3 = (x, y, H2, whole2) => {
       g5.box(x - 7, y - 7, -1, x + 7, y + 7, 3, marbleD);
       g5.box(x - 6, y - 6, 3, x + 6, y + 6, 5, marbleL);
       g5.cyl(x, y, 5, H2, 4.8, 4.3, (a, b, z) => !whole2 && z > H2 - 5 && hash3(a >> 1, b >> 1, 3) < (z - H2 + 5) * 0.2 ? 0 : Math.round(Math.atan2(b - y, a - x) * 5) & 1 ? marble : marbleD);
@@ -16740,7 +16851,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
         g5.box(x - 7, y - 7, H2 + 2, x + 7, y + 7, H2 + 5, marbleL);
       }
     };
-    one2(-2, -2, v12 % 3 === 0 ? 48 : 20 + v12 % 3 * 7, v12 % 3 === 0);
+    one3(-2, -2, v12 % 3 === 0 ? 48 : 20 + v12 % 3 * 7, v12 % 3 === 0);
     if (v12 % 3) {
       g5.seg(6, 12, 4, 18, 6, 4, 4, 4, marble);
       g5.box(9, 8, 0, 12, 14, 2, marbleD);
@@ -18142,7 +18253,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     shrub(g5, 28, -12, 2);
   }
   function twins(g5) {
-    const one2 = (y0, y1, s3, h2, ridge, seed, lit0) => {
+    const one3 = (y0, y1, s3, h2, ridge, seed, lit0) => {
       const p2 = [-28, y0, 22, y1], [F, S4] = ground(g5, p2, 26, s3, seed), [A4, B2, q2] = storey(g5, p2, 26, 26 + h2, 2, s3, seed + 2, [], [-16, -2, 10]), [D2, E2] = storey(g5, [q2[0], y0, q2[2], y1], 26 + h2, 26 + h2 * 2, 2, s3, seed + 4, [], [-16, -2, 10]), m5 = (y0 + y1) / 2, r = { along: "x", a0: -31, a1: 33, mid: m5, half: (y1 - y0) / 2 + 5, eave: 24 + h2 * 2, ridge, sag: 1 };
       const T = gable(g5, r, 26, s3, seed + 6);
       saddle3(g5, r, s3, y0 < 0 ? [{ along: "x", a0: -31, a1: 33, mid: 12, half: 19, eave: 66, ridge: 104, sag: 1 }] : []);
@@ -18152,7 +18263,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       finial(g5, 31, Math.floor(m5), ridge);
       return [F, S4, B2, E2];
     };
-    const a = one2(-28, -2, { ...SAGE, roof: STEEL2.roof, joint: STEEL2.joint }, 23, 110, 91, true), b = one2(-2, 26, { ...ROSE, roof: HONEY.roof, joint: HONEY.joint }, 21, 104, 101, false), s2 = ROSE;
+    const a = one3(-28, -2, { ...SAGE, roof: STEEL2.roof, joint: STEEL2.joint }, 23, 110, 91, true), b = one3(-2, 26, { ...ROSE, roof: HONEY.roof, joint: HONEY.joint }, 21, 104, 101, false), s2 = ROSE;
     door(a[0], -20, 5, 23, SAGE, true, V7("#4a5a86"));
     arched(a[0], -11, 9, 7, 13, SAGE);
     door(b[0], 5, 5, 23, s2, true, V7("#7a4a6a"));
@@ -22873,15 +22984,6 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     });
   }
 
-  // src/engine/iso.ts
-  var TW = 96;
-  var TH = 48;
-  var ZH = 58.8;
-  var isoX = (x, y) => (x - y) * (TW / 2);
-  var isoY = (x, y, z = 0) => (x + y) * (TH / 2) - z * ZH;
-  var worldX = (sx, sy) => sx / TW + sy / TH;
-  var worldY = (sx, sy) => sy / TH - sx / TW;
-
   // src/assets/vermin.ts
   function rat2(v12) {
     const f = ink(["#5a4c42", "#3e3a3c", "#6e6458"][v12], { vary: 3 }), d = shade(f, 0.62), sk = ink("#c08a86", { vary: 2 }), e = [C.red, C.acid, C.amber][v12];
@@ -23971,8 +24073,8 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       scale: s2.scale ?? 1,
       pace: 1 + (1 - strideIn(cloth3)) * 0.6,
       pose(act, t, clock3, out) {
-        const anim = plainAct(act), two = s2.grip === "two" || s2.live, q2 = two ? humanPose(anim, t, s2.grip) : enemyPose(anim, t, s2.hunch);
-        if (two) {
+        const anim = plainAct(act), two2 = s2.grip === "two" || s2.live, q2 = two2 ? humanPose(anim, t, s2.grip) : enemyPose(anim, t, s2.hunch);
+        if (two2) {
           q2.lean += s2.hunch;
           q2.head -= s2.hunch * 0.3;
         }
@@ -26491,7 +26593,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       if (w2) {
         out.push(this.weapon(w2));
         if (kind2 === "daggers") out.push(this.weapon(w2, HAND_L));
-        if (kind2 === "staff") {
+        if (kind2 && RODS.has(kind2) && !(s2 && !WEAPONS[kind2].twoHanded)) {
           const t = ARM_LOOKS[w2].theme;
           out.push(this.build(`orb:${t}`, (b) => mesh(b, paintOrb(t), { unit: 16, bone: ORB })));
         }
@@ -26513,7 +26615,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       return out;
     }
     heroArt(look, gear) {
-      const b = heroBuild(look), kind2 = gear.weapon && ARM_LOOKS[gear.weapon].type, grip2 = kind2 === "staff" ? "low" : kind2 === "greatsword" ? "great" : kind2 === "scythe" ? "reap" : kind2 === "axe" || kind2 === "hammer" ? "heft" : kind2 && WEAPONS[kind2].twoHanded ? "haft" : "one", q2 = gear.mount ? this.steed(gear.mount, look.dye) : null, o = { shield: !!gear.shield && grip2 === "one" && kind2 !== "daggers", back: depthOf(look.wear.armor), cloth: this.clothOf(look.wear.armor), pin: 0 }, ride = [], load = { arm: gear.weapon ? slingOf(gear.weapon) : null, shield: o.shield, rear: Math.max(o.back + 0.13, this.rearOf(look.wear.back)) }, root2 = load.rear + 0.05, armed2 = !!load.arm || load.shield, slip = grip2 === "low" && load.arm ? Math.min(0.9, Math.max(0, load.arm.high - 1.02)) : 0, fly = gear.wings ? wingMotion(gear.wings, root2, b.torso - 0.03) : null;
+      const b = heroBuild(look), kind2 = gear.weapon && ARM_LOOKS[gear.weapon].type, grip2 = kind2 && RODS.has(kind2) && !(gear.shield && !WEAPONS[kind2].twoHanded) ? "low" : kind2 === "greatsword" ? "great" : kind2 === "scythe" ? "reap" : kind2 === "axe" || kind2 === "hammer" ? "heft" : kind2 && WEAPONS[kind2].twoHanded ? "haft" : "one", q2 = gear.mount ? this.steed(gear.mount, look.dye) : null, o = { shield: !!gear.shield && grip2 === "one" && kind2 !== "daggers", back: depthOf(look.wear.armor), cloth: this.clothOf(look.wear.armor), pin: 0 }, ride = [], load = { arm: gear.weapon ? slingOf(gear.weapon) : null, shield: o.shield, rear: Math.max(o.back + 0.13, this.rearOf(look.wear.back)) }, root2 = load.rear + 0.05, armed2 = !!load.arm || load.shield, slip = grip2 === "low" && load.arm ? Math.min(0.9, Math.max(0, load.arm.high - 1.02)) : 0, fly = gear.wings ? wingMotion(gear.wings, root2, b.torso - 0.03) : null;
       if (fly) load.rear += 0.07;
       return {
         unit: 16,
@@ -28868,7 +28970,7 @@ void main(){
   var MAIN_FS = HEAD2 + `
 in vec3 vW; in vec3 vN; in vec4 vC; in float vA; flat in int vF; in vec3 vL;
 layout(location=0) out vec4 o;
-uniform vec3 uAmb, uSun, uDir; uniform vec4 uFog; uniform vec2 uGrid; uniform float uLos, uDark, uTime, uSolid, uFlick;
+uniform vec3 uAmb, uSun, uDir; uniform vec4 uFog; uniform vec2 uGrid; uniform float uLos, uEye, uDark, uTime, uSolid, uFlick;
 uniform vec4 uHero;      // position, lantern radius
 uniform vec3 uLamp;      // lantern colour
 uniform vec3 uCut;       // hero on screen in pixels, radius; 0 turns the cutaway off
@@ -28900,7 +29002,7 @@ void main(){
     float k=smoothstep(.98,1.22,w); alb*=.55+w*.5; if(glow>0.) glow*=.35+k*1.1; else alb+=k*.12; }
   }
   vec2 Q=P.xy+N.xy*.32; vec2 h=Q-uHero.xy; float hd=length(h);
-  float vis=1.; if(uLos>0.){ float r=ray(atan(h.y,h.x)+6.2831853); vis=1.-smoothstep(r+.35,r+1.15,hd); vis*=1.-smoothstep(9.,15.,hd)*.75; }
+  float vis=1.; if(uLos>0.){ float r=ray(atan(h.y,h.x)+6.2831853); vis=1.-smoothstep(r+.35,r+1.15,hd); vis*=1.-smoothstep(uEye*.6,uEye,hd)*.75; }
   float see=mix(1.,vis,uLos);
   vec3 L=uAmb*(.66+.34*N.z+.1*N.x)*ao;
   float nd=dot(N,uDir);
@@ -29135,6 +29237,8 @@ void main(){
     samples = 4;
     bloom = true;
     drawn = 0;
+    /** How far the hero sees where walls hide things: farther when the view is pulled back. */
+    eye = 15;
     param(f, wrap2 = this.gl.CLAMP_TO_EDGE) {
       const g5 = this.gl;
       g5.texParameteri(g5.TEXTURE_2D, g5.TEXTURE_MIN_FILTER, f);
@@ -29395,6 +29499,7 @@ void main(){
       g5.uniform4fv(u.uFog, e.fog);
       g5.uniform2f(u.uGrid, this.grid[0], this.grid[1]);
       g5.uniform1f(u.uLos, e.los);
+      if (u.uEye) g5.uniform1f(u.uEye, this.eye);
       g5.uniform1f(u.uDark, e.dark);
       g5.uniform1f(u.uTime, time);
       g5.uniform1f(u.uSolid, solid ? 1 : 0);
@@ -29749,6 +29854,7 @@ void main(){
   };
   var BY_KEY = { v: "mount", i: "inventory", m: "map", c: "map", b: "beasts", j: "journal", k: "talents", p: "portal", n: "mute", h: "wardrobe", g: "stables", x: "gestures" };
   var PANELS = ["pause", "inventory", "map", "beasts", "journal", "talents", "wardrobe", "stables", "mute"];
+  var ZOOM = { PageUp: 1, PageDown: -1, NumpadAdd: 1, NumpadSubtract: -1 };
   var find = (e) => BY_CODE[e.code] ?? BY_KEY[e.key.toLowerCase()];
   var BUFFER_MS = 320;
   var Input = class {
@@ -29759,6 +29865,12 @@ void main(){
         const a = find(e);
         if (this.blocked && (e.code === "Tab" || !a || !PANELS.includes(a))) return;
         if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const z = ZOOM[e.code];
+        if (z && !a) {
+          e.preventDefault();
+          if (!this.blocked) this.onZoom(z);
+          return;
+        }
         if (a || e.code.startsWith("Arrow")) e.preventDefault();
         if (e.repeat) return;
         this.keys.add(e.code);
@@ -29774,6 +29886,11 @@ void main(){
         this.held.clear();
       });
       el.addEventListener("contextmenu", (e) => e.preventDefault());
+      el.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) return;
+        e.preventDefault();
+        if (!this.blocked) this.onZoom(-Math.max(-2, Math.min(2, e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode ? 100 : 1) / 100)));
+      }, { passive: false });
       addEventListener("pointermove", (e) => {
         if (e.pointerType === "touch") {
           if (e.pointerId === this.stickId) this.moveStick(e);
@@ -29833,6 +29950,9 @@ void main(){
     onAction = () => {
     };
     onTouch = () => {
+    };
+    /** The wheel, or its keys: below zero pulls the view back, above zero brings it closer; one is a notch. */
+    onZoom = () => {
     };
     /** Lets the game claim a click, for a merchant or a label, before it becomes an attack. */
     onClick = () => false;
@@ -30034,6 +30154,8 @@ void main(){
     env;
     /** Ground height in tiles, `REL` samples to a tile. Null where the ground is flat. */
     elev = null;
+    /** Rock one can walk up, out in the wilds: slopes and outcrops that slow the climb but never stop it. */
+    climb = null;
     buckets = /* @__PURE__ */ new Map();
     queue;
     at(i, j) {
@@ -30054,8 +30176,19 @@ void main(){
     shut(i, j) {
       return this.gate.closed && this.gate.cells.some(([a, b]) => a === i && b === j);
     }
+    climbs(i, j) {
+      return this.climb !== null && i >= 0 && j >= 0 && i < this.w && j < this.h && this.climb[j * this.w + i] === 1;
+    }
+    /** How much of its pace a walker keeps in this direction: going up is slower, going down is free. */
+    effort(x, y, dx, dy) {
+      if (!this.climb) return 1;
+      const l = Math.hypot(dx, dy);
+      if (l < 1e-3) return 1;
+      const up2 = (this.z(x + dx / l * 0.6, y + dy / l * 0.6) - this.z(x, y)) / 0.6;
+      return 1 / (1 + Math.max(0, up2 - 0.4) * 0.5);
+    }
     solid(i, j) {
-      return this.at(i, j) !== FLOOR || (this.block[j * this.w + i] & 1) !== 0 || this.shut(i, j);
+      return this.at(i, j) !== FLOOR && !this.climbs(i, j) || (this.block[j * this.w + i] & 1) !== 0 || this.shut(i, j);
     }
     opaque(i, j) {
       const c3 = this.at(i, j);
@@ -30259,7 +30392,7 @@ void main(){
       for (let j = Math.floor(py - R10); j <= py + R10; j++) for (let i = Math.floor(px - R10); i <= px + R10; i++) {
         if (i < 0 || j < 0 || i >= this.w || j >= this.h || this.seen[j * this.w + i]) continue;
         const c3 = this.cell[j * this.w + i];
-        if ((c3 === FLOOR || c3 === WATER || this.cliff(i, j)) && Math.hypot(i + 0.5 - px, j + 0.5 - py) < R10 && this.los(px, py, i + 0.5, j + 0.5)) this.seen[j * this.w + i] = 1;
+        if ((c3 === FLOOR || c3 === WATER || this.cliff(i, j) || this.climbs(i, j)) && Math.hypot(i + 0.5 - px, j + 0.5 - py) < R10 && this.los(px, py, i + 0.5, j + 0.5)) this.seen[j * this.w + i] = 1;
       }
     }
     /** Torchlight baked once per map: `per` texels to a tile, square-root encoded, blocked by walls. */
@@ -30958,86 +31091,6 @@ void main(){
     return v12;
   }
 
-  // src/engine/Camera.ts
-  var Camera = class {
-    x = 0;
-    y = 0;
-    /** Height of the ground under the point it follows, already part of `y`. */
-    z = 0;
-    w = 1;
-    h = 1;
-    zoom = 1;
-    /** Slow zoom target set by context: mounted, boss, normal. */
-    target = 1;
-    /** 0..1, lowered by the reduced-motion setting. */
-    motion = 1;
-    ox = 0;
-    oy = 0;
-    kx = 0;
-    ky = 0;
-    kt = 9;
-    trauma = 0;
-    punch = 0;
-    time = 0;
-    base() {
-      return clamp(Math.min(this.h / 760, this.w / 900), 0.62, 1.5);
-    }
-    snap(x, y, z = 0) {
-      this.z = z;
-      this.x = isoX(x, y);
-      this.y = isoY(x, y, z) - 30;
-      this.zoom = this.base() * this.target;
-    }
-    /** Short oscillation along the hit direction, given in world tiles. */
-    kick(dx, dy, px) {
-      const sx = isoX(dx, dy), sy = isoY(dx, dy), l = Math.hypot(sx, sy) || 1;
-      if (this.kt < 0.06 && Math.hypot(this.kx, this.ky) > px) return;
-      this.kx = sx / l * px;
-      this.ky = sy / l * px;
-      this.kt = 0;
-    }
-    rumble(t) {
-      this.trauma = Math.min(1, this.trauma + t);
-    }
-    /** Micro-zoom, a few percent at most. */
-    pinch(z) {
-      this.punch = Math.max(this.punch, z);
-    }
-    update(dt, px, py, leadX, leadY, pz = 0) {
-      this.time += dt;
-      this.kt += dt;
-      const tx = isoX(px, py) + leadX, ty = isoY(px, py) - 30 + leadY, flat = damp(this.y + this.z * ZH, ty, 7, dt);
-      this.x = damp(this.x, tx, 7, dt);
-      this.z = damp(this.z, pz, 6, dt);
-      this.y = flat - this.z * ZH;
-      this.punch = damp(this.punch, 0, 9, dt);
-      this.zoom = lerp(this.zoom, this.base() * this.target * (1 + this.punch * this.motion), 1 - Math.exp(-6 * dt));
-      this.trauma = Math.max(0, this.trauma - dt * 1.9);
-      const k = Math.exp(-this.kt * 17) * Math.cos(this.kt * 62) * this.motion, r = this.trauma ** 2 * 11 * this.motion;
-      this.ox = this.kx * k + Math.sin(this.time * 71) * r;
-      this.oy = this.ky * k + Math.sin(this.time * 83 + 2) * r * 0.7;
-    }
-    /** Screen (CSS px) to world tiles: walks down the line of sight until it meets the ground. */
-    toWorld(sx, sy, ground3) {
-      const px = (sx - this.w / 2) / this.zoom + this.x, py = (sy - this.h / 2) / this.zoom + this.y;
-      if (ground3) for (let z = this.z + 7; z > this.z - 9; z -= 0.12) {
-        const q3 = py + z * ZH, x = worldX(px, q3), y = worldY(px, q3);
-        if (ground3(x, y) >= z) return { x, y };
-      }
-      const q2 = py + this.z * ZH;
-      return { x: worldX(px, q2), y: worldY(px, q2) };
-    }
-    apply(g5, scale) {
-      const z = this.zoom * scale;
-      g5.setTransform(z, 0, 0, z, (this.w / 2 + this.ox) * scale - this.x * z, (this.h / 2 + this.oy) * scale - this.y * z);
-    }
-    /** Is a world-pixel point within the view, with a margin? */
-    sees(px, py, m5) {
-      const hw = this.w / 2 / this.zoom + m5, hh = this.h / 2 / this.zoom + m5;
-      return Math.abs(px - this.x) < hw && Math.abs(py - this.y) < hh;
-    }
-  };
-
   // src/game/data/foes.ts
   var FOES = {
     skeleton: { name: "Pénitent", plural: "Pénitents", hp: 34, dmg: 9, speed: 2.5, r: 0.32, xp: 10, reach: 1.45, windup: 0.55, rest: 0.9, attack: "cleave", lore: "Enterrés avec leurs fautes. Les fautes ont tenu.", habits: ["Frappe en arc devant lui.", "Lent à se retourner : contournez-le."] },
@@ -31174,7 +31227,7 @@ void main(){
       this.maxHp = this.hp = Math.round(def.hp * scale.hp * (rank === "champion" ? 2.6 : rank === "named" ? 6 : 1));
       this.dmg = def.dmg * scale.dmg * (rank === "champion" ? 1.2 : rank === "named" ? 1.35 : 1);
       this.xp = def.xp * (rank === "champion" ? 3 : rank === "named" ? 7 : 1);
-      this.speed = def.speed;
+      this.speed = def.speed * 1.08;
       this.ang = Math.random() * TAU;
       if (rank === "champion") this.size = 1.22;
       if (rank === "named") this.size = 1.42;
@@ -31337,7 +31390,7 @@ void main(){
       const p2 = this.prey(), dx = p2.x - this.x, dy = p2.y - this.y, d = Math.hypot(dx, dy) || 1, to = Math.atan2(dy, dx);
       if (this.state === "sleep") {
         this.play("idle", (g5.clock * 0.35 + this.strafe) % 1);
-        if (d < 8.5 && !g5.hero.dead && !g5.sheltered && g5.level.los(this.x, this.y, p2.x, p2.y)) this.wake();
+        if (d < 9.5 && !g5.hero.dead && !g5.sheltered && g5.level.los(this.x, this.y, p2.x, p2.y)) this.wake();
         return;
       }
       if (this.elite.length) this.aura(dt);
@@ -31434,7 +31487,7 @@ void main(){
           this.shift(0, 0, dt);
           if (this.t > this.dur) {
             this.state = "chase";
-            this.cd = D2.rest * (0.5 + Math.random() * 0.7);
+            this.cd = D2.rest * (0.4 + Math.random() * 0.6);
           }
           break;
         default:
@@ -31453,7 +31506,7 @@ void main(){
     }
     /** Move with separation from its own kind. */
     shift(mx, my, dt) {
-      const g5 = this.g, l = Math.hypot(mx, my), sp = this.root > 0 ? 0 : this.speed * this.slow * g5.foeSpeed, k = l > 1 ? sp / l : sp;
+      const g5 = this.g, l = Math.hypot(mx, my), sp = this.root > 0 ? 0 : this.speed * this.slow * g5.foeSpeed * (l > 0.1 && !this.def.ghost ? g5.level.effort(this.x, this.y, mx, my) : 1), k = l > 1 ? sp / l : sp;
       let ax = mx * k, ay = my * k;
       for (const o of g5.near) {
         if (o === this || o.dead || !o.open) continue;
@@ -33488,7 +33541,7 @@ void main(){
   };
   var trialPool = (level2, t) => {
     const e = Math.max(1, level2 * 0.55) - 1, all = isBoss(t.foe) ? 1 : t.crowd === "geant" ? 0.55 : t.crowd === "meute" ? 0.8 : 1.6;
-    return 1400 * (1 + 0.3 * e + 0.55 * e * e) * (1 + Math.max(0, level2 - 40) * 6e-3) * TRIALS[t.rank].tough * all;
+    return 1850 * (1 + 0.3 * e + 0.55 * e * e) * (1 + Math.max(0, level2 - 40) * 6e-3) * TRIALS[t.rank].tough * all;
   };
   var GROWTH = [1, 1.12, 1.24, 1.38, 1.55];
   var bulk = (t) => (isBoss(t.foe) ? 1 : t.crowd === "geant" ? 1.7 : 1 / GROWTH[t.rank]) * GROWTH[t.rank];
@@ -34734,7 +34787,7 @@ void main(){
       a = b;
     }
     yield 0.27;
-    const wood3 = new Float32Array(S4 * S4), E2 = new Float32Array(S4 * S4 * REL * REL), tile = new Float32Array(S4 * S4), W22 = S4 * REL, bank2 = new Float32Array(S4 * S4), lone = new Uint8Array(S4 * S4);
+    const wood3 = new Float32Array(S4 * S4), E2 = new Float32Array(S4 * S4 * REL * REL), tile = new Float32Array(S4 * S4), W22 = S4 * REL, bank2 = new Float32Array(S4 * S4), lone = new Uint8Array(S4 * S4), rim2 = new Uint8Array(S4 * S4);
     for (let j = 0; j < S4; j++) for (let i = 0; i < S4; i++) {
       const k = j * S4 + i, d = trail[k], rd = wetAt[k], n = fbm2(i * 0.05 + off, j * 0.05), w2 = fbm2(i * 0.075 + 60, j * 0.075 + off), wx = i + fbm2(i * 0.04, j * 0.04 + off) * 26, wy = j + fbm2(i * 0.04 + 50, j * 0.04 + off) * 26;
       let a = L4.areas[0], q2 = 1e9;
@@ -34750,6 +34803,7 @@ void main(){
       const edge = RIM3 + 1.5 + n * 9, far = edge - Math.min(i, j), front2 = edge - Math.min(S4 - 1 - i, S4 - 1 - j), out = Math.max(far, front2), clear = d > 3 && !heart && !flats.some((f) => Math.abs(f.x - i) < f.r + 1.5 && Math.abs(f.y - j) < f.r + 1.5 && dist(f.x, f.y, i, j) < f.r + 1.5);
       let shift = 0;
       if (out > 0) {
+        rim2[k] = 1;
         shift = front2 > 0 ? -front2 * 1.55 : Math.min(9, far * 0.62 + Math.max(0, fbm2(i * 0.11, j * 0.11 + off)) * far * 0.7);
         L4.height[k] = 1;
       } else if (clear && n > 0.33 && rd > 6) {
@@ -34853,18 +34907,18 @@ void main(){
       for (const q2 of pond) if (tile[q2] >= z + 1.5 || wet2.length < 9) L4.cell[q2] = FLOOR;
       if (wet2.length < 9) continue;
       for (const q2 of wet2) level2(q2, z);
-      let rim2 = wet2;
+      let rim3 = wet2;
       const seen = new Set(wet2);
       for (const t of [1, 0.66, 0.33]) {
         const next = [];
-        for (const q2 of rim2) for (const d of [...D4, S4 + 1, S4 - 1, 1 - S4, -1 - S4]) {
+        for (const q2 of rim3) for (const d of [...D4, S4 + 1, S4 - 1, 1 - S4, -1 - S4]) {
           const p2 = q2 + d;
           if (seen.has(p2) || L4.cell[p2] === WATER || trail[p2] < 2.4) continue;
           seen.add(p2);
           next.push(p2);
           level2(p2, z, t);
         }
-        rim2 = next;
+        rim3 = next;
       }
     }
     const steep = (i, j) => Math.max(Math.abs(L4.z(i + 1, j + 0.5) - L4.z(i, j + 0.5)), Math.abs(L4.z(i + 0.5, j + 1) - L4.z(i + 0.5, j)));
@@ -34959,6 +35013,11 @@ void main(){
       if (!keep(x, y, 15) || !calm2(x, y) || !L4.free(x, y, 1) || L4.spawns.some((s2) => dist(s2.x, s2.y, x, y) < 10)) continue;
       pack2(L4, m5, x, y, m5.int(3, 5), 2.6, m5.chance(0.2) ? "champion" : "normal");
       k++;
+    }
+    L4.climb = new Uint8Array(S4 * S4);
+    for (let j = 1; j < S4 - 1; j++) for (let i = 1; i < S4 - 1; i++) {
+      const k = j * S4 + i;
+      if (L4.cell[k] === WALL && !rim2[k] && steep(i, j) < 2.4) L4.climb[k] = 1;
     }
     return L4;
   }
@@ -35682,8 +35741,8 @@ void main(){
       g5.cam.rumble(0.6);
       g5.freeze(0.05);
       for (let i = 0; i < 3; i++) g5.later(i * 0.2, () => {
-        const R10 = 2 + i * 1.3, c3 = h2.roll(i ? 0.9 : 1.5, "seisme");
-        g5.nova(x, y, R10, c3.dmg, "#d8823a", { crit: c3.crit, stun: 1.1, inner: i ? R10 - 1.5 : 0, push: 3 });
+        const R10 = 2.5 + i * 1.5, c3 = h2.roll(i ? 0.9 : 1.5, "seisme");
+        g5.nova(x, y, R10, c3.dmg, "#d8823a", { crit: c3.crit, stun: 1.1, inner: i ? R10 - 1.8 : 0, push: 3 });
         g5.debris(x, y, R10);
       });
     },
@@ -35691,9 +35750,9 @@ void main(){
       h2.cry = 8;
       h2.heal(h2.maxHp * 0.18);
       g5.audio.play("bell", 0.7);
-      g5.fx.ring(h2.x, h2.y, 6, "#ffd968", 0.6, 0.7);
+      g5.fx.ring(h2.x, h2.y, 7, "#ffd968", 0.6, 0.7);
       g5.fx.flash(h2.x, h2.y, 1.4, 8, "#ffd968", 2.4, 0.5);
-      for (const f of g5.foesIn(h2.x, h2.y, 6)) {
+      for (const f of g5.foesIn(h2.x, h2.y, 7)) {
         f.daze(f.boss ? 0.2 : 1.2);
         f.push(f.x - h2.x, f.y - h2.y, 7);
       }
@@ -35701,9 +35760,9 @@ void main(){
     // Démoniste
     boule(g5, h2) {
       const c3 = h2.roll(2.4, "boule");
-      g5.shoot({ x: h2.x + Math.cos(h2.aim) * 0.7, y: h2.y + Math.sin(h2.aim) * 0.7, z: 1, ang: h2.aim, speed: 8.5, dmg: c3.dmg, crit: c3.crit, life: 1.1, r: 0.42, color: "#ff7a2a", size: 0.34, foe: false, burst: (x, y) => {
-        g5.nova(x, y, 2.5, c3.dmg, "#ff7a2a", { crit: c3.crit, burn: c3.dmg * 0.2 });
-        g5.zone({ x, y, r: 1.8, dur: 3.5, dps: h2.roll(0.55, "boule").dmg, color: "#ff6a1c", foe: false });
+      g5.shoot({ x: h2.x + Math.cos(h2.aim) * 0.7, y: h2.y + Math.sin(h2.aim) * 0.7, z: 1, ang: h2.aim, speed: 10, dmg: c3.dmg, crit: c3.crit, life: 1.2, r: 0.42, color: "#ff7a2a", size: 0.34, foe: false, burst: (x, y) => {
+        g5.nova(x, y, 2.8, c3.dmg, "#ff7a2a", { crit: c3.crit, burn: c3.dmg * 0.2 });
+        g5.zone({ x, y, r: 2.1, dur: 3.5, dps: h2.roll(0.55, "boule").dmg, color: "#ff6a1c", foe: false });
         g5.cam.rumble(0.3);
         g5.audio.play("slam", 0.6);
       } });
@@ -35713,9 +35772,9 @@ void main(){
       g5.audio.play("slam", 0.8);
       for (let i = 0; i < 3; i++) g5.later(i * 0.12, () => {
         const c3 = h2.roll(0.95, "cercle");
-        g5.nova(h2.x, h2.y, 1.8 + i * 1.1, c3.dmg, "#ff4a1c", { crit: c3.crit, push: 9, burn: c3.dmg * 0.3, inner: i ? 0.8 + i : 0 });
+        g5.nova(h2.x, h2.y, 2.3 + i * 1.3, c3.dmg, "#ff4a1c", { crit: c3.crit, push: 9, burn: c3.dmg * 0.3, inner: i ? 1.1 + i * 1.2 : 0 });
         for (let k = 0; k < 26; k++) {
-          const a = k / 26 * TAU, r = 1.6 + i * 1.1;
+          const a = k / 26 * TAU, r = 2.1 + i * 1.3;
           g5.fx.burst(h2.x + Math.cos(a) * r, h2.y + Math.sin(a) * r, 0.3, 2, ["#ff7a2a", "#ffc04a", "#e0342a"], { speed: 0.6, up: 3.4, g: 3, glow: 1, size: 0.12, life: 0.6 });
         }
       });
@@ -35725,7 +35784,7 @@ void main(){
       for (let i = 0; i < 3; i++) g5.ally("imp", h2.x + Math.cos(i * 2.1 + h2.aim) * 1.3, h2.y + Math.sin(i * 2.1 + h2.aim) * 1.3, 0.55 * (1 + h2.rank("pacte") * 0.14), 20);
     },
     soufre(g5, h2) {
-      const [x, y] = at2(g5, h2, 9);
+      const [x, y] = at2(g5, h2, 10.5);
       for (let i = 0; i < 12; i++) g5.later(i * 0.13, () => {
         const a = Math.random() * TAU, d = i ? Math.sqrt(Math.random()) * 3.4 : 0;
         g5.meteor(x + Math.cos(a) * d, y + Math.sin(a) * d, 0.55, "#ff8a34", (X, Y2) => {
@@ -35739,13 +35798,13 @@ void main(){
     // Nécromancien
     lance(g5, h2) {
       const c3 = h2.roll(2.8, "lance");
-      g5.shoot({ x: h2.x + Math.cos(h2.aim) * 0.8, y: h2.y + Math.sin(h2.aim) * 0.8, z: 0.95, ang: h2.aim, speed: 16, dmg: c3.dmg, crit: c3.crit, life: 0.7, r: 0.42, color: "#e8dcb8", size: 0.2, foe: false, pierce: 99, shape: "spear" });
+      g5.shoot({ x: h2.x + Math.cos(h2.aim) * 0.8, y: h2.y + Math.sin(h2.aim) * 0.8, z: 0.95, ang: h2.aim, speed: 17, dmg: c3.dmg, crit: c3.crit, life: 0.85, r: 0.42, color: "#e8dcb8", size: 0.2, foe: false, pierce: 99, shape: "spear" });
       g5.audio.play("bone");
     },
     cadavre(g5, h2) {
-      const [x, y] = at2(g5, h2, 8), near3 = g5.corpses.filter((c3) => Math.hypot(c3.x - x, c3.y - y) < 3.4).slice(-5);
+      const [x, y] = at2(g5, h2, 9.5), near3 = g5.corpses.filter((c3) => Math.hypot(c3.x - x, c3.y - y) < 3.4).slice(-5);
       if (!near3.length) {
-        const c3 = h2.roll(2, "cadavre"), d = Math.min(6.5, g5.aimDist);
+        const c3 = h2.roll(2, "cadavre"), d = Math.min(8, g5.aimDist);
         g5.nova(h2.x + Math.cos(h2.aim) * d, h2.y + Math.sin(h2.aim) * d, 2.4, c3.dmg, "#e8dcb8", { crit: c3.crit, push: 5 });
         g5.audio.play("bone");
         return;
@@ -35753,7 +35812,7 @@ void main(){
       near3.forEach((q2, i) => g5.later(i * 0.09, () => {
         g5.corpses.splice(g5.corpses.indexOf(q2), 1);
         const c3 = h2.roll(2.1, "cadavre");
-        g5.nova(q2.x, q2.y, 2.3, c3.dmg, "#b8e070", { crit: c3.crit, push: 4 });
+        g5.nova(q2.x, q2.y, 2.6, c3.dmg, "#b8e070", { crit: c3.crit, push: 4 });
         g5.fx.burst(q2.x, q2.y, 0.4, 26, ["#e8dcb8", "#8a2a24", "#b8e070"], { speed: 5, up: 5, size: 0.1 });
         g5.audio.play("bone", 0.8);
         g5.cam.rumble(0.15);
@@ -35776,19 +35835,19 @@ void main(){
     },
     // Alchimiste
     acide(g5, h2) {
-      const [x, y] = at2(g5, h2, 8, 1.2);
+      const [x, y] = at2(g5, h2, 9.5, 1.2);
       g5.lob({ x: h2.x, y: h2.y, tx: x, ty: y, dur: 0.45, color: "#a8f03a", size: 0.28, land: (X, Y2) => {
-        g5.nova(X, Y2, 2.1, h2.roll(1.1, "acide").dmg, "#a8f03a", {});
-        g5.zone({ x: X, y: Y2, r: 2.2, dur: 6, dps: h2.roll(0.7, "acide").dmg, color: "#8ad02a", foe: false, weaken: true });
+        g5.nova(X, Y2, 2.4, h2.roll(1.1, "acide").dmg, "#a8f03a", {});
+        g5.zone({ x: X, y: Y2, r: 2.5, dur: 6, dps: h2.roll(0.7, "acide").dmg, color: "#8ad02a", foe: false, weaken: true });
         g5.audio.play("break");
       } });
       g5.audio.play("swing", 0.6);
     },
     givre(g5, h2) {
-      const [x, y] = at2(g5, h2, 8, 1.2);
+      const [x, y] = at2(g5, h2, 9.5, 1.2);
       g5.lob({ x: h2.x, y: h2.y, tx: x, ty: y, dur: 0.4, color: "#8fdcff", size: 0.28, land: (X, Y2) => {
         const c3 = h2.roll(1.6, "givre");
-        g5.nova(X, Y2, 2.7, c3.dmg, "#8fdcff", { crit: c3.crit, stun: 2, chill: 5 });
+        g5.nova(X, Y2, 3, c3.dmg, "#8fdcff", { crit: c3.crit, stun: 2, chill: 5 });
         for (let i = 0; i < 16; i++) {
           const a = i * 2.4, d = 0.5 + i / 16 * 2;
           g5.fx.bit(X + Math.cos(a) * d, Y2 + Math.sin(a) * d, 0.2, 0, 0, 0.2, 0.28, 12119295, 1.9, 0.5, 6, 0);
@@ -35807,13 +35866,13 @@ void main(){
       g5.fx.burst(h2.x, h2.y, 1, 30, ["#e8703a", "#ffb05a"], { speed: 1.6, up: 3, g: 0, glow: 1, size: 0.08, life: 1 });
     },
     reaction(g5, h2) {
-      const [x, y] = at2(g5, h2, 8, 1);
+      const [x, y] = at2(g5, h2, 9.5, 1);
       let px = h2.x, py = h2.y;
       const hop = (n, tx, ty) => {
         const fx = px, fy = py;
         g5.lob({ x: fx, y: fy, tx, ty, dur: 0.34, color: ["#ffe05a", "#a8f03a", "#8fdcff", "#ff8a34", "#e05aff"][n], size: 0.24, land: (X, Y2) => {
           const c3 = h2.roll(1.7, "reaction");
-          g5.nova(X, Y2, 2.2, c3.dmg, ["#ffe05a", "#a8f03a", "#8fdcff", "#ff8a34", "#e05aff"][n], { crit: c3.crit, push: 5 });
+          g5.nova(X, Y2, 2.5, c3.dmg, ["#ffe05a", "#a8f03a", "#8fdcff", "#ff8a34", "#e05aff"][n], { crit: c3.crit, push: 5 });
           g5.cam.rumble(0.22);
           g5.audio.play("slam", 0.5);
           px = X;
@@ -35829,12 +35888,12 @@ void main(){
     eventail(g5, h2) {
       for (let i = 0; i < 9; i++) {
         const c3 = h2.roll(0.8, "eventail"), a = h2.aim + (i - 4) * 0.15;
-        g5.shoot({ x: h2.x + Math.cos(a) * 0.5, y: h2.y + Math.sin(a) * 0.5, z: 0.95, ang: a, speed: 14, dmg: c3.dmg, crit: c3.crit, life: 1.05, r: 0.24, color: "#d0d4e0", size: 0.11, foe: false, pierce: 99, shape: "blade", back: h2 });
+        g5.shoot({ x: h2.x + Math.cos(a) * 0.5, y: h2.y + Math.sin(a) * 0.5, z: 0.95, ang: a, speed: 16.5, dmg: c3.dmg, crit: c3.crit, life: 1.05, r: 0.24, color: "#d0d4e0", size: 0.11, foe: false, pierce: 99, shape: "blade", back: h2 });
       }
       g5.audio.play("swing");
     },
     pas(g5, h2) {
-      const x = h2.x, y = h2.y, f = g5.aimFoe(8);
+      const x = h2.x, y = h2.y, f = g5.aimFoe(9.5);
       let tx, ty;
       if (f) {
         const a = f.ang + Math.PI;
@@ -35844,7 +35903,7 @@ void main(){
           tx = f.x - Math.cos(h2.aim) * (f.r + 0.7);
           ty = f.y - Math.sin(h2.aim) * (f.r + 0.7);
         }
-      } else [tx, ty] = at2(g5, h2, 5);
+      } else [tx, ty] = at2(g5, h2, 6.5);
       g5.fx.burst(x, y, 0.9, 26, ["#2a1a44", "#8a5cff"], { speed: 1.6, up: 1.8, g: 1, size: 0.13, life: 0.6 });
       for (let i = 0; i < 4; i++) h2.ghosts.push({ x: x + (tx - x) * i / 4, y: y + (ty - y) * i / 4, t: i * 0.03 });
       h2.x = tx;
@@ -35857,17 +35916,17 @@ void main(){
       g5.audio.play("dash");
     },
     piege(g5, h2) {
-      const [x, y] = at2(g5, h2, 5, 0.8);
+      const [x, y] = at2(g5, h2, 6.5, 0.8);
       g5.trap(x, y, () => {
         const c3 = h2.roll(3, "piege");
-        g5.nova(x, y, 2, c3.dmg, "#c8a860", { crit: c3.crit, stun: 2.2 });
+        g5.nova(x, y, 2.4, c3.dmg, "#c8a860", { crit: c3.crit, stun: 2.2 });
         g5.audio.play("break");
         g5.cam.rumble(0.25);
       });
       g5.audio.play("equip");
     },
     danse(g5, h2) {
-      if (!g5.foesIn(h2.x, h2.y, 5.5).length) {
+      if (!g5.foesIn(h2.x, h2.y, 6.5).length) {
         h2.gain(60);
         h2.cds[3] = 0.5;
         g5.notice("Aucun ennemi à portée.");
@@ -35888,7 +35947,7 @@ void main(){
   var heir = (h2) => /(^|\W)gontrand(\W|$)/.test(h2.name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase());
   var KEY = "drowned-nave/2";
   var OLD = "drowned-nave/1";
-  var fresh = () => ({ v: 2, heroes: [], last: null, stash: [], settings: { muted: false, music: 0.7, ambience: 0.7, effects: 0.8, shake: !matchMedia("(prefers-reduced-motion: reduce)").matches, quality: "auto", numbers: true }, looks: [], feats: {}, luck: {}, mounts: ["warhorse"], purrs: [] });
+  var fresh = () => ({ v: 2, heroes: [], last: null, stash: [], settings: { muted: false, music: 0.7, ambience: 0.7, effects: 0.8, shake: !matchMedia("(prefers-reduced-motion: reduce)").matches, quality: "auto", numbers: true, view: 1 }, looks: [], feats: {}, luck: {}, mounts: ["warhorse"], purrs: [] });
   var Store = class {
     data = fresh();
     /** False when the browser refuses to keep anything. */
@@ -36182,28 +36241,34 @@ void main(){
       this.bones = new Float32Array(this.puppet.art.bones * 12);
       this.color = aura(gear.weapon, ELEMENT_COLOR[this.weapon.element]);
     }
-    /** Recompute everything that depends on gear, level or talents. */
-    refresh(fill = false) {
-      const s2 = Object.fromEntries(STAT_IDS.map((k) => [k, 0])), S4 = this.save, d = this.def;
-      this.powers.clear();
-      for (const it of Object.values(S4.equip)) {
+    /** What this hero would be worth wearing these things: every number on the sheet comes from here, worn or only considered. */
+    tally(E2 = this.save.equip) {
+      const s2 = Object.fromEntries(STAT_IDS.map((k) => [k, 0])), S4 = this.save, d = this.def, powers = /* @__PURE__ */ new Set();
+      for (const it of Object.values(E2)) {
+        if (!it) continue;
         for (const k of STAT_IDS) s2[k] += it.stats[k] ?? 0;
         s2.armor += it.armor ?? 0;
-        if (it.power) this.powers.add(it.power);
+        if (it.power) powers.add(it.power);
       }
-      for (const b of setBonuses(S4.equip)) for (const l of b.lines) if (l.on) s2[l.stat] += l.value;
-      const w2 = S4.equip.weapon, base = WEAPONS[w2?.weapon ?? "sword"];
-      this.weapon = w2?.arm ? { ...base, speed: speedOf(w2), reach: base.reach + (ARMS[w2.arm].reach ?? 0) } : base;
-      this.damage = w2?.damage ?? [3, 5];
+      for (const b of setBonuses(E2)) for (const l of b.lines) if (l.on) s2[l.stat] += l.value;
+      const w2 = E2.weapon, base = WEAPONS[w2?.weapon ?? "sword"], weapon = w2?.arm ? { ...base, speed: speedOf(w2), reach: base.reach + (ARMS[w2.arm].reach ?? 0) } : base;
       s2.might += this.rank("force") * 4 + (S4.level - 1) * 2;
       s2.haste += this.rank("pas") * 3;
       s2.move += this.rank("pas") * 3;
       s2.cdr = Math.min(50, s2.cdr + this.rank("esprit") * 2);
       s2.crit += 5 + (this.cls === "voleur" ? 8 : 0) + this.rank("acuite");
       s2.gold += this.rank("fortune") * 6;
-      s2.leech += this.weapon.id === "scythe" ? 3 : 0;
-      this.stats = s2;
-      const hp = Math.round((d.hp + (S4.level - 1) * 15 + s2.life) * (1 + this.rank("corps") * 0.05)), rs = d.mana + s2.mana + this.rank("esprit") * 6;
+      s2.leech += weapon.id === "scythe" ? 3 : 0;
+      return { stats: s2, powers, weapon, damage: w2?.damage ?? [3, 5], hp: Math.round((d.hp + (S4.level - 1) * 15 + s2.life) * (1 + this.rank("corps") * 0.05)), res: d.mana + s2.mana + this.rank("esprit") * 6 };
+    }
+    /** Recompute everything that depends on gear, level or talents. */
+    refresh(fill = false) {
+      const T = this.tally(), hp = T.hp, rs = T.res;
+      this.powers.clear();
+      for (const p2 of T.powers) this.powers.add(p2);
+      this.weapon = T.weapon;
+      this.damage = T.damage;
+      this.stats = T.stats;
       this.hp = fill ? hp : Math.min(hp, Math.round(this.hp * (hp / this.maxHp)));
       this.maxHp = hp;
       this.res = fill ? this.cls === "guerrier" ? 0 : rs : Math.min(rs, this.res);
@@ -36468,7 +36533,7 @@ void main(){
       const g5 = this.g, P2 = this.puppet, old = P2.stow, busy = !g5.peace && (this.state === "attack" || this.state === "cast" || this.state === "whirl" || this.state === "charge" || this.state === "dance");
       if (this.dead) return;
       const wary = busy || !g5.peace && !this.mood && this.state !== "portal" && this.state !== "mounting" && (g5.calm < 3.5 || !!g5.boss || g5.near.some((f) => f.awake && Math.hypot(f.x - this.x, f.y - this.y) < 8));
-      P2.stow = this.mood ? 1 : clamp(old + (wary || this.guise === "staff" && !this.mounted ? -dt / (busy ? 0.1 : 0.3) : dt / 0.55), 0, 1);
+      P2.stow = this.mood ? 1 : clamp(old + (wary || RODS.has(this.guise) && !this.mounted ? -dt / (busy ? 0.1 : 0.3) : dt / 0.55), 0, 1);
       this.charm.still = P2.stow > 0;
       if (this.save.equip.weapon && (old === 1 && P2.stow < 1 || old < 0.6 && P2.stow >= 0.6 && !this.mood)) g5.audio.play("sheath", busy ? 0.35 : 0.5);
     }
@@ -36622,7 +36687,7 @@ void main(){
         if (this.ghosts.length < 4 && Math.floor(this.t * 20) !== Math.floor((this.t - dt) * 20)) this.ghosts.push({ x: this.x, y: this.y, t: 0 });
         if (this.state === "charge" || this.mounted && !airborne) this.trample();
         if (M4?.blaze && this.state === "dash" && L4.zone.kind !== "town" && Math.floor(this.t * 11) !== Math.floor((this.t - dt) * 11)) g5.zone({ x: this.x - this.dx * 0.7, y: this.y - this.dy * 0.7, r: 0.85, dur: 2.6, dps: this.roll(0.5, "charge").dmg, color: M4.dust, foe: false });
-        if (this.t >= this.dur && !(airborne && this.t < this.dur + 0.7 && (L4.at(Math.floor(this.x), Math.floor(this.y)) === WATER || L4.cliff(Math.floor(this.x), Math.floor(this.y))))) {
+        if (this.t >= this.dur && !(airborne && this.t < this.dur + 0.7 && (L4.at(Math.floor(this.x), Math.floor(this.y)) === WATER || L4.cliff(Math.floor(this.x), Math.floor(this.y)) && L4.solid(Math.floor(this.x), Math.floor(this.y))))) {
           if (this.state === "charge") this.impact();
           else if (M4) this.landing(M4);
           this.free();
@@ -36631,6 +36696,10 @@ void main(){
       } else if (this.state === "dance") {
         this.weave();
       } else {
+        if (L4.climb && (mx || my)) {
+          const e = L4.effort(this.x, this.y, mx, my);
+          sp *= M4 ? (1 + e) / 2 : e;
+        }
         px = mx * sp;
         py = my * sp;
       }
@@ -36718,20 +36787,20 @@ void main(){
         for (let i = 0; i < n2; i++) {
           const q2 = a + (i - (n2 - 1) / 2) * 0.2, hit = this.roll(k * (last2 ? 1.5 : 1));
           if (w2.style === "lob") {
-            const d = clamp(g5.aimDist, 1.4, 7.5);
+            const d = clamp(g5.aimDist, 1.4, 9);
             g5.lob({ x: this.x, y: this.y, tx: this.x + Math.cos(q2) * d, ty: this.y + Math.sin(q2) * d, dur: 0.24 + d * 0.045, color: this.color, size: 0.2, arm: true, land: (x, y) => {
-              g5.nova(x, y, last2 ? 1.9 : 1.45, hit.dmg, this.color, { crit: hit.crit, burn: hit.dmg * 0.25, burnColor: "#a8f03a", basic: true, quiet: true });
+              g5.nova(x, y, last2 ? 2.2 : 1.75, hit.dmg, this.color, { crit: hit.crit, burn: hit.dmg * 0.25, burnColor: "#a8f03a", basic: true, quiet: true });
               g5.zone({ x, y, r: 0.9, dur: 1.6, dps: 0, color: "#6a9a24", foe: false });
             } });
             g5.audio.play("swing", 0.5);
           } else {
-            g5.shoot({ x: this.x + Math.cos(q2) * 0.6, y: this.y + Math.sin(q2) * 0.6, z: 1.05, ang: q2, speed: 13, dmg: hit.dmg, crit: hit.crit, life: 0.85, r: last2 ? 0.34 : 0.22, color: this.color, size: last2 ? 0.2 : 0.14, foe: false, basic: true, ...el === "fire" ? { burn: hit.dmg * 0.3 } : {}, ...el === "storm" ? { arc: 1 } : {}, pierce: last2 ? 2 : 0 });
+            g5.shoot({ x: this.x + Math.cos(q2) * 0.6, y: this.y + Math.sin(q2) * 0.6, z: 1.05, ang: q2, speed: 14, dmg: hit.dmg, crit: hit.crit, life: 1, r: last2 ? 0.34 : 0.22, color: this.color, size: last2 ? 0.2 : 0.14, foe: false, basic: true, ...el === "fire" ? { burn: hit.dmg * 0.3 } : {}, ...el === "storm" ? { arc: 1 } : {}, pierce: last2 ? 2 : 0 });
             g5.audio.play(el === "storm" ? "zap" : "bolt", 0.6);
           }
         }
         return;
       }
-      const reach2 = w2.reach + (this.mounted ? 0.5 : 0) + (last2 ? 0.2 : 0), chop = this.gesture(w2.style) === "chop", arc = (chop && w2.style === "slash" ? w2.arc * 0.62 : this.mounted ? 170 : w2.arc) * (TAU / 360), mult = (last2 && w2.style === "slash" ? 1.55 : 1) * (this.mounted ? 1.15 : 1);
+      const reach2 = w2.reach + (this.mounted ? 0.6 : 0) + (last2 ? 0.35 : 0), chop = this.gesture(w2.style) === "chop", arc = (chop && w2.style === "slash" ? w2.arc * 0.62 : this.mounted ? 170 : w2.arc) * (TAU / 360), mult = (last2 && w2.style === "slash" ? 1.55 : 1) * (this.mounted ? 1.15 : 1);
       g5.fx.slash(this.x, this.y, this.ang, arc * 1.05, reach2 + 0.12, this.swing === "back" ? -1 : 1, this.color, 0.2 + w2.heft * 1e-3, chop ? 0.62 : 0.2, last2 ? 1.3 : 1, this.mounted ? 1.4 : 0.85);
       let n = 0, stop = 0;
       for (const f of g5.foes) {
@@ -36753,10 +36822,10 @@ void main(){
         if (el === "fire") for (const f of g5.foesIn(this.x + Math.cos(this.ang) * reach2 * 0.7, this.y + Math.sin(this.ang) * reach2 * 0.7, 1.4)) f.ignite(this.damage[1] * 0.25, 2.4);
       }
       if (w2.id === "greatsword" && last2 && !this.mounted) {
-        g5.spikes(this.x, this.y, this.ang, 4.8);
+        g5.spikes(this.x, this.y, this.ang, 6.2);
         g5.cam.rumble(0.3);
         g5.audio.play("slam", 0.45);
-        for (const f of g5.foesIn(this.x, this.y, 4.8)) {
+        for (const f of g5.foesIn(this.x, this.y, 6.2)) {
           const dx = f.x - this.x, dy = f.y - this.y, d = Math.hypot(dx, dy) || 1, along = dx * Math.cos(this.ang) + dy * Math.sin(this.ang), off = Math.abs(dy * Math.cos(this.ang) - dx * Math.sin(this.ang));
           if (along < reach2 || off > f.r + 0.55 || !g5.level.los(this.x, this.y, f.x, f.y)) continue;
           const h2 = this.roll(0.9);
@@ -36764,7 +36833,7 @@ void main(){
         }
       }
       if (w2.id === "hammer") {
-        const x = this.x + Math.cos(this.ang) * 1.4, y = this.y + Math.sin(this.ang) * 1.4, R10 = last2 ? 2.7 : 2, h2 = this.roll(last2 ? 0.6 : 0.35);
+        const x = this.x + Math.cos(this.ang) * 1.9, y = this.y + Math.sin(this.ang) * 1.9, R10 = last2 ? 3.2 : 2.4, h2 = this.roll(last2 ? 0.6 : 0.35);
         g5.fx.ring(x, y, R10, this.color, 0.3);
         g5.fx.burst(x, y, 0.1, last2 ? 16 : 8, ["#8a8478", "#6a645a", "#b8b0a0"], { speed: 3, up: 2.6, size: 0.1 });
         g5.cam.rumble(last2 ? 0.34 : 0.16);
@@ -36774,8 +36843,8 @@ void main(){
         }
       }
       if (last2 && w2.style === "chop") {
-        const x = this.x + Math.cos(this.ang) * 1.3, y = this.y + Math.sin(this.ang) * 1.3;
-        g5.fx.ring(x, y, 1.8, this.color, 0.35);
+        const x = this.x + Math.cos(this.ang) * 1.8, y = this.y + Math.sin(this.ang) * 1.8;
+        g5.fx.ring(x, y, 2.2, this.color, 0.35);
         g5.cam.rumble(0.25);
         g5.audio.play("slam", 0.4);
       }
@@ -36788,18 +36857,18 @@ void main(){
     }
     spin() {
       const g5 = this.g;
-      g5.fx.slash(this.x, this.y, Math.random() * TAU, 5.4, 2.3, 1, this.color, 0.22, 0.1, 1.2);
-      for (const f of g5.foesIn(this.x, this.y, 2.3)) {
+      g5.fx.slash(this.x, this.y, Math.random() * TAU, 5.4, 3.1, 1, this.color, 0.22, 0.1, 1.2);
+      for (const f of g5.foesIn(this.x, this.y, 3.1)) {
         const h2 = this.roll(0.62, "tourbillon"), d = Math.hypot(f.x - this.x, f.y - this.y) || 1;
         g5.hitFoe(f, h2.dmg, { crit: h2.crit, dx: (f.x - this.x) / d, dy: (f.y - this.y) / d, push: 1.4 });
       }
-      g5.smash(this.x, this.y, 0, 2.2, TAU);
+      g5.smash(this.x, this.y, 0, 2.9, TAU);
       g5.audio.play("swing", 0.45);
     }
     /** Knock aside whatever stands in the way of a charge. */
     trample() {
       const g5 = this.g, id = "charge";
-      for (const f of g5.foesIn(this.x + this.dx * 0.5, this.y + this.dy * 0.5, this.mounted ? this.riding?.wide ?? 1 : 0.85)) {
+      for (const f of g5.foesIn(this.x + this.dx * 0.5, this.y + this.dy * 0.5, this.mounted ? this.riding?.wide ?? 1 : 1.1)) {
         if (this.bumped.has(f)) continue;
         this.bumped.add(f);
         const h2 = this.roll(this.mounted ? 1.3 * (1 + this.rank("cavalier") * 0.1) : 1.6, id), side2 = Math.sign((f.x - this.x) * -this.dy + (f.y - this.y) * this.dx) || 1;
@@ -36844,7 +36913,7 @@ void main(){
     }
     impact() {
       const g5 = this.g;
-      g5.nova(this.x + this.dx * 0.6, this.y + this.dy * 0.6, 1.9, this.roll(1, "charge").dmg, "#ffd968", { stun: 0.7 });
+      g5.nova(this.x + this.dx * 0.6, this.y + this.dy * 0.6, 2.4, this.roll(1, "charge").dmg, "#ffd968", { stun: 0.7 });
       g5.cam.rumble(0.35);
     }
     /** Dance of blades: from one victim to the next, too quick to touch. */
@@ -36852,7 +36921,7 @@ void main(){
       const g5 = this.g, k = Math.floor(this.t / 0.13);
       this.invuln = 0.2;
       if (k !== Math.floor((this.t - 1 / 60) / 0.13)) {
-        const pool = g5.foesIn(this.x, this.y, 5.5).filter((f) => g5.level.los(this.x, this.y, f.x, f.y));
+        const pool = g5.foesIn(this.x, this.y, 6.5).filter((f) => g5.level.los(this.x, this.y, f.x, f.y));
         if (pool.length) {
           const f = pool[Math.random() * pool.length | 0], a = Math.random() * TAU, x = this.x, y = this.y;
           this.ghosts.push({ x, y, t: 0 });
@@ -37580,7 +37649,7 @@ void main(){
     /** Queue everything that belongs to the place itself. */
     draw(cam, clock3, eager = false) {
       const L4 = this.level, g5 = this.gfx, hw = cam.w / 2 / cam.zoom, hh = cam.h / 2 / cam.zoom;
-      let budget = eager || this.fresh ? 999 : 1;
+      let budget = eager || this.fresh ? 999 : 3, ahead = 1;
       this.fresh = false;
       this.shelve();
       for (let cy = 0; cy * CHUNK < L4.h; cy++) for (let cx = 0; cx * CHUNK < L4.w; cx++) {
@@ -37589,15 +37658,16 @@ void main(){
         const k = cy * this.cols + cx, low2 = this.span[k * 2], high = this.span[k * 2 + 1], top = isoY(x, y, high) - cam.y, foot = isoY(x, y, low2) - cam.y;
         if (foot < -hh - CHUNK * 24 - 860 || top > hh + CHUNK * 24 + 1460) continue;
         for (const p2 of this.shelf[k]) this.scenery(p2, cam, hw, hh);
-        if (dx > hw + CHUNK * 48 + 10 || foot < -hh - CHUNK * 24 - 10 || top > hh + CHUNK * 24 + 160) continue;
+        const off = dx > hw + CHUNK * 48 + 10 || foot < -hh - CHUNK * 24 - 10 || top > hh + CHUNK * 24 + 160;
+        if (off && (ahead <= 0 || dx > hw + CHUNK * 48 + 400 || foot < -hh - CHUNK * 24 - 300 || top > hh + CHUNK * 24 + 460)) continue;
         let c3 = this.chunks.get(k);
         if (c3 === void 0) {
-          if (budget-- <= 0) continue;
+          if (off ? ahead-- <= 0 : budget-- <= 0) continue;
           const b = (L4.elev ? reliefMesh : chunkMesh)(L4, cx, cy, L4.theme.floor, L4.theme.wall, L4.theme.water, L4.seed);
           c3 = b ? { mesh: g5.upload(b), m: frame(cx * CHUNK, cy * CHUNK) } : null;
           this.chunks.set(k, c3);
         }
-        if (c3) g5.draw(c3.mesh, c3.m, { see: L4.elev ? 2 : 1, gz: 0 });
+        if (c3 && !off) g5.draw(c3.mesh, c3.m, { see: L4.elev ? 2 : 1, gz: 0 });
       }
       for (const l of L4.lights) if (l.flame && l.owner.alive && Math.abs(isoX(l.x, l.y) - cam.x) < hw + 60 && Math.abs(isoY(l.x, l.y, l.z + L4.z(l.x, l.y)) - cam.y) < hh + 60) this.flame(l, clock3);
       for (const p2 of this.springs) if (Math.abs(isoX(p2.x, p2.y) - cam.x) < hw + 160 && Math.abs(isoY(p2.x, p2.y) - cam.y) < hh + 200) this.spring(p2, clock3);
@@ -37690,9 +37760,28 @@ void main(){
         R10[i] = this.level.cast(x, y, Math.cos(a), Math.sin(a), far, true);
       }
     }
-    weather(x, y, clock3, k = this.level.theme.weather) {
-      const g5 = this.gfx;
+    /** What falls or drifts, in a square of 26 tiles about a point. With a camera, as many squares as the view shows, and only what is in it. */
+    weather(x, y, clock3, k = this.level.theme.weather, cam) {
+      const G10 = this.gfx;
       if (k === "none") return;
+      if (!cam) {
+        this.fall(G10, x, y, clock3, k);
+        return;
+      }
+      const hw = cam.w / 2 / cam.zoom + 50, hh = cam.h / 2 / cam.zoom + 50, cx = cam.x, cy = cam.y + cam.z * ZH, seen = (X, Y2, z) => Math.abs((X - Y2) * 48 - cx) < hw && Math.abs((X + Y2) * 24 - z * ZH - cy) < hh + 90;
+      const g5 = { cube: (X, Y2, z, s2, c3, w2, a, b) => {
+        if (seen(X, Y2, z)) G10.cube(X, Y2, z, s2, c3, w2, a, b);
+      }, beam: (p2, q2, w0, w1, c3, ka, kb) => {
+        if (seen(p2[0], p2[1], p2[2])) G10.beam(p2, q2, w0, w1, c3, ka, kb);
+      }, halo: (X, Y2, z, r, c3, w2) => {
+        if (seen(X, Y2, z)) G10.halo(X, Y2, z, r, c3, w2);
+      } };
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+        const X = x + i * 26, Y2 = y + j * 26;
+        if (Math.abs((X - Y2) * 48 - cx) < hw + 1248 && Math.abs((X + Y2) * 24 - cy) < hh + 1040) this.fall(g5, X, Y2, clock3, k);
+      }
+    }
+    fall(g5, x, y, clock3, k) {
       const B2 = 26, H2 = 7, n = Math.round({ rain: 170, snow: 190, leaf: 46, ember: 80, dust: 46, void: 60, spore: 64, sand: 120, petal: 74, glint: 70, bubble: 52, rose: 62, steam: 34, wisp: 40 }[k] * this.density), wrap2 = (v12, c3) => c3 + ((v12 - c3) % B2 + B2 * 1.5) % B2 - B2 / 2;
       for (let i = 0; i < n; i++) {
         const a = hash2(i, 1), b = hash2(i, 2), c3 = hash2(i, 3), s2 = hash2(i, 4);
@@ -37798,8 +37887,10 @@ void main(){
     return seen;
   }
   var HURT = "#ff3a2a";
-  var BAG = 40;
   var EARTH = [5916208, 8020032, 4075554];
+  var GRIT = (d) => 1.75 + Math.min(2.9, (d - 1) * 0.26 + 1.05 * Math.max(0, Math.min(1, (d - 1.5) / 1.8)));
+  var BITE = (d) => 1.4 + Math.min(1.7, (d - 1) * 0.06);
+  var brace2 = (part) => part > 0.34 ? 0.34 + (part - 0.34) * 0.32 : part;
   var RIFT_TIME = 300;
   var riftDanger = (tier) => 2.4 + tier * 1.1 + tier * tier * 0.09;
   var Game = class _Game {
@@ -38108,8 +38199,8 @@ void main(){
       return { seed, mods, boss: boss2, theme: tier === 1 ? "rift" : r.pick(RIFT_THEMES) };
     }
     *build(id, tier = 0, pick3, omen) {
-      const z = ZONES[id], seed = (hashString(id) ^ Math.floor(Math.random() * 1e9)) >>> 0, lvl = this.hero?.level ?? 1;
-      let level2, danger = this.roused ? Math.max(z.rank, z.grows ? lvl * 0.6 : lvl * 0.55) : z.grows ? Math.max(1.6, Math.min(10, lvl * 0.6)) : Math.max(z.rank, Math.min(lvl * 0.55, z.rank + 2)), rift = null;
+      const z = ZONES[id], seed = (hashString(id) ^ Math.floor(Math.random() * 1e9)) >>> 0;
+      let level2, danger = this.menace(z), rift = null;
       if (z.kind === "town") {
         level2 = capital();
         const at3 = this.store.hero?.story.at ?? 0;
@@ -38193,14 +38284,43 @@ void main(){
       return p2.rift ? (0.58 + 0.52 * d) * (Math.max(1, Math.min(d, this.hero.level * 0.55) / 22) - 1) : 0.035 * Math.max(0, d - 12) ** 2;
     }
     scale(p2) {
-      const d = p2.danger, big = p2.rift?.mods.includes("colosses") ? 1.45 : 1;
-      return { hp: (1.1 + 0.52 * (d - 1) + this.thick(p2)) * big, dmg: 1.15 + 0.34 * (d - 1) };
+      const d = p2.danger, big = p2.rift?.mods.includes("colosses") ? 1.45 : 1, grit = p2.rift ? Math.sqrt(GRIT(d)) : GRIT(d);
+      return { hp: (1.1 + 0.52 * (d - 1) + this.thick(p2)) * big * grit, dmg: (1.15 + 0.34 * (d - 1)) * (p2.rift ? 1.4 + Math.min(1, (d - 1) * 0.025) : BITE(d)) };
+    }
+    /** How strong a region is for whoever walks it now. It keeps close behind the hero, up to a point: old ground does get easier in the end. */
+    menace(z) {
+      const l = this.hero?.level ?? 1;
+      return this.roused ? Math.max(z.rank, z.grows ? l * 0.6 : l * 0.55) : z.grows ? Math.max(1.6, Math.min(11, l * 0.6)) : Math.max(z.rank, Math.min(l * 0.55 + 0.45, z.rank + 5));
+    }
+    /** The hero has grown: whatever still sleeps here, and has not been hurt, grows as well. */
+    tighten() {
+      const p2 = this.place, z = ZONES[p2.zone];
+      if (p2.rift || p2.duel || z.kind !== "wild" && z.kind !== "dungeon") return;
+      const d = this.menace(z);
+      if (d <= p2.danger) return;
+      const was = this.scale(p2), beasts = p2.foes.filter((f) => !f.dead && f.state === "sleep" && f.hp >= f.maxHp && f !== this.boss), old = new Map(beasts.filter((f) => f.boss).map((f) => [f, this.might(f.id, p2)]));
+      p2.danger = d;
+      const now = this.scale(p2);
+      for (const f of beasts) {
+        const o = old.get(f) ?? was, n = f.boss ? this.might(f.id, p2) : now;
+        f.hp = f.maxHp = Math.round(f.maxHp * n.hp / o.hp);
+        f.dmg *= n.dmg / o.dmg;
+      }
+    }
+    /** The same for the giants. */
+    might(id, p2) {
+      const D2 = BOSSES[id], d = p2.danger, z = ZONES[p2.zone], l = this.hero.level, alone = { foe: id, crowd: "geant", rank: 1 }, over2 = Math.max(0, d - z.rank);
+      if (p2.duel) return { hp: trialPool(l, p2.duel) / D2.hp, dmg: (20 + 5.6 * d) / D2.dmg };
+      if (p2.rift) return { hp: 4e3 * (1 + 0.5 * (d - 1)) * Math.max(1, Math.min(d, l * 0.55) / 22) ** 2 / D2.hp, dmg: 26 * (1 + 0.32 * (d - 1)) / D2.dmg };
+      if (this.roused && !z.grows) return { hp: Math.max(p2.zone === "fond" ? 11 : 1.6, (p2.zone === "fond" ? 1.7 : 1) * trialPool(l, alone) / D2.hp), dmg: Math.max(1.2, (20 + 5.6 * d) / D2.dmg) };
+      if (p2.zone === "fond") return { hp: 11 * (1 + 0.42 * Math.max(0, d - 10)), dmg: 2.5 * (1 + 0.2 * Math.max(0, d - 10)) };
+      return z.grows ? { hp: Math.max(2, 0.95 * trialPool(l, alone) / D2.hp), dmg: 1.5 + 0.24 * over2 } : { hp: Math.min(3, 1.5 + 0.15 * z.rank) * (1 + 0.36 * over2), dmg: Math.min(1.9, 1.12 + 0.07 * z.rank) * (1 + 0.16 * over2) };
     }
     spawn(s2, p2) {
       let f;
       if (s2.kind === "boss") {
-        const id = s2.quest, D2 = BOSSES[id], d = p2.danger, z = ZONES[p2.zone];
-        f = new Boss(this, id, p2.duel ? { hp: trialPool(this.hero.level, p2.duel) / D2.hp, dmg: (18 + 5 * d) / D2.dmg } : p2.rift ? { hp: 3400 * (1 + 0.5 * (d - 1)) * Math.max(1, Math.min(d, this.hero.level * 0.55) / 22) ** 2 / D2.hp, dmg: 24 * (1 + 0.32 * (d - 1)) / D2.dmg } : this.roused && !z.grows ? { hp: Math.max(p2.zone === "fond" ? 8 : 1, (p2.zone === "fond" ? 1.7 : 1) * trialPool(this.hero.level, { foe: id, crowd: "geant", rank: 1 }) / D2.hp), dmg: Math.max(1, (18 + 5 * d) / D2.dmg) } : p2.zone === "fond" ? { hp: 8 * (1 + 0.42 * Math.max(0, d - 10)), dmg: 2.2 * (1 + 0.2 * Math.max(0, d - 10)) } : { hp: z.grows ? Math.max(1, 0.62 * trialPool(this.hero.level, { foe: id, crowd: "geant", rank: 1 }) / D2.hp) : 1 + 0.42 * Math.max(0, d - ZONES[p2.zone].rank), dmg: 1 + 0.2 * Math.max(0, d - ZONES[p2.zone].rank) });
+        const id = s2.quest;
+        f = new Boss(this, id, this.might(id, p2));
       } else {
         f = new Foe(this, s2.kind, FOES[s2.kind], this.assets.beast(s2.kind, Math.floor(Math.random() * 3)), s2.rank, this.scale(p2));
         if (p2.rift?.mods.includes("colosses")) f.size *= 1.2;
@@ -38258,7 +38378,7 @@ void main(){
       this.company = T === "taverne" || T === "cathedrale" ? new Company(T, L4, this.assets) : L4.guests.length ? new Company("taverne", L4, this.assets, !this.town) : null;
       this.relics(p2);
       this.stage.load(L4);
-      this.cam.target = this.homeZoom();
+      this.cam.frame(this.homeZoom());
       this.cam.snap(h2.x, h2.y, L4.z(h2.x, h2.y));
       this.flowT = 0;
       this.calm = 9;
@@ -38580,9 +38700,9 @@ void main(){
     equip(it) {
       const h2 = this.hero, S4 = h2.save;
       if (!canWield(h2.cls, it)) return `${h2.def.name} ne peut pas porter cet objet.`;
-      const old = S4.equip[it.slot];
-      S4.bag = S4.bag.filter((x) => x !== it);
-      if (old) S4.bag.push(old);
+      const old = S4.equip[it.slot], at3 = S4.bag.indexOf(it), bag = S4.bag.filter((x) => x !== it);
+      if (old) bag.splice(at3 < 0 ? bag.length : at3, 0, old);
+      S4.bag = bag;
       S4.equip[it.slot] = it;
       delete it.fresh;
       h2.refresh();
@@ -38591,16 +38711,22 @@ void main(){
       return null;
     }
     unequip(slot) {
-      const h2 = this.hero, S4 = h2.save, it = S4.equip[slot];
+      const S4 = this.hero.save, it = S4.equip[slot];
       if (!it) return null;
-      if (slot === "weapon") return "On ne sort pas sans arme.";
-      if (S4.bag.length >= BAG) return "Votre sac est plein.";
-      delete S4.equip[slot];
+      if (slot !== "weapon" && S4.bag.length >= BAG) return "Votre sac est plein.";
+      const e = this.strip(slot);
+      if (e) return e;
       S4.bag.push(it);
-      if (slot === "bridle" && h2.mounted) h2.dismount();
-      h2.refresh();
       this.audio.play("equip");
       this.save();
+      return null;
+    }
+    strip(slot) {
+      const h2 = this.hero;
+      if (slot === "weapon") return "On ne sort pas sans arme.";
+      delete h2.save.equip[slot];
+      if (slot === "bridle" && h2.mounted) h2.dismount();
+      h2.refresh();
       return null;
     }
     /** Better than what is worn, for whoever is wearing it. */
@@ -39078,7 +39204,7 @@ void main(){
       if (f.rank !== "normal") return true;
       let n = 0;
       for (const o of this.near) if (o.swinging && o !== f) n++;
-      return n < 3 + Math.floor(this.danger * Math.min(1, 40 / this.hero.level) / 3);
+      return n < 4 + Math.floor(this.danger * Math.min(1, 40 / this.hero.level) / 3);
     }
     hurt(u, dmg, from, o = {}) {
       if (u === this.hero) {
@@ -39087,6 +39213,10 @@ void main(){
           this.clean = false;
         }
       } else u.hurt(dmg);
+    }
+    /** This place is still a match for the hero. Old ground far below them is not. */
+    get even() {
+      return this.danger > this.hero.level * 0.55 - 3;
     }
     hitFoe(f, dmg, o) {
       if (f.dead || !f.open) return;
@@ -39103,6 +39233,7 @@ void main(){
         this.fx.burst(f.x + Math.cos(f.ang) * f.r, f.y + Math.sin(f.ang) * f.r, 0.7, 4, ["#fff4ee", "#e0c4b4"], { speed: 3, up: 1.5, size: 0.06 });
       }
       dmg *= f.weak * (f.rot > 0 ? 1.25 : 1) * (f.elite.includes("garde") ? 0.6 : 1);
+      if (!f.boss && !o.dot && this.even) dmg = brace2(dmg / f.maxHp) * f.maxHp;
       dmg = Math.max(1, Math.round(dmg));
       f.hp -= dmg;
       const X = f.x - (o.dx ?? 0) * f.r, Y2 = f.y - (o.dy ?? 0) * f.r, z = Math.min(1.4, f.height * 0.5);
@@ -39253,6 +39384,7 @@ void main(){
       if (!up2) return;
       if (S4.level >= MAX_LEVEL) S4.xp = 0;
       h2.refresh(true);
+      this.tighten();
       this.audio.play("level");
       this.fx.ring(h2.x, h2.y, 5, "#ffe9a0", 0.7, 0.6);
       this.fx.flash(h2.x, h2.y, 1.4, 8, "#ffe9a0", 2.6, 0.6);
@@ -39761,11 +39893,19 @@ void main(){
       this.ui.dirty();
       this.save();
     }
+    /** Thrown at one's feet, out of the bag or straight off one's back. */
     toss(it) {
       const S4 = this.hero.save;
+      if (S4.equip[it.slot] === it) {
+        const e = this.strip(it.slot);
+        if (e) return e;
+      }
       S4.bag = S4.bag.filter((x) => x !== it);
+      delete it.fresh;
       this.drop({ kind: "item", item: it }, this.hero.x, this.hero.y);
+      this.audio.play("drop", 0.7);
       this.save();
+      return null;
     }
     /** Bench actions that are not movement or fighting. */
     act(a) {
@@ -39861,7 +40001,8 @@ void main(){
       this.calm += dt;
       this.pain = Math.max(0, this.pain - real * 1.4);
       const h2 = this.hero, L4 = this.level;
-      this.near = this.foes.filter((f) => !f.dead && (f.awake || f.kind === "coeur" ? dist(f.x, f.y, h2.x, h2.y) < 30 : dist(f.x, f.y, h2.x, h2.y) < 13));
+      const far = Math.max(13, this.cam.reach + 1);
+      this.near = this.foes.filter((f) => !f.dead && (f.awake || f.kind === "coeur" ? dist(f.x, f.y, h2.x, h2.y) < 30 : dist(f.x, f.y, h2.x, h2.y) < far));
       if ((this.flowT -= dt) <= 0) {
         this.flowT = 0.22;
         L4.updateFlow(h2.x, h2.y);
@@ -39931,7 +40072,7 @@ void main(){
         }
       }
       const lx = this.input.touch ? 0 : clamp((this.input.mx - this.cam.w / 2) * 0.1, -60, 60), ly = this.input.touch ? 0 : clamp((this.input.my - this.cam.h / 2) * 0.1, -40, 40);
-      this.cam.target = this.boss ? BOSSES[this.boss.id].zoom / Math.sqrt(this.boss.size) : this.homeZoom() * (h2.mounted ? 0.86 * (h2.riding?.far ?? 1) : 1);
+      this.cam.frame(this.boss ? BOSSES[this.boss.id].zoom / Math.sqrt(this.boss.size) : this.homeZoom() * (h2.mounted ? 0.86 * (h2.riding?.far ?? 1) : 1));
       if (this.boss && !this.boss.dead) {
         const b = this.boss, q2 = 0.32 * Math.min(1, 9 / Math.max(1, dist(b.x, b.y, h2.x, h2.y)));
         this.cam.update(real, h2.x + (b.x - h2.x) * q2, h2.y + (b.y - h2.y) * q2, 0, -30, this.level.z(h2.x, h2.y));
@@ -40070,7 +40211,7 @@ void main(){
         if (Math.random() < 0.7 * this.fx.density) this.fx.bit(s2.x, s2.y, s2.z + (Math.random() - 0.5) * s2.size, (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.6, 0.2, s2.size * 0.5, col, 0.3, 1, 0, 0);
         if (s2.basic && !s2.foe) h2.charm.wake(this.fx, s2.x, s2.y, s2.z, Math.cos(s2.ang) * s2.speed, Math.sin(s2.ang) * s2.speed, dt);
         const si = Math.floor(s2.x), sj = Math.floor(s2.y);
-        if (L4.elev && (s2.gz === void 0 || L4.at(si, sj) === FLOOR)) s2.gz = L4.z(s2.x, s2.y);
+        if (L4.elev && (s2.gz === void 0 || L4.at(si, sj) === FLOOR || L4.climbs(si, sj))) s2.gz = L4.z(s2.x, s2.y);
         if (L4.hides(si, sj, (s2.gz ?? 0) + 1.1) && !s2.back) {
           end = true;
           this.fx.burst(s2.x, s2.y, s2.z, 8, [s2.color], { speed: 2, up: 1.5, glow: 1, size: 0.05, life: 0.4 });
@@ -40308,12 +40449,12 @@ void main(){
       this.gfx.draw(mesh2, b, o);
     }
     world(g5) {
-      const G10 = this.gfx, h2 = g5.hero, L4 = g5.level, S4 = g5.stage, c3 = g5.clock, fx = g5.fx;
+      const G10 = this.gfx, h2 = g5.hero, L4 = g5.level, S4 = g5.stage, c3 = g5.clock, fx = g5.fx, wide3 = g5.cam.reach + 2, out = (x, y, r) => dist(x, y, h2.x, h2.y) > Math.max(r, wide3);
       G10.begin();
       S4.density = fx.density;
       S4.draw(g5.cam, c3);
       for (const n of g5.npcs) {
-        if (dist(n.spot.x, n.spot.y, h2.x, h2.y) > 24) continue;
+        if (out(n.spot.x, n.spot.y, 24)) continue;
         const p2 = n.puppet;
         if (n.pace > 0.1) p2.play("walk", n.stride % 1);
         else p2.play("idle", (c3 * 0.33 + (n.spot.walk ? 0 : n.spot.x)) % 1);
@@ -40323,7 +40464,7 @@ void main(){
         for (const m5 of p2.meshes) G10.draw(m5, b, { min: 0.12 });
       }
       for (const q2 of g5.pets) {
-        if (dist(q2.x, q2.y, h2.x, h2.y) > 26) continue;
+        if (out(q2.x, q2.y, 26)) continue;
         const p2 = q2.puppet;
         p2.play("ride", 0);
         p2.step(1 / 60);
@@ -40332,7 +40473,7 @@ void main(){
         for (const m5 of p2.meshes) G10.draw(m5, b, { min: 0.12 });
       }
       for (const n of g5.passers) {
-        if (dist(n.x, n.y, h2.x, h2.y) > 27) continue;
+        if (out(n.x, n.y, 27)) continue;
         const p2 = n.puppet;
         p2.stow = 1;
         if (n.mount) p2.play(n.pace > 0.15 ? "trot" : "ride", n.pace > 0.15 ? n.stride % 1 : 0);
@@ -40347,7 +40488,7 @@ void main(){
       if (C2) {
         for (const q2 of C2.people) {
           const { x, y, ang, lift = 0 } = q2.at;
-          if (dist(x, y, h2.x, h2.y) > 25) continue;
+          if (out(x, y, 25)) continue;
           const p2 = q2.puppet, [act, t] = C2.pose(q2);
           p2.play(act, t);
           p2.step(1 / 60);
@@ -40356,13 +40497,13 @@ void main(){
           for (const m5 of p2.meshes) G10.draw(m5, b, { min: 0.1 });
         }
         for (const r of L4.rays) {
-          if (Math.abs(r.b[1] - h2.y) > 22) continue;
+          if (Math.abs(r.b[1] - h2.y) > Math.max(22, wide3)) continue;
           const K3 = rgb(r.color), v12 = 0.13 + 0.03 * Math.sin(c3 * 0.6 + r.a[1]);
           G10.beam([...r.a], [...r.b], r.w * 0.55, r.w * 1.25, K3, v12, v12 * 0.35);
         }
       }
       g5.flock?.draw(G10, this.assets);
-      if (g5.cat && dist(g5.cat.x, g5.cat.y, h2.x, h2.y) < 24) g5.cat.draw(G10, this.assets);
+      if (g5.cat && !out(g5.cat.x, g5.cat.y, 24)) g5.cat.draw(G10, this.assets);
       for (const f of g5.near) {
         if (f.dead) continue;
         if (L4.env.los && !f.boss && !this.sees(g5, f)) {
@@ -40393,7 +40534,7 @@ void main(){
       if (h2.brew > 0) G10.halo(h2.x, h2.y, 1, 1.1, rgb("#e8703a"), 0.14);
       if (h2.cry > 0) G10.halo(h2.x, h2.y, 0.9, 1.1, GOLD4, 0.12);
       if (h2.shadow > 0) G10.halo(h2.x, h2.y, 0.9, 1, rgb("#8a5cff"), 0.2);
-      for (const d of g5.drops) if (dist(d.x, d.y, h2.x, h2.y) < 20) this.loot(d, c3, h2.save.look.dye);
+      for (const d of g5.drops) if (!out(d.x, d.y, 20)) this.loot(d, c3, h2.save.look.dye);
       for (const s2 of g5.shots) {
         const col = parseInt(s2.color.slice(1), 16), Q2 = rgb(s2.color), dx = Math.cos(s2.ang), dy = Math.sin(s2.ang);
         if (s2.shape === "spear") this.one(this.assets.solid("x:spear", 16, paintSpear), mul2(tr(s2.x, s2.y, s2.z), rz(s2.ang), sc(1.1)), { min: 0.5 });
@@ -40461,8 +40602,8 @@ void main(){
       if (B2 && B2.wards.length && B2.id === "mere") for (const w2 of B2.wards) G10.beam([w2.x, w2.y, 0.8], [B2.x, B2.y, 1.4], 0.09, 0.16, rgb("#ff5a6a"), 0.5 + 0.3 * Math.sin(c3 * 8));
       this.gate(g5);
       fx.draw(G10);
-      S4.weather(h2.x, h2.y, c3);
-      S4.sight(h2.x, h2.y);
+      S4.weather(h2.x, h2.y, c3, void 0, g5.cam);
+      S4.sight(h2.x, h2.y, G10.eye = clamp(wide3 - 2, 15, 26));
       if (g5.spot) {
         const s2 = g5.spot;
         G10.shape({ kind: 3, x: s2.x, y: s2.y, r: 0.62 + Math.sin(c3 * 4) * 0.04, ang: 0, arc: 0, inner: 0.5, k: 1, color: GOLD4, edge: GOLD4, alpha: 0.7 });
@@ -40970,131 +41111,183 @@ void main(){
     return c3;
   };
 
-  // src/ui/Nave.ts
-  function nave2(A4, cls, label, foot = 0.13) {
-    const under = h("div", { class: "foot" }), dais2 = h("section", { class: "dais", "aria-label": label }, under), left = h("section", { class: "aisle west" }), right = h("section", { class: "aisle east" });
-    A4.scene.fit(dais2, foot);
-    A4.scene.handle(dais2);
-    return { el: h("div", { class: `nave ${cls}` }, dais2, h("div", { class: "aisles" }, left, right)), dais: dais2, left, right, foot: under };
-  }
-
   // src/ui/Bag.ts
-  var COLS = 40;
-  var LEFT = ["helm", "pads", "armor", "back"];
-  var RIGHT = ["weapon", "shield", "amulet", "ring"];
+  var DOLL = ["amulet", "helm", "pads", "weapon", "armor", "shield", "ring", "back", "bridle"];
+  var SETTLED = ["helm", "pads", "armor", "back"];
+  var one2 = (n) => (Math.round(n * 10) / 10).toLocaleString("fr-FR");
+  var pct = (n) => `${one2(n)} %`;
+  var two = (n) => n.toFixed(2).replace(".", ",");
+  var plus = (n) => n > 0 ? `+${pct(n)}` : pct(n);
   var Bag = class {
-    constructor(app, mode, host) {
+    constructor(app, mode, host, shut3) {
       this.app = app;
       this.mode = mode;
       this.host = host;
-      this.N = nave2(app, `bag ${mode}`, "Votre héros. Glissez pour le tourner.");
-      this.el = this.N.el;
-      const g5 = app.game, S4 = g5.hero.save;
-      app.scene.drift = 0;
-      app.scene.face(0.3);
-      const l = this.other, best = (mode === "stash" ? void 0 : l.find((i) => g5.better(i))) ?? l[0] ?? S4.bag.find((i) => g5.better(i));
-      if (best) {
-        this.sel = best;
-        this.from = l.includes(best) ? "other" : "bag";
-      } else if (S4.equip.weapon) {
-        this.sel = S4.equip.weapon;
-        this.from = "worn";
-      }
-      this.draw();
-      this.pose(0);
+      this.shut = shut3;
+      const V15 = host && mode !== "wear" ? NPCS[host] : null, shop3 = mode !== "wear" && mode !== "stash";
+      const bar2 = h("header", { class: "grip" }, V15 && host ? arch3(copy(app.assets.npcPortrait(host)), "face") : null, h("h2", {}, mode === "wear" ? "Sac" : mode === "stash" ? "Coffre commun" : V15?.name ?? ""), this.purse, h("button", { class: "x", "aria-label": "Fermer", title: "Fermer (Échap)", click: () => this.shut() }, "×"));
+      this.hint = h("p", { class: "dim" }, mode === "wear" ? "Clic droit : équiper ou jeter. Double-clic : équiper aussitôt." : mode === "stash" ? "Double-clic : faire passer un objet d’un côté à l’autre. Clic droit : tous les choix." : "Double-clic : acheter ou vendre. Clic droit : tous les choix.");
+      this.wares.style.setProperty("--n", mode === "stash" ? "10" : "4");
+      this.el = h("section", { class: `sack ${mode}`, "aria-label": "Sac" }, bar2, h(
+        "div",
+        { class: "cols" },
+        mode === "wear" ? null : h("div", { class: "lot" }, h("div", { class: "head" }, this.held), this.wares),
+        h("div", { class: "lot" }, h("div", { class: "head" }, this.count, shop3 && this.surplus, h("button", { class: "mini", title: "Ranger par sorte, puis par rareté", click: () => this.sort() }, "Trier")), this.grid),
+        h("div", { class: "lot self" }, h("div", { class: "head" }, this.who), this.doll, this.sheet, this.suits)
+      ), h("footer", {}, this.msg, this.hint), this.tip, this.ctx);
+      this.tip.hidden = this.ctx.hidden = true;
+      this.el.addEventListener("mousedown", (e) => e.preventDefault());
+      this.el.addEventListener("contextmenu", (e) => e.preventDefault());
+      this.el.addEventListener("pointerdown", (e) => {
+        if (!this.ctx.contains(e.target)) this.unmenu();
+      });
+      const seek = (e) => {
+        if (e.clientX === this.mx && e.clientY === this.my) return;
+        this.mx = e.clientX;
+        this.my = e.clientY;
+        if (this.ctx.hidden) this.seek(e.target);
+      };
+      this.el.addEventListener("pointermove", seek);
+      this.el.addEventListener("pointerover", seek);
+      this.el.addEventListener("pointerleave", () => {
+        if (this.ctx.hidden && this.hover) this.point(null);
+      });
+      this.grip(bar2);
+      this.refresh();
     }
     app;
     mode;
     host;
+    shut;
     el;
-    N;
-    sel = null;
-    from = "bag";
-    msg = "";
-    wait = 0;
-    plaque = h("p", { class: "plaque" });
-    shown;
-    /** The hero tries on whatever is picked, for the look of it. */
-    pose(ms) {
-      clearTimeout(this.wait);
-      this.wait = window.setTimeout(() => {
-        const S4 = this.app.game.hero.save, it = this.sel, on = it && this.from !== "worn" && canWield(S4.look.cls, it) ? it : null;
-        if (this.shown === on && on) return;
-        const T = this.shown;
-        this.shown = on;
-        this.plaque.textContent = on ? "À l’essai" : "";
-        const mog = { ...S4.mog };
-        if (on) delete mog[on.slot === "weapon" ? "arm" : on.slot];
-        const s2 = on ? { ...S4, mog, equip: { ...S4.equip, [on.slot]: on } } : S4, gear = armed(s2);
-        if (on?.mount) gear.mount = on.mount;
-        this.app.scene.show(dressed(s2), gear);
-        this.app.scene.frameFor(gear);
-        if (gear.mount) this.app.scene.play("trot", 1, 0.7);
-        else if (on?.weapon && T !== void 0) this.app.scene.play(WEAPONS[on.weapon].style === "slash" ? "slash" : WEAPONS[on.weapon].style === "chop" ? "chop" : "cast", 0.7);
-        else this.app.scene.play("idle");
-      }, ms);
+    msg = h("p", { class: "warn", role: "status" });
+    tip = h("div", { class: "tip detail" });
+    ctx = h("div", { class: "ctx", role: "menu" });
+    grid = h("div", { class: "grid", style: "--n:12" });
+    wares = h("div", { class: "grid" });
+    doll = h("div", { class: "grid doll" });
+    sheet = h("ul", { class: "sheet" });
+    suits = h("ul", { class: "suits" });
+    count = h("h3");
+    held = h("h3");
+    purse = h("b", { class: "purse-top gold" });
+    who = h("p", { class: "dim" });
+    surplus = h("button", { class: "mini", title: "Objets communs et magiques qui n’améliorent rien", click: () => this.clear() });
+    hint;
+    tiles = /* @__PURE__ */ new Map();
+    owner = /* @__PURE__ */ new WeakMap();
+    hover = null;
+    mx = -1;
+    my = -1;
+    past = null;
+    flash = 0;
+    // ---- the window ---------------------------------------------------------------------------------
+    /** Once it is on the page: where it was last left, or on the right, under the little map if there is room. */
+    place() {
+      const at3 = this.app.store.data.settings.sack, W3 = innerWidth, H2 = innerHeight, r = this.el.getBoundingClientRect();
+      if (at3 && this.mode === "wear") this.move(at3.x, at3.y);
+      else this.move(W3 - r.width - 16, Math.min(236, H2 - r.height - 150));
     }
+    move(x, y) {
+      const r = this.el.getBoundingClientRect();
+      this.el.style.left = `${Math.round(Math.max(8, Math.min(innerWidth - r.width - 8, x)))}px`;
+      this.el.style.top = `${Math.round(Math.max(8, Math.min(innerHeight - r.height - 8, y)))}px`;
+    }
+    fit = () => {
+      const r = this.el.getBoundingClientRect();
+      this.move(r.left, r.top);
+    };
+    away = (e) => {
+      if (!this.el.contains(e.target)) this.unmenu();
+    };
+    open() {
+      addEventListener("resize", this.fit);
+      addEventListener("pointerdown", this.away, { capture: true });
+      this.place();
+    }
+    gone() {
+      removeEventListener("resize", this.fit);
+      removeEventListener("pointerdown", this.away, { capture: true });
+      clearTimeout(this.flash);
+      this.el.remove();
+    }
+    grip(bar2) {
+      let dx = 0, dy = 0, id = -1;
+      const drop = () => {
+        if (id < 0) return;
+        id = -1;
+        if (this.mode !== "wear") return;
+        const r = this.el.getBoundingClientRect();
+        this.app.store.data.settings.sack = { x: Math.round(r.left), y: Math.round(r.top) };
+        this.app.store.write();
+      };
+      bar2.addEventListener("pointerdown", (e) => {
+        if (e.button || e.target.closest("button")) return;
+        const r = this.el.getBoundingClientRect();
+        id = e.pointerId;
+        dx = e.clientX - r.left;
+        dy = e.clientY - r.top;
+        bar2.setPointerCapture(id);
+      });
+      bar2.addEventListener("pointermove", (e) => {
+        if (e.pointerId === id) this.move(e.clientX - dx, e.clientY - dy);
+      });
+      bar2.addEventListener("pointerup", drop);
+      bar2.addEventListener("pointercancel", drop);
+    }
+    /** Escape closes the little menu first. */
+    back() {
+      if (this.ctx.hidden) return false;
+      this.unmenu();
+      return true;
+    }
+    /** Whoever keeps this shop is no longer within reach. */
+    get far() {
+      if (this.mode === "wear" || !this.host) return false;
+      const g5 = this.app.game, n = g5.npcs.find((q2) => q2.spot.id === this.host);
+      return !!n && Math.hypot(n.spot.x - g5.hero.x, n.spot.y - g5.hero.y) > 7;
+    }
+    // ---- what one does ------------------------------------------------------------------------------
     get other() {
       const g5 = this.app.game;
       return this.mode === "stash" ? this.app.store.data.stash : this.mode === "wear" ? [] : g5.stock[this.mode];
     }
-    tile(it, from, slot) {
-      const g5 = this.app.game, S4 = g5.hero.save;
-      if (!it) return h("div", { class: "cell void" }, slot ? slotGlyph(slot) : null);
-      const e = h("button", { class: `cell r-${it.rarity}${this.sel === it ? " on" : ""}${canWield(S4.look.cls, it) ? "" : " unfit"}`, "aria-label": `${it.name}, ${RARITY[it.rarity].label}`, "aria-pressed": this.sel === it, click: () => {
-        this.pick(it, from);
-      }, pointerenter: (ev) => {
-        if (ev.pointerType === "mouse" && this.sel !== it) {
-          this.sel = it;
-          this.from = from;
-          this.msg = "";
-          this.detail();
-          this.pose(160);
-        }
-      }, dblclick: () => this.main(it, from), contextmenu: (ev) => {
-        ev.preventDefault();
-        this.main(it, from);
-      } }, itemPic(this.app.assets, it, S4.look.dye));
-      if (from !== "worn" && g5.better(it)) e.append(h("span", { class: "up", title: "Meilleur que votre équipement" }));
-      if (it.fresh) e.classList.add("fresh");
-      const l = lookId(it);
-      if (l && !this.app.store.knows(l)) e.append(h("span", { class: "unseen", title: "Apparence absente de votre garde-robe" }));
-      return e;
+    /** Runs one deed, says what went wrong if anything did, and shows what it changed. */
+    deed(f) {
+      const H2 = this.app.game.hero, was = H2.tally();
+      this.unmenu();
+      const e = f() || "";
+      this.msg.textContent = e;
+      if (!e) this.past = was;
+      const past = this.past, now = this.lines(H2.tally()), moved = past && this.lines(past).some((l, i) => l[1] !== now[i][1]);
+      this.point(null);
+      this.past = moved ? past : null;
+      this.app.game.ui.dirty();
+      this.refresh();
+      clearTimeout(this.flash);
+      if (moved) this.flash = window.setTimeout(() => {
+        this.past = null;
+        this.numbers();
+      }, 2600);
+      else this.seek(document.elementFromPoint(this.mx, this.my));
     }
-    pick(it, from) {
-      this.sel = it;
-      this.from = from;
-      this.msg = "";
-      delete it.fresh;
-      this.draw();
-      this.pose(0);
+    seek(on) {
+      const c3 = on?.closest("button.cell"), o = c3 && this.owner.get(c3) || null;
+      if (o?.el !== this.hover?.el) this.point(o);
     }
     /** The obvious thing to do with an item from where it lies. */
     main(it, from) {
-      const g5 = this.app.game, S4 = g5.hero.save;
-      let e = null;
-      if (from === "other") e = this.mode === "stash" ? this.move(it, false) : g5.buy(this.mode, it);
-      else if (from === "worn") e = g5.unequip(it.slot);
-      else if (this.mode === "stash") e = this.move(it, true);
-      else if (this.mode === "wear") e = g5.equip(it);
-      else g5.sell(it);
-      this.msg = e ?? "";
-      if (!e && (from === "other" || this.mode !== "wear" || from === "worn")) {
-        if (!S4.bag.includes(it) && !this.other.includes(it)) this.sel = null;
-      }
-      this.app.game.ui.dirty();
-      this.shown = void 0;
-      this.draw();
-      this.pose(0);
+      const g5 = this.app.game;
+      this.deed(() => from === "other" ? this.mode === "stash" ? this.carry(it, false) : g5.buy(this.mode, it) : from === "worn" ? g5.unequip(it.slot) : this.mode === "stash" ? this.carry(it, true) : this.mode === "wear" ? g5.equip(it) : g5.sell(it));
     }
-    move(it, into) {
+    carry(it, into) {
       const D2 = this.app.store.data, S4 = this.app.game.hero.save;
       if (into) {
-        if (D2.stash.length >= 80) return "Le coffre est plein.";
+        if (D2.stash.length >= CHEST) return "Le coffre est plein.";
         S4.bag = S4.bag.filter((x) => x !== it);
         D2.stash.push(it);
       } else {
-        if (S4.bag.length >= COLS) return "Votre sac est plein.";
+        if (S4.bag.length >= BAG) return "Votre sac est plein.";
         D2.stash = D2.stash.filter((x) => x !== it);
         S4.bag.push(it);
       }
@@ -41102,79 +41295,160 @@ void main(){
       this.app.store.write();
       return null;
     }
-    pane = h("section", { class: "detail", "aria-live": "polite" });
+    sort() {
+      const by = (l) => l.sort((x, y) => SLOTS.indexOf(x.slot) - SLOTS.indexOf(y.slot) || RARITIES.indexOf(y.rarity) - RARITIES.indexOf(x.rarity) || y.level - x.level);
+      by(this.app.game.hero.save.bag);
+      if (this.mode === "stash") by(this.app.store.data.stash);
+      this.app.audio.play("equip", 0.4);
+      this.refresh();
+    }
+    get junk() {
+      const g5 = this.app.game;
+      return g5.hero.save.bag.filter((i) => (i.rarity === "normal" || i.rarity === "magic") && !g5.better(i));
+    }
+    clear() {
+      this.deed(() => {
+        for (const i of this.junk) this.app.game.sell(i);
+      });
+    }
+    /** The little menu under the pointer. */
+    menu(it, from, e) {
+      e.preventDefault();
+      const g5 = this.app.game, S4 = g5.hero.save, fit2 = canWield(S4.look.cls, it), shop3 = this.mode !== "wear" && this.mode !== "stash", acts = [], add2 = (t, f, o2 = {}) => {
+        acts.push(h("button", { role: "menuitem", class: o2.cls, disabled: !!o2.off, title: o2.off || void 0, click: () => this.deed(f) }, h("span", {}, t), o2.price === void 0 ? null : h("b", { class: "gold" }, `${coins(o2.price)} or`)));
+      }, no = !fit2 && "Pas pour votre métier";
+      if (from === "other" && this.mode === "stash") {
+        add2("Prendre", () => this.carry(it, false), { cls: "best" });
+        add2("Équiper", () => this.carry(it, false) ?? g5.equip(it), { off: no });
+      } else if (from === "other") {
+        const p2 = g5.buyPrice(it), poor = S4.gold < p2 && "Pas assez d’or";
+        add2("Acheter", () => g5.buy(this.mode, it), { cls: "best", price: p2, off: poor });
+        add2("Acheter et équiper", () => g5.buy(this.mode, it) ?? g5.equip(it), { off: poor || no });
+      } else {
+        if (from === "worn") add2("Ôter", () => g5.unequip(it.slot), { off: it.slot === "weapon" && "On ne sort pas sans arme", cls: "best" });
+        else {
+          if (shop3) add2("Vendre", () => g5.sell(it), { cls: "best", price: priceOf(it) });
+          if (this.mode === "stash") add2("Ranger au coffre", () => this.carry(it, true), { cls: "best" });
+          add2("Équiper", () => g5.equip(it), { off: no, cls: this.mode === "wear" ? "best" : "" });
+        }
+        if (this.mode === "arms" && it.weapon || this.mode === "armor" && it.armor) {
+          const p2 = g5.sharpenPrice(it);
+          add2("Améliorer", () => g5.sharpen(it), { price: p2, off: it.level >= g5.hero.level ? "Gagnez d’abord un niveau" : S4.gold < p2 && "Pas assez d’or" });
+        }
+        add2("Jeter", () => g5.toss(it), { off: from === "worn" && it.slot === "weapon" && "On ne sort pas sans arme", cls: "toss" });
+      }
+      this.ctx.replaceChildren(...acts);
+      this.ctx.hidden = false;
+      const r = this.ctx.getBoundingClientRect(), o = this.el.getBoundingClientRect();
+      this.ctx.style.left = `${Math.min(innerWidth - r.width - 8, e.clientX - 10) - o.left}px`;
+      this.ctx.style.top = `${Math.min(innerHeight - r.height - 8, e.clientY - 12) - o.top}px`;
+    }
+    unmenu() {
+      if (this.ctx.hidden) return;
+      this.ctx.hidden = true;
+      this.point(null);
+    }
+    // ---- what one sees ------------------------------------------------------------------------------
+    tile(it, from) {
+      const g5 = this.app.game, S4 = g5.hero.save, fit2 = canWield(S4.look.cls, it), up2 = from !== "worn" && g5.better(it), l = lookId(it), look = !!l && !this.app.store.knows(l), key = [from, fit2, up2, look, it.level, S4.look.dye].join(), had = this.tiles.get(it);
+      if (had?.key === key) return had.el;
+      const e = h("button", { class: `cell r-${it.rarity}${fit2 ? "" : " unfit"}${it.fresh ? " fresh" : ""}`, tabindex: -1, "aria-label": `${it.name}, ${RARITY[it.rarity].label}`, dblclick: () => this.main(it, from), contextmenu: (ev) => {
+        ev.stopPropagation();
+        this.point({ it, from, el: e });
+        this.menu(it, from, ev);
+      } }, itemPic(this.app.assets, it, S4.look.dye));
+      if (up2) e.append(h("span", { class: "up" }));
+      if (look) e.append(h("span", { class: "unseen" }));
+      this.tiles.set(it, { el: e, key });
+      this.owner.set(e, { it, from, el: e });
+      return e;
+    }
+    /** What the pointer rests on: its details beside it, and on the sheet what it would change. */
+    point(o) {
+      this.hover?.el.classList.remove("on");
+      this.hover = o;
+      this.tip.hidden = !o;
+      if (o) {
+        this.past = null;
+        o.el.classList.add("on");
+        if (o.it.fresh) {
+          delete o.it.fresh;
+          o.el.classList.remove("fresh");
+        }
+        this.detail(o.it);
+        this.beside(o.el);
+      }
+      this.numbers();
+    }
+    /** On the left of the cell, so that the sheet stays in view; on its right when there is no room. */
+    beside(cell) {
+      const c3 = cell.getBoundingClientRect(), o = this.el.getBoundingClientRect(), t = this.tip.getBoundingClientRect(), x = c3.left - t.width - 8, y = Math.max(8, Math.min(innerHeight - t.height - 8, c3.top - 12));
+      this.tip.style.left = `${(x >= 8 ? x : c3.right + 8) - o.left}px`;
+      this.tip.style.top = `${y - o.top}px`;
+    }
+    /** Every line of the sheet: its name, its number, and how to write it. */
+    lines(T) {
+      const H2 = this.app.game.hero, s2 = T.stats, [a, b] = T.damage, k = 1 + s2.might / 100, rate = T.weapon.speed * (1 + s2.haste / 100), crit = Math.min(100, s2.crit), hit = (a + b) / 2 * k * (1 + crit / 100 * (0.9 + H2.rank("acuite") * 0.05 + Math.max(0, s2.crit - 100) / 100));
+      return [["Dégâts par seconde", Math.round(hit * rate), coins], ["Dégâts par coup", Math.round((a + b) / 2 * k), coins, `${coins(a * k)} à ${coins(b * k)}`], ["Attaques par seconde", Math.round(rate * 100) / 100, two], ["Chance critique", Math.round(s2.crit), pct], ["Compétences", Math.round(s2.skill), plus], ["Vie", T.hp, coins], ["Armure", Math.round(s2.armor), coins], ["Vol de vie", s2.leech, pct], [H2.def.resource, Math.round(T.res), coins], ["Recharge", Math.round(s2.cdr), (n) => n ? `−${one2(n)} %` : "0 %"], ["Déplacement", Math.round(s2.move), plus]];
+    }
+    /** The sheet, and next to each number what the item under the pointer would do to it, or what the last deed did. */
+    numbers() {
+      const H2 = this.app.game.hero, E2 = H2.save.equip, o = this.hover, now = H2.tally(), then = o && o.from !== "worn" && canWield(H2.cls, o.it) && E2[o.it.slot] !== o.it ? H2.tally({ ...E2, [o.it.slot]: o.it }) : null, L4 = this.lines(now), M4 = then ? this.lines(then) : this.past ? L4 : null, base = then ? L4 : this.past ? this.lines(this.past) : L4;
+      this.sheet.classList.toggle("done", !then && !!this.past);
+      this.sheet.replaceChildren(...L4.map(([name, v12, say, range], i) => {
+        const d = M4 ? Math.round((M4[i][1] - base[i][1]) * 100) / 100 : 0;
+        return h("li", { title: range }, h("span", {}, name), h("b", {}, say(v12)), h("em", { class: d > 0 ? "more" : d < 0 ? "less" : "" }, d ? `${d > 0 ? "+" : "−"}${Math.abs(d).toLocaleString("fr-FR")}` : ""));
+      }));
+    }
     bonus(b) {
       return h("div", { class: "suit" }, h("b", {}, SETS[b.set].name, h("small", {}, ` ${b.worn} sur 4 portée${b.worn > 1 ? "s" : ""}`)), h("ul", {}, ...b.lines.map((l) => h("li", { class: l.on ? "lit" : "" }, `${l.need} pièces : ${STATS[l.stat].text(l.value)}`))));
     }
-    detail() {
-      const g5 = this.app.game, it = this.sel, S4 = g5.hero.save;
-      if (!it) {
-        this.pane.replaceChildren(h("p", { class: "dim" }, this.mode === "wear" ? "Survolez ou touchez un objet pour l’examiner. Double-clic pour l’équiper." : this.mode === "stash" ? "Double-clic pour faire passer un objet d’un côté à l’autre. Le coffre est commun à tous vos personnages." : "Double-clic pour acheter, ou pour vendre un objet de votre sac."), h("p", { class: "warn" }, this.msg));
-        return;
-      }
-      const w2 = it.weapon ? WEAPONS[it.weapon] : null, worn2 = S4.equip[it.slot], cmp = worn2 && worn2 !== it ? worn2 : null, R10 = RARITY[it.rarity], fit2 = canWield(S4.look.cls, it);
-      const diff = (a, b) => {
-        if (b === void 0 && !cmp) return null;
-        const d = Math.round((a - (b ?? 0)) * 10) / 10;
-        return d ? h("em", { class: d > 0 ? "more" : "less" }, `${d > 0 ? "+" : "−"}${Math.abs(d)}`) : null;
-      }, dps = (i) => Math.round((i.damage[0] + i.damage[1]) / 2 * speedOf(i));
-      const rows = [it.damage && w2 ? h("li", { class: "main" }, h("b", {}, coins(dps(it))), h("span", {}, "dégâts par seconde", h("small", {}, `${it.damage[0]} à ${it.damage[1]} par coup`)), cmp?.damage ? diff(dps(it), dps(cmp)) : null) : null, it.armor ? h("li", { class: "main" }, h("b", {}, coins(it.armor)), h("span", {}, "armure"), cmp?.armor ? diff(it.armor, cmp.armor) : null) : null, it.mount ? h("li", {}, h("b", {}, MOUNTS[it.mount].name), ` ${MOUNTS[it.mount].blurb}`) : null, ...STAT_IDS.filter((k) => it.stats[k]).map((k) => h("li", {}, STATS[k].text(it.stats[k]), " ", cmp ? diff(it.stats[k], cmp.stats[k]) : null)), ...cmp ? STAT_IDS.filter((k) => cmp.stats[k] && !it.stats[k]).map((k) => h("li", { class: "lost" }, `Perdu : ${STATS[k].text(cmp.stats[k])}`)) : []];
-      const acts = [], btn = (t, f, gold4 = false) => {
-        acts.push(h("button", { class: `btn${gold4 ? " gold" : ""}`, click: f }, t));
-      }, done = (e) => {
-        this.msg = e ?? "";
-        g5.ui.dirty();
-        this.shown = void 0;
-        this.draw();
-        this.pose(0);
-      };
-      if (this.from === "other") btn(this.mode === "stash" ? "Prendre" : `Acheter pour ${coins(g5.buyPrice(it))} or`, () => this.main(it, "other"), true);
-      else if (this.from === "worn") {
-        if (this.mode === "wear" && it.slot !== "weapon") btn("Ôter", () => this.main(it, "worn"));
-      } else {
-        if (this.mode === "stash") btn("Ranger au coffre", () => this.main(it, "bag"), true);
-        else if (this.mode !== "wear") btn(`Vendre ${coins(priceOf(it))} or`, () => this.main(it, "bag"), true);
-        if (fit2) btn("Équiper", () => {
-          done(g5.equip(it));
-          this.from = "worn";
-        }, this.mode === "wear");
-        if (this.mode === "wear") acts.push(sure("Jeter", "Jeter ?", () => {
-          g5.toss(it);
-          this.sel = null;
-          done(null);
-        }));
-      }
-      if (this.from !== "other" && (this.mode === "arms" && it.weapon || this.mode === "armor" && it.armor)) btn(`Améliorer pour ${coins(g5.sharpenPrice(it))} or`, () => done(g5.sharpen(it)));
-      this.pane.style.setProperty("--r", R10.text);
-      this.pane.replaceChildren(h("div", { class: "ttl" }, itemPic(this.app.assets, it, S4.look.dye), h("div", {}, h("h3", {}, it.name), h("p", {}, `${R10.label}${w2 ? `, ${w2.name}` : `, ${SLOT_NAME[it.slot].toLowerCase()}`}${it.theme !== "plain" ? ` ${THEMES[it.theme].label}` : ""}, niveau ${it.level}`))), fit2 ? "" : h("p", { class: "warn" }, it.set && SETS[it.set].cls ? `Taillé pour : ${CLASSES[SETS[it.set].cls].name}.` : `${CLASSES[S4.look.cls].name} ne peut pas s’en servir.`), h("ul", {}, ...rows), it.power ? h("p", { class: "power" }, POWERS[it.power]) : "", it.set ? this.bonus(this.suit(it)) : "", this.unseen(it), it.arm ? h("p", { class: "charm" }, `Effet : ${charmText(it.arm)}.`) : "", it.lore ? h("p", { class: "lore" }, it.lore) : "", cmp ? h("p", { class: "dim" }, `Comparé à : ${cmp.name}`) : "", h("div", { class: "row" }, ...acts), h("p", { class: "warn" }, this.msg));
-    }
     /** The set an item belongs to, counted as if it were worn. */
     suit(it) {
-      const e = this.app.game.hero.save.equip, on = LEFT.filter((k) => (k === it.slot ? it : e[k])?.set === it.set).map((k) => k === it.slot ? it : e[k]);
+      const e = this.app.game.hero.save.equip, on = SETTLED.filter((k) => (k === it.slot ? it : e[k])?.set === it.set).map((k) => k === it.slot ? it : e[k]);
       return setLines(it.set, on.length, Math.min(...on.map((i) => i.level)));
     }
-    unseen(it) {
-      const l = lookId(it);
-      return l && !this.app.store.knows(l) ? h("p", { class: "new-look" }, "Apparence absente de votre garde-robe.") : "";
+    detail(it) {
+      const g5 = this.app.game, S4 = g5.hero.save, w2 = it.weapon ? WEAPONS[it.weapon] : null, worn2 = S4.equip[it.slot], cmp = worn2 && worn2 !== it ? worn2 : null, R10 = RARITY[it.rarity], fit2 = canWield(S4.look.cls, it), l = lookId(it);
+      const diff = (a, b) => {
+        const d = Math.round((a - (b ?? 0)) * 10) / 10;
+        return d ? h("em", { class: d > 0 ? "more" : "less" }, `${d > 0 ? "+" : "−"}${coins(Math.abs(d))}`) : null;
+      }, dps = (i) => Math.round((i.damage[0] + i.damage[1]) / 2 * speedOf(i));
+      const rows = [it.damage && w2 ? h("li", { class: "main" }, h("b", {}, coins(dps(it))), h("span", {}, "dégâts par seconde", h("small", {}, `${it.damage[0]} à ${it.damage[1]} par coup`)), cmp?.damage ? diff(dps(it), dps(cmp)) : null) : null, it.armor ? h("li", { class: "main" }, h("b", {}, coins(it.armor)), h("span", {}, "armure"), cmp?.armor ? diff(it.armor, cmp.armor) : null) : null, it.mount ? h("li", {}, h("b", {}, MOUNTS[it.mount].name), ` ${MOUNTS[it.mount].blurb}`) : null, ...STAT_IDS.filter((k) => it.stats[k]).map((k) => h("li", {}, STATS[k].text(it.stats[k]), " ", cmp ? diff(it.stats[k], cmp.stats[k]) : null)), ...cmp ? STAT_IDS.filter((k) => cmp.stats[k] && !it.stats[k]).map((k) => h("li", { class: "lost" }, `Perdu : ${STATS[k].text(cmp.stats[k])}`)) : []];
+      this.tip.style.setProperty("--r", R10.text);
+      this.tip.replaceChildren(h("div", { class: "ttl" }, itemPic(this.app.assets, it, S4.look.dye), h("div", {}, h("h3", {}, it.name), h("p", {}, `${R10.label}${w2 ? `, ${w2.name}` : `, ${SLOT_NAME[it.slot].toLowerCase()}`}${it.theme !== "plain" ? ` ${THEMES[it.theme].label}` : ""}, niveau ${it.level}`))), fit2 ? "" : h("p", { class: "warn" }, it.set && SETS[it.set].cls ? `Taillé pour : ${CLASSES[SETS[it.set].cls].name}.` : `${CLASSES[S4.look.cls].name} ne peut pas s’en servir.`), h("ul", {}, ...rows), it.power ? h("p", { class: "power" }, POWERS[it.power]) : "", it.set ? this.bonus(this.suit(it)) : "", l && !this.app.store.knows(l) ? h("p", { class: "new-look" }, "Apparence absente de votre garde-robe.") : "", it.arm ? h("p", { class: "charm" }, `Effet : ${charmText(it.arm)}.`) : "", it.lore ? h("p", { class: "lore" }, it.lore) : "", h("p", { class: "dim" }, cmp ? `Porté : ${cmp.name}` : worn2 === it ? "Vous le portez." : "Rien de porté à cet endroit."));
     }
-    draw() {
-      const g5 = this.app.game, H2 = g5.hero, S4 = H2.save, s2 = H2.stats, N5 = this.N, top = N5.right.scrollTop, val = (t, v12) => h("li", {}, h("span", {}, t), h("b", {}, v12)), [a, b] = H2.damage, shop3 = this.mode !== "wear" && this.mode !== "stash";
-      const V15 = this.host && shop3 ? NPCS[this.host] : null, sheet2 = h("ul", { class: "sheet" }, val("Vie", coins(H2.maxHp)), val(H2.def.resource, String(Math.round(H2.maxRes))), val("Dégâts", `${coins(a * (1 + s2.might / 100))} à ${coins(b * (1 + s2.might / 100))}`), val("Critique", `${Math.round(s2.crit)} %`), val("Armure", coins(s2.armor)), val("Attaque", `${(H2.weapon.speed * H2.haste).toFixed(2).replace(".", ",")} / s`), val("Recharge", s2.cdr ? `−${Math.round(s2.cdr)} %` : "0 %"), val("Vol de vie", `${s2.leech} %`));
-      const cells2 = (l, n, f) => Array.from({ length: Math.max(n, Math.ceil(l.length / 6) * 6) }, (_, i) => this.tile(l[i], f)), sorted = (l) => l.sort((x, y) => SLOTS.indexOf(x.slot) - SLOTS.indexOf(y.slot) || RARITIES.indexOf(y.rarity) - RARITIES.indexOf(x.rarity) || y.level - x.level);
-      const junk = S4.bag.filter((i) => (i.rarity === "normal" || i.rarity === "magic") && !g5.better(i));
-      this.detail();
-      N5.left.replaceChildren(this.pane, h("section", { class: "about-me" }, h("h3", {}, S4.name, h("small", {}, `${H2.def.name}, niveau ${H2.level}`)), sheet2, ...setBonuses(S4.equip).filter((x) => x.worn > 1).map((x) => this.bonus(x))));
-      N5.foot.replaceChildren(h("div", { class: "worn" }, h("div", { class: "slots" }, ...LEFT.map((k) => this.tile(S4.equip[k], "worn", k)), this.tile(S4.equip.bridle, "worn", "bridle")), h("div", { class: "slots" }, ...RIGHT.map((k) => this.tile(S4.equip[k], "worn", k)))), this.plaque);
-      N5.right.replaceChildren(h("div", { class: "packs" }, ...this.mode === "wear" ? [] : [h("div", { class: "head" }, V15 && this.host ? arch3(copy(this.app.assets.npcPortrait(this.host)), "face") : null, h("h3", {}, this.mode === "stash" ? `Au coffre, ${this.other.length} sur 80` : "À vendre", V15 ? h("small", {}, V15.job) : null)), h("div", { class: "grid" }, ...cells2(this.other, this.mode === "stash" ? 24 : 6, "other"))], h("div", { class: "head" }, h("h3", {}, `Votre sac, ${S4.bag.length} sur ${COLS}`), h("button", { class: "mini", click: () => {
-        sorted(S4.bag);
-        this.draw();
-      } }, "Trier")), h("div", { class: "grid" }, ...cells2(S4.bag, this.mode === "wear" ? COLS + 2 : 24, "bag")), shop3 && junk.length ? h("div", { class: "row" }, h("button", { class: "btn", title: "Objets communs et magiques qui n’améliorent rien", click: () => {
-        for (const i of junk) g5.sell(i);
-        this.sel = null;
-        g5.ui.dirty();
-        this.draw();
-      } }, `Vendre le surplus : ${coins(junk.reduce((n, i) => n + priceOf(i), 0))} or`)) : h("p", { class: "dim" }, this.mode === "stash" ? "Double-clic pour faire passer un objet d’un côté à l’autre. Le coffre est commun à tous vos personnages." : "Double-clic pour équiper. Le héros essaie ce que vous survolez.")));
-      N5.right.scrollTop = top;
+    fill(box, l, n, from) {
+      const now = l.map((i) => this.tile(i, from));
+      while (now.length < n) now.push(box.children[now.length]?.classList.contains("void") ? box.children[now.length] : h("div", { class: "cell void" }));
+      if (now.length !== box.children.length || now.some((e, i) => box.children[i] !== e)) box.replaceChildren(...now);
+    }
+    /** Brings everything up to date; only what changed is drawn again. */
+    refresh() {
+      const g5 = this.app.game, H2 = g5.hero, S4 = H2.save, shop3 = this.mode !== "wear" && this.mode !== "stash", o = this.other, all = /* @__PURE__ */ new Set([...S4.bag, ...o, ...Object.values(S4.equip)]);
+      for (const it of this.tiles.keys()) if (!all.has(it)) this.tiles.delete(it);
+      this.purse.textContent = `${coins(S4.gold)} or`;
+      this.who.textContent = `${H2.def.name}, niveau ${H2.level}`;
+      this.count.textContent = `${S4.bag.length} sur ${BAG}`;
+      this.fill(this.grid, S4.bag, BAG, "bag");
+      if (this.mode !== "wear") {
+        this.held.textContent = shop3 ? "À vendre" : `${o.length} sur ${CHEST}`;
+        this.fill(this.wares, o, shop3 ? 12 : CHEST, "other");
+      }
+      if (shop3) {
+        const j = this.junk;
+        this.surplus.hidden = !j.length;
+        this.surplus.textContent = `Vendre le surplus : ${coins(j.reduce((n, i) => n + priceOf(i), 0))} or`;
+      }
+      this.doll.replaceChildren(...DOLL.map((k) => {
+        const it = S4.equip[k];
+        return it ? this.tile(it, "worn") : h("div", { class: "cell void", title: SLOT_NAME[k] }, slotGlyph(k));
+      }));
+      this.suits.replaceChildren(...setBonuses(S4.equip).filter((x) => x.worn > 1).map((x) => h("li", { title: x.lines.map((l) => `${l.need} pièces : ${STATS[l.stat].text(l.value)}`).join("\n") }, h("span", {}, SETS[x.set].name), h("b", {}, `${x.worn} sur 4`))));
+      if (this.hover && !this.hover.el.isConnected) {
+        this.ctx.hidden = true;
+        this.point(null);
+      } else this.numbers();
     }
   };
 
@@ -41877,7 +42151,7 @@ void main(){
     "L’Arbre aux Épreuves rend ses morts. On n’y perd rien, sauf la face.",
     "Certaines apparences ne s’achètent pas. Les géants les gardent, et la chance aussi.",
     "Violaine enregistre vos tenues. Elle ne commente qu’une fois sur deux.",
-    "La molette rapproche ou éloigne la vue.",
+    "La molette éloigne ou rapproche la vue. De plus loin, on voit venir. De plus près, on voit quoi.",
     "Un personnage à cheval ne frappe pas. Il arrive plus vite, voilà tout.",
     "Les armures de même matière vont bien ensemble. Certaines le savent.",
     "La nuit, dans les Landes, comptez les feux. S’il y en a un de trop, ce n’est pas un feu.",
@@ -42771,6 +43045,14 @@ void main(){
     }
     show();
     return [T.el, info, legend(["town", "Capitale"], ["wild", "Région"], ["dungeon", "Donjon"], ["rift", "Faille"], ["lead", "Quête principale"], ["shut", "Fermé"]), rose5()];
+  }
+
+  // src/ui/Nave.ts
+  function nave2(A4, cls, label, foot = 0.13) {
+    const under = h("div", { class: "foot" }), dais2 = h("section", { class: "dais", "aria-label": label }, under), left = h("section", { class: "aisle west" }), right = h("section", { class: "aisle east" });
+    A4.scene.fit(dais2, foot);
+    A4.scene.handle(dais2);
+    return { el: h("div", { class: `nave ${cls}` }, dais2, h("div", { class: "aisles" }, left, right)), dais: dais2, left, right, foot: under };
   }
 
   // src/ui/Easel.ts
@@ -43812,7 +44094,7 @@ void main(){
   var ACTS2 = { prieur: ["roar", "slash", "cast"], mere: ["roar", "channel", "slash"], colosse: ["roar", "stomp", "chop"], dragon: ["roar", "tail", "breath"], oeil: ["roar", "channel"], roirat: ["roar", "tail", "slash"], comtesse: ["roar", "slash", "channel"], aude: ["roar", "channel", "slash"] };
   var TIME = { roar: 1.7, stomp: 1.1, breath: 2.6, channel: 2.4, tail: 1.3, cast: 1.3 };
   var BLADES = ["epee-milice", "flamberge", "hache-billot", "epee-croise", "hallebarde", "juste-sentence", "sabre-contrebande", "labrys", "estoc-duel", "baton-berger"];
-  var LEFT2 = [0, 3, 9, 18, 34];
+  var LEFT = [0, 3, 9, 18, 34];
   var mix3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
   var Theatre = class {
     constructor(app) {
@@ -44042,7 +44324,7 @@ void main(){
     /** Blades in the ground, cracks, rings of light: the count goes up with the danger. */
     dread(c3, m5, R10, hx, hy, calm2) {
       const G10 = this.app.gfx, col = parseInt(TRIALS[R10].color.slice(1), 16), S4 = this.size;
-      for (let i = 0, n = 0; n < LEFT2[R10] && i < 90; i++) {
+      for (let i = 0, n = 0; n < LEFT[R10] && i < 90; i++) {
         const a = hash2(i, 11) * TAU, d = 2.1 * S4 + 0.8 + hash2(i, 12) * 5.4, x = m5 + Math.cos(a) * d, y = m5 + Math.sin(a) * d;
         if (Math.hypot(x - hx, y - hy) < 1.1 || this.cast.length > 1 && x + y < 2 * m5 + 1.6 && Math.abs(x - y) < 7) continue;
         n++;
@@ -44118,9 +44400,9 @@ void main(){
       T.show(last);
     };
     const fill = () => {
-      const k = last.foe, big = isBoss(k), D2 = big ? BOSSES[k] : FOES[k], best = S4.trials[k], one2 = big || last.crowd === "geant";
+      const k = last.foe, big = isBoss(k), D2 = big ? BOSSES[k] : FOES[k], best = S4.trials[k], one3 = big || last.crowd === "geant";
       who.replaceChildren(
-        h("h2", { id: "win-title" }, big ? BOSSES[k].name : one2 ? FOES[k].name : FOES[k].plural),
+        h("h2", { id: "win-title" }, big ? BOSSES[k].name : one3 ? FOES[k].name : FOES[k].plural),
         big ? h("p", { class: "epithet" }, BOSSES[k].title) : "",
         h("p", { class: "lore" }, D2.lore),
         h("ul", { class: "habits" }, ...D2.habits.map((x) => h("li", {}, x))),
@@ -44135,7 +44417,7 @@ void main(){
         "div",
         { class: `rung${i === last.rank ? " on" : ""}`, style: `--k:${t.color}` },
         h("button", { class: "rank", "aria-pressed": i === last.rank, click: () => raise2(i) }, h("b", {}, t.name), h("i", {}, ...Array.from({ length: i + 1 }, () => skullMark())), best !== void 0 && best >= i ? h("em", {}, "Vaincu") : null),
-        i === last.rank ? h("div", { class: "stakes" }, h("p", {}, t.blurb), h("dl", {}, h("dt", {}, one2 ? "Vie" : "Vie du groupe"), h("dd", {}, coins(trialPool(g5.hero.level, last))), h("dt", {}, "Force des coups"), h("dd", {}, `×${num2(t.force)}`), h("dt", {}, "Expérience et or"), h("dd", {}, `×${num2(t.gain)}`)), i > 0 && !(best !== void 0 && best >= i) ? h("p", { class: "prize" }, "Première victoire : un objet rare au moins.") : null) : null
+        i === last.rank ? h("div", { class: "stakes" }, h("p", {}, t.blurb), h("dl", {}, h("dt", {}, one3 ? "Vie" : "Vie du groupe"), h("dd", {}, coins(trialPool(g5.hero.level, last))), h("dt", {}, "Force des coups"), h("dd", {}, `×${num2(t.force)}`), h("dt", {}, "Expérience et or"), h("dd", {}, `×${num2(t.gain)}`)), i > 0 && !(best !== void 0 && best >= i) ? h("p", { class: "prize" }, "Première victoire : un objet rare au moins.") : null) : null
       )));
       el.style.setProperty("--k", TRIALS[last.rank].color);
       go.textContent = `Affronter ${big ? BOSSES[k].name.split(",")[0] : last.crowd === "geant" ? "le géant" : last.crowd === "meute" ? "la meute" : "la horde"}`;
@@ -44606,6 +44888,7 @@ void main(){
     }
     voyage(to) {
       this.close();
+      this.unpack();
       this.head.hidden = this.cry.hidden = true;
       this.headT = this.cryT = 0;
       this.loading.open(to);
@@ -44641,6 +44924,7 @@ void main(){
     }
     shop = false;
     raise(sound, vol) {
+      this.unpack();
       this.hud.el.hidden = true;
       if (this.win.open) return;
       this.win.showModal();
@@ -44664,9 +44948,24 @@ void main(){
     }
     /** Whoever was spoken to last: their name goes over their shop. */
     host = "keeper";
+    /** The bag floats over the world, which goes on: no other window works like it. */
+    sack = null;
+    unpack() {
+      if (!this.sack) return;
+      this.sack.gone();
+      this.sack = null;
+      if (this.inGame) {
+        this.app.audio.play("equip", 0.25);
+        this.app.game.save();
+      }
+    }
     bag(m5) {
-      this.shop = m5 !== "wear";
-      this.show(m5 === "wear" ? "Sac" : m5 === "stash" ? "Coffre commun" : NPCS[this.host].name, new Bag(this.app, m5, this.host).el, "page");
+      this.close();
+      this.unpack();
+      this.sack = new Bag(this.app, m5, m5 === "wear" ? void 0 : this.host, () => this.unpack());
+      this.app.root.append(this.sack.el);
+      this.sack.open();
+      this.app.audio.play("equip", 0.35);
     }
     close() {
       if (!this.win.open) return;
@@ -44691,12 +44990,13 @@ void main(){
     }
     open(p2, arg) {
       const A4 = this.app;
+      if (p2 === "inventory") {
+        this.bag("wear");
+        return;
+      }
       this.locked = this.shop = false;
       this.current = p2;
       switch (p2) {
-        case "inventory":
-          this.bag("wear");
-          break;
         case "talk": {
           const id = arg;
           this.host = id;
@@ -44775,7 +45075,13 @@ void main(){
           if (k === "effects") A4.audio.play("hit", 0.8);
         }, style: `--v:${Math.round(S4[k] * 100)}%` }), out);
       };
-      const q2 = [["auto", "Automatique"], ["haute", "Haute"], ["basse", "Basse"]], keys = [["ZQSD ou WASD", "Se déplacer"], ["Clic gauche", "Attaquer, parler"], ["Clic droit, E, R, T", "Compétences"], ["Espace", "Esquiver"], ["A ou 6", "Boire une fiole"], ["F", "Interagir, ramasser"], ["V", "Monture"], ["P", "Portail vers la capitale"], ["I, K, J", "Sac, talents, journal"], ["H", "Garde-robe, défis et trésors"], ["G", "Choisir sa monture"], ["X", "Gestes : danser, saluer, s’asseoir"], ["M", "Carte"], ["B", "Bestiaire"], ["N", "Couper le son"], ...shut2() ? [["F11", "Plein écran"]] : []];
+      const times = (v12) => `× ${v12.replace(".", ",")}`, back = (1 / S4.view).toFixed(2), part = (v12) => `${(+v12 - 0.8) / 0.7 * 100}%`, dist2 = h("output", {}, times(back)), far = h("label", { class: "opt fader" }, h("span", {}, "Distance de la vue"), h("input", { type: "range", min: 0.8, max: 1.5, step: 0.05, value: back, input: (e) => {
+        const e2 = e.target;
+        S4.view = 1 / +e2.value;
+        dist2.textContent = times((+e2.value).toFixed(2));
+        e2.style.setProperty("--v", part(e2.value));
+      }, change: apply2, style: `--v:${part(back)}` }), dist2);
+      const q2 = [["auto", "Automatique"], ["haute", "Haute"], ["basse", "Basse"]], keys = [["ZQSD ou WASD", "Se déplacer"], ["Clic gauche", "Attaquer, parler"], ["Clic droit, E, R, T", "Compétences"], ["Espace", "Esquiver"], ["A ou 6", "Boire une fiole"], ["F", "Interagir, ramasser"], ["V", "Monture"], ["P", "Portail vers la capitale"], ["I, K, J", "Sac, talents, journal"], ["H", "Garde-robe, défis et trésors"], ["G", "Choisir sa monture"], ["X", "Gestes : danser, saluer, s’asseoir"], ["Molette, Page haut et bas", "Rapprocher ou éloigner la vue"], ["M", "Carte"], ["B", "Bestiaire"], ["N", "Couper le son"], ...shut2() ? [["F11", "Plein écran"]] : []];
       return h(
         "div",
         { class: "talk-body" },
@@ -44798,7 +45104,7 @@ void main(){
             b.classList.toggle("on", b === e.currentTarget);
             b.setAttribute("aria-pressed", String(b === e.currentTarget));
           }
-        } }, t)))), tick("Secousses de caméra", "shake", "Désactivez si le mouvement vous gêne."), tick("Chiffres de dégâts", "numbers", "Au-dessus des ennemis touchés.")),
+        } }, t)))), far, tick("Secousses de caméra", "shake", "Désactivez si le mouvement vous gêne."), tick("Chiffres de dégâts", "numbers", "Au-dessus des ennemis touchés.")),
         h("section", {}, h("h3", {}, "Commandes"), h("dl", { class: "keys" }, ...keys.flatMap(([k, t]) => [h("dt", {}, k), h("dd", {}, t)])))
       );
     }
@@ -44825,6 +45131,10 @@ void main(){
         const was = this.current;
         if (a === "pause" || a === was) this.close();
         else if (PANELS2.includes(a)) this.open(a);
+        return;
+      }
+      if (this.sack && (a === "pause" || a === "inventory")) {
+        if (a === "inventory" || !this.sack.back()) this.unpack();
         return;
       }
       if (PANELS2.includes(a) || a === "pause") {
@@ -44893,10 +45203,13 @@ void main(){
         this.hud.refresh();
         const m5 = this.win.querySelector(".purse-top");
         if (m5) m5.textContent = `${coins(this.app.game.hero.save.gold)} or`;
+        this.sack?.refresh();
       }
+      if (this.sack && (this.busy || this.sack.far)) this.unpack();
       this.hud.frame(dt);
     }
     enter(on) {
+      this.unpack();
       this.inGame = on;
       this.hud.el.hidden = !on;
       this.msgs.replaceChildren();
@@ -45173,7 +45486,7 @@ void main(){
         this.wide = 1.12;
         return;
       }
-      const span3 = gear.wings ? wingSpan(gear.wings.level) : 0, long = kindOf(gear.weapon) === "greatsword" ? 0.4 : kindOf(gear.weapon) === "staff" || kindOf(gear.weapon) === "scythe" ? 0.25 : 0;
+      const span3 = gear.wings ? wingSpan(gear.wings.level) : 0, long = kindOf(gear.weapon) === "greatsword" ? 0.4 : kindOf(gear.weapon) === "staff" || kindOf(gear.weapon) === "lance" || kindOf(gear.weapon) === "scythe" ? 0.25 : 0;
       this.tall = 2.62 + Math.max(long, full ? span3 * 0.95 : span3 * 0.35);
       this.wide = full && span3 ? 0.86 + span3 * 0.35 : 0.78;
     }
@@ -45322,6 +45635,7 @@ void main(){
         audio.mute(S4.muted);
         audio.volume(S4);
         game.cam.motion = S4.shake ? 1 : 0;
+        game.cam.view = S4.view = clamp(+S4.view || 1, FARTHEST, NEAREST);
         renderer.tier = S4.quality === "basse" ? 2 : 0;
         fit2();
       }
@@ -45345,6 +45659,14 @@ void main(){
     renderer.onTier = fit2;
     addEventListener("resize", fit2);
     input.onAction = (a) => ui.act(a);
+    let kept = 0;
+    input.onZoom = (n) => {
+      if (!ui.inGame) return;
+      const S4 = store.data.settings, v12 = clamp(S4.view * Math.exp(n * 0.12), FARTHEST, NEAREST);
+      game.cam.view = S4.view = Math.abs(v12 - 1) < 0.04 ? 1 : v12;
+      clearTimeout(kept);
+      kept = window.setTimeout(() => store.write(), 600);
+    };
     for (const e of ["pointerdown", "pointerup", "click", "keydown"]) addEventListener(e, () => audio.unlock(), { capture: true });
     document.addEventListener("visibilitychange", () => {
       held3 = 0;
