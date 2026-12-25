@@ -36478,15 +36478,15 @@ void main(){
     for (const w2 of ways) for (let k = 14, last2 = 0; k < w2.length - 4; k++) {
       const [x, y] = w2[k];
       last2 += dist(x, y, ...w2[k - 1]);
-      if (last2 < 15) continue;
-      if (dist(x, y, L4.start.x, L4.start.y) > 14 && keep(x, y, 8) && calm2(x, y)) {
+      if (last2 < 25) continue;
+      if (dist(x, y, L4.start.x, L4.start.y) > 18 && keep(x, y, 8) && calm2(x, y) && !L4.spawns.some((s2) => dist(s2.x, s2.y, x, y) < 13)) {
         pack2(L4, m5, x, y, m5.int(3, 5), 2.8, m5.chance(0.16) ? "champion" : "normal");
         last2 = m5.range(-5, 2);
       }
     }
-    for (let k = 0, t = 0; k < 62 && t < 5e3; t++) {
+    for (let k = 0, t = 0; k < 30 && t < 5e3; t++) {
       const x = m5.range(RIM3 + 4, S4 - RIM3 - 4), y = m5.range(RIM3 + 4, S4 - RIM3 - 4);
-      if (!keep(x, y, 15) || !calm2(x, y) || !L4.free(x, y, 1) || L4.spawns.some((s2) => dist(s2.x, s2.y, x, y) < 10)) continue;
+      if (!keep(x, y, 15) || !calm2(x, y) || !L4.free(x, y, 1) || L4.spawns.some((s2) => dist(s2.x, s2.y, x, y) < 18)) continue;
       pack2(L4, m5, x, y, m5.int(3, 5), 2.6, m5.chance(0.2) ? "champion" : "normal");
       k++;
     }
@@ -36590,7 +36590,7 @@ void main(){
         }
         p2("campfire", 0, 0);
         p2("chest", 1.8, -1, 0, "chest");
-        for (const [x, y] of [[-6, -4], [6, -5], [0, 6], [-5, 6]]) pack2(L4, m5, a.x + x, a.y + y, m5.int(4, 6) - few, 3, m5.chance(0.3 - few * 0.15) ? "champion" : "normal");
+        for (const [x, y] of [[-6, -4], [6, -5], [0, 6]]) pack2(L4, m5, a.x + x, a.y + y, m5.int(4, 5) - few, 3, m5.chance(0.3 - few * 0.15) ? "champion" : "normal");
         break;
       }
       case "plaine": {
@@ -36599,7 +36599,7 @@ void main(){
         p2("tent", -4, -4);
         p2("tent", 1.4, -5.4);
         p2("chest", -1.6, -2.6, 0, "chest");
-        for (let k = 0; k < 4; k++) pack2(L4, m5, a.x + Math.cos(k * 1.57 + 0.6) * 5.4, a.y + Math.sin(k * 1.57 + 0.6) * 5.4, m5.int(5, 7) - few * 2, 3, k === 0 ? "champion" : "normal");
+        for (let k = 0; k < 3; k++) pack2(L4, m5, a.x + Math.cos(k * 2.09 + 0.6) * 5.4, a.y + Math.sin(k * 2.09 + 0.6) * 5.4, m5.int(5, 6) - few * 2, 3, k === 0 ? "champion" : "normal");
         break;
       }
       case "bosquet": {
@@ -36637,7 +36637,7 @@ void main(){
         p2("lamp", -6, 6);
         p2("altar", 0, 0);
         p2("chest", 1.6, 0.9, 0, "chest");
-        for (const [x, y] of [[-4, -4], [4, -3], [-3, 5]]) pack2(L4, m5, a.x + x, a.y + y, m5.int(4, 6) - few, 3, m5.chance(0.25) ? "champion" : "normal");
+        for (const [x, y] of [[-4, -4], [4, 3]]) pack2(L4, m5, a.x + x, a.y + y, m5.int(4, 6) - few, 3, m5.chance(0.25) ? "champion" : "normal");
         break;
       }
       case "etangs": {
@@ -37759,6 +37759,7 @@ void main(){
       return null;
     }
   }
+  var CHARTS = 24;
   var heir = (h2) => /(^|\W)gontrand(\W|$)/.test(h2.name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase());
   var KEY = "drowned-nave/2";
   var OLD = "drowned-nave/1";
@@ -37849,11 +37850,18 @@ void main(){
       this.data.last = h2.id;
     }
     write() {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(this.data));
-        this.ok = true;
-      } catch {
-        this.ok = false;
+      const put = () => {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(this.data));
+          return true;
+        } catch {
+          return false;
+        }
+      };
+      if (this.ok = put()) return;
+      if (this.data.heroes.some((h2) => h2.abroad)) {
+        for (const h2 of this.data.heroes) delete h2.abroad;
+        this.ok = put();
       }
     }
     get(id) {
@@ -39066,7 +39074,7 @@ void main(){
   function site(o) {
     const s2 = o;
     if (!s2 || !Object.hasOwn(ZONES, String(s2.zone)) || ![s2.live, s2.map, s2.danger].every(fine)) return null;
-    const out = { key: siteKey(s2.zone, s2.live >>> 0), zone: s2.zone, live: s2.live >>> 0, map: s2.map | 0, danger: clamp(s2.danger, 0.5, 4e3) }, k = ZONES[s2.zone].kind;
+    const out = { key: siteKey(s2.zone, s2.live >>> 0), zone: s2.zone, live: s2.live >>> 0, map: s2.map >>> 0, danger: clamp(s2.danger, 0.5, 4e3) }, k = ZONES[s2.zone].kind;
     if (s2.omen) {
       const O = s2.omen;
       if (!fine(O.seed) || !Object.hasOwn(BOSSES, O.boss) || !RIFT_THEMES.includes(O.theme) || !Array.isArray(O.mods)) return null;
@@ -39379,7 +39387,7 @@ void main(){
         this.orphan = 0;
         if (!this.synced && (this.askT -= dt) <= 0) {
           this.askT = 1;
-          this.post(boss2.id, ["ask", this.here.key]);
+          this.post(boss2.id, ["ask", this.here.key, pack3(this.g.level.seen)]);
         }
         return;
       }
@@ -39644,8 +39652,9 @@ void main(){
           break;
         case "ask":
           if (this.keep && !this.road && this.here && m5[1] === this.here.key) {
+            this.chart(m5[2]);
             this.count(g5.place);
-            this.post(id, ["all", this.here.key, g5.place.foes.filter((f) => !f.dead).map((f) => this.describe(f)), g5.place.broken.slice(-400), { cleared: g5.place.cleared, total: g5.duel?.total ?? 0, time: r2(g5.duel?.time ?? g5.rift?.time ?? 0), state: g5.duel?.state ?? g5.rift?.state ?? "", stones: g5.level.stones.filter((q2) => q2.lit).map((q2) => q2.n) }]);
+            this.post(id, ["all", this.here.key, g5.place.foes.filter((f) => !f.dead).map((f) => this.describe(f)), g5.place.broken.slice(-400), { cleared: g5.place.cleared, total: g5.duel?.total ?? 0, time: r2(g5.duel?.time ?? g5.rift?.time ?? 0), state: g5.duel?.state ?? g5.rift?.state ?? "", stones: g5.level.stones.filter((q2) => q2.lit).map((q2) => q2.n), seen: pack3(g5.level.seen) }]);
           }
           break;
         case "all":
@@ -39667,6 +39676,13 @@ void main(){
     }
     nameOf(s2) {
       return s2.pick ? `Épreuve de l’Arbre, ${this.g.preyName(s2.pick)}` : s2.omen ? `Faille de palier ${s2.tier}` : ZONES[s2.zone].name;
+    }
+    /** Ground another player has already seen here: it is seen for this one too. */
+    chart(t) {
+      const S4 = this.g.level.seen, o = typeof t === "string" && t.length < 5e4 ? unpack(t, S4.length) : null;
+      if (o) {
+        for (let i = 0; i < o.length; i++) if (o[i]) S4[i] = 1;
+      }
     }
     /** The whole place at once, for whoever has just stepped in. */
     learn(m5) {
@@ -39692,6 +39708,7 @@ void main(){
         }
       }
       if (g5.boss) g5.boss = P2.foes.find((f) => f.boss) ?? null;
+      this.chart(X?.seen);
       P2.cleared = !!X?.cleared;
       if (P2.duel) {
         P2.duel.total = clamp(Number(X?.total) || 0, 0, 999);
@@ -41326,7 +41343,7 @@ void main(){
     }
     /** Put a place back as a trace says, and find footing as close as can be to where the hero stood. */
     resume(p2, T) {
-      const L4 = p2.level, A4 = L4.arena, z = ZONES[p2.zone], same = T.n === L4.spawns.length, at3 = { x: T.x ?? p2.at.x, y: T.y ?? p2.at.y }, ok = (x, y) => x > 1 && y > 1 && x < L4.w - 1 && y < L4.h - 1 && L4.free(x, y, 0.45) && (z.kind === "town" || z.kind === "hall" || !!p2.reach[Math.floor(y) * L4.w + Math.floor(x)]);
+      const L4 = p2.level, A4 = L4.arena, z = ZONES[p2.zone], same = T.n === L4.spawns.length || z.kind === "wild", at3 = { x: T.x ?? p2.at.x, y: T.y ?? p2.at.y }, ok = (x, y) => x > 1 && y > 1 && x < L4.w - 1 && y < L4.h - 1 && L4.free(x, y, 0.45) && (z.kind === "town" || z.kind === "hall" || !!p2.reach[Math.floor(y) * L4.w + Math.floor(x)]);
       if (same) {
         const open2 = unpack(T.open, p2.chests.length), seen = z.kind === "wild" ? null : unpack(T.seen, L4.seen.length);
         p2.chests.forEach((c3, i) => {
@@ -41363,19 +41380,26 @@ void main(){
       return this.back?.zone ?? this.past?.zone ?? null;
     }
     /** Put back what this hero already knows of a region: explored ground and lit waystones. */
-    recall(id, L4) {
-      const S4 = this.hero.save;
-      for (const s2 of L4.stones) if (S4.stones[id]?.includes(s2.n)) {
+    recall(id, L4, abroad) {
+      const S4 = this.hero.save, C2 = abroad === null ? null : S4.abroad?.[abroad], lit12 = abroad === null ? S4.stones[id] : C2?.stones;
+      for (const s2 of L4.stones) if (lit12?.includes(s2.n)) {
         s2.lit = true;
         s2.prop.v = 1;
       }
-      const seen = unpack(S4.fog[id], L4.seen.length);
+      const seen = unpack(abroad === null ? S4.fog[id] : C2?.fog, L4.seen.length);
       if (seen) L4.seen.set(seen);
     }
     chart() {
       const p2 = this.place;
-      if (!this.hero || !this.settled || ZONES[p2.zone].kind !== "wild" || p2.alien) return;
-      this.hero.save.fog[p2.zone] = pack3(p2.level.seen);
+      if (!this.hero || !this.settled || ZONES[p2.zone].kind !== "wild") return;
+      const S4 = this.hero.save, fog = pack3(p2.level.seen);
+      if (!p2.alien) {
+        S4.fog[p2.zone] = fog;
+        return;
+      }
+      const A4 = S4.abroad ??= {};
+      A4[p2.map] = { fog, stones: p2.level.stones.filter((s2) => s2.lit).map((s2) => s2.n), at: Date.now() };
+      for (const k of Object.keys(A4).sort((a, b) => A4[b].at - A4[a].at).slice(CHARTS)) delete A4[k];
     }
     /** Where a fallen hero gets up: the closest lit waystone, or the way in. */
     refuge(p2) {
@@ -41501,7 +41525,7 @@ void main(){
         danger = 1;
       } else if (z.kind === "wild") {
         level3 = yield* share(wilds(z, map2, seed), 0, 0.68);
-        if (!alien) this.recall(id, level3);
+        this.recall(id, level3, alien ? map2 : null);
       } else if (z.kind === "dungeon") level3 = dungeon(z, seed);
       else if (pick3) {
         level3 = clearing(pick3, seed);
@@ -41756,6 +41780,7 @@ void main(){
     /** Leave this map for another one, behind a loading screen if there is one. */
     cross(to, work) {
       this.fade(() => {
+        this.chart();
         this.party.depart();
         this.done = 0;
         this.job = work.call(this);
@@ -43541,7 +43566,9 @@ void main(){
       if ((this.flowT -= dt) <= 0) {
         this.flowT = 0.22;
         L4.updateFlow(h2.x, h2.y);
-        L4.explore(h2.x, h2.y, ZONES[this.place.zone].kind === "wild" ? 13 : 9);
+        const R11 = ZONES[this.place.zone].kind === "wild" ? 13 : 9;
+        L4.explore(h2.x, h2.y, R11);
+        for (const m5 of this.party.mates) L4.explore(m5.x, m5.y, R11);
         this.roam();
       }
       this.regrow(dt);

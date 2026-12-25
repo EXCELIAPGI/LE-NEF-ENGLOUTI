@@ -1,16 +1,17 @@
 {
- "version": "0.20.1",
+ "version": "0.20.2",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Un tiers de monstres en moins dans les régions",
-  "Groupes plus espacés : on respire entre deux combats"
+  "À plusieurs : l’invité garde la carte qu’il découvre",
+  "Même terrain pour tous les joueurs de la partie",
+  "Au même endroit, vous découvrez la carte ensemble"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3065103,
-   "sha256": "d3549a1a21122e277bf6ffe353733487fda144b6b44aeab7a183e1f1844128a7"
+   "size": 3066342,
+   "sha256": "cc9907f4cfc069b25eafff99b2a6f0689c1c41dcdbc8c655d754a6f1aa3c90cd"
   },
   {
    "path": "lanceur.css",
