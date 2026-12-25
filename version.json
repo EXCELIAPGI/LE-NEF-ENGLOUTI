@@ -1,17 +1,17 @@
 {
- "version": "0.18.0",
+ "version": "0.19.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Montures rares : exploits durs, arrivée spectaculaire",
-  "Combats : plus de sons, cris, éclats et explosions",
-  "Moins de butin, mais des trouvailles utiles"
+  "Codex (touche C) : tous les objets et où les trouver",
+  "Ailes des dragons : battements graves et espacés",
+  "Journal : les personnages ont les pieds sur terre"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3014355,
-   "sha256": "03ce391d031edae09da97f3b5e5f9382e549f76d05ff9de6ac26870b5d9881cc"
+   "size": 3046147,
+   "sha256": "920ff16b098be9da9c0231902c0697c34937d2771fa76ee4807c477219fcf244"
   },
   {
    "path": "lanceur.css",
