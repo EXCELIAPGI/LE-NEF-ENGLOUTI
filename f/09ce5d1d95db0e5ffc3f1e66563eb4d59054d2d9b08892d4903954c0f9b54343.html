@@ -96,6 +96,13 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 /* Wardrobe */
 .wardrobe .west { gap: 10px; } .rail { display: grid; gap: 4px; } .rail-row { display: flex; gap: 12px; align-items: center; padding: 4px; background: var(--pane); } .rail-row:hover, .rail-row.on { background: var(--pane-lit); } .rail-row.on { box-shadow: inset -4px 0 0 var(--brass); } .rail-row .cell { width: 52px; height: 52px; flex: none; background: var(--ink); } .rail-row .cell > canvas { width: 46px; height: 46px; } .rail-row b { display: block; font: 700 19px/1.1 var(--name); } .rail-row i { line-height: 1.15; display: block; color: var(--mist); } .rail-row.changed i { color: var(--brass-lit); }
 .wardrobe .east { overflow: hidden; height: 100%; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; padding-block: 14px 0; padding-right: 0; } .closet { display: grid; gap: 12px; align-content: start; overflow: auto; padding: 0 18px 20px 0; margin: 0; } .closet .grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); } .closet .grid .cell { width: auto; aspect-ratio: 1; height: auto; } .closet .grid .cell > canvas { width: 66px; height: 66px; } .closet .mini { display: inline-flex; align-items: center; gap: 8px; } .closet .mini canvas { width: 30px; height: 30px; } .closet .mini.later:not(.on) { color: var(--mist); } .kins { gap: 4px; }
+.nave.codex { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 470px; } .codex > .aisle { grid-column: auto; } .codex .shelves { overflow: hidden; height: 100%; grid-template-rows: auto auto minmax(0, 1fr); grid-auto-rows: auto; align-content: stretch; gap: 14px; padding: 14px 0 0 34px; } .codex .leaf-of { box-shadow: inset 4px 0 0 var(--lead); padding: 20px 26px 28px 30px; }
+.codex-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-right: 30px; } .codex .tabs { flex: 1 1 auto; gap: 24px; } .codex .tab { font-size: 22px; } .codex-top .find { width: 230px; } .codex-top .tick { align-items: center; line-height: 1.1; } .codex .kins .mini { padding: 3px 11px 5px; min-height: 32px; } .codex .kins { padding-right: 26px; } .codex .kins[hidden] { display: none; }
+.codex .closet { grid-row: 3; padding: 0 26px 26px 0; } .codex .figures, .codex .stall { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 7px; } .codex .thing { padding: 10px 8px 12px; gap: 6px; background: linear-gradient(180deg, color-mix(in srgb, var(--r) 26%, transparent), transparent 72%), var(--pane); } .codex .thing.plain { background: var(--pane); } .codex .thing:hover, .codex .thing.on { background: linear-gradient(180deg, color-mix(in srgb, var(--r) 40%, transparent), transparent 80%), var(--pane-lit); } .codex .thing b { color: var(--r); } .codex .figure canvas { width: 88px; height: 88px; }
+.codex .shot { display: grid; place-items: center; height: 234px; margin: -20px -26px 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--r, #4a6a6c) 30%, transparent), transparent); } .codex .shot canvas { max-width: 100%; height: 222px; object-fit: contain; } .codex .shot.small canvas { height: 176px; }
+.codex .closet h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .codex .closet h3:not(:first-child) { margin-top: 10px; } .codex .closet h3 small { display: inline; white-space: nowrap; } .codex .closet > div { margin-top: -4px; }
+.codex .got::after { content: ""; position: absolute; right: 4px; top: 5px; width: 12px; height: 7px; border: solid #93dcc8; border-width: 0 0 4px 4px; transform: rotate(-45deg); filter: drop-shadow(0 0 2px #04130f); } .codex .beast, .codex .figure { position: relative; } .codex .got::after { z-index: 1; }
+.codex .leaf-of .parts li { padding-left: 18px; position: relative; } .codex .leaf-of .parts li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 8px; height: 8px; box-shadow: inset 0 0 0 2px var(--mist); } .codex .leaf-of .parts .known::before { background: #93dcc8; box-shadow: none; } .codex .leaf-of .grade { color: var(--g); } .codex .got-it { margin: -4px 0; } .ways { display: grid; gap: 13px; list-style: none; padding: 0; margin: 0; } .ways > li { display: grid; gap: 4px; padding-left: 14px; box-shadow: inset 4px 0 0 var(--brass); } .ways b { font: 700 19px/1.15 var(--name); color: var(--brass-lit); } .ways p { max-width: 58ch; } .ways .deeds { gap: 9px; margin-top: 2px; } .ways .deeds b { font: 700 17px/1.2 var(--text); } .codex .acts { margin-top: 6px; }
 .look-card { display: grid; gap: 5px; } .east > .look-card { margin: 0 0 0 -28px; padding: 16px 22px 20px 28px; background: var(--slate); box-shadow: inset 0 3px 0 var(--lead); max-height: 40vh; overflow: auto; } .look-card h3 { color: var(--r); font-size: 24px; } .parts { display: grid; gap: 1px; }
 .stand p { text-shadow: var(--halo); max-width: 44ch; } .stand .swatches { justify-content: center; } .stand .row { justify-content: center; } .kept { display: flex; flex-wrap: wrap; gap: 6px; } .keep { display: flex; } .keep input { width: 168px; padding: 4px 10px; } .mini.drop { color: var(--mist); padding-inline: 10px; }
 .figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 6px; } .figure { display: grid; justify-items: center; gap: 2px; background: var(--pane); padding: 6px 6px 10px; text-align: center; align-content: start; } .figure:hover { background: var(--pane-lit); } .figure.secret { background: #123b31; } .figure.on { box-shadow: inset 0 0 0 3px var(--brass); } .figure canvas { width: 92px; height: 92px; } .figure b { font: 700 17px/1.08 var(--name); } .figure i { color: var(--mist); font-size: 16px; }
@@ -120,7 +127,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 .belt { left: 0; right: 0; justify-content: center; bottom: 12px; display: flex; align-items: flex-end; gap: 12px; } .lancet { position: relative; width: 84px; height: 138px; flex: none; filter: drop-shadow(0 0 6px rgba(5, 15, 18, .7)); } .lancet canvas { width: 100%; height: 100%; image-rendering: pixelated; } .lancet b { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 700 23px/1 var(--name); text-shadow: 0 2px 0 rgba(4, 12, 14, .9), 0 0 6px rgba(4, 12, 14, .95), 0 0 3px rgba(4, 12, 14, .9); } .mid { flex: none; display: grid; gap: 8px; justify-items: center; }
 .skills:not(.nave) { display: flex; gap: 4px; pointer-events: auto; } .gap { width: 10px; } .slot { position: relative; width: 58px; height: 58px; display: grid; place-items: center; background: rgba(16, 38, 43, .93); box-shadow: inset 0 0 0 2px var(--lead); touch-action: none; } .slot:hover { background: var(--pane-lit); box-shadow: inset 0 0 0 2px var(--lead-lit); } .slot .cool { position: absolute; inset: 2px; width: 54px; height: 54px; } .slot b { position: absolute; font: 700 26px/1 var(--name); text-shadow: 0 2px 0 var(--ink), 0 0 6px var(--ink); } .slot .glyph { margin-top: -13px; } .slot kbd { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; white-space: nowrap; text-shadow: 0 1px 0 var(--ink), 0 0 4px var(--ink), 0 0 4px var(--ink), 0 0 3px var(--ink); } .slot.dry .glyph { filter: grayscale(.8) brightness(.6); } .slot.locked .glyph { filter: grayscale(1) brightness(.4); }
 .xp { width: 100%; height: 6px; background: rgba(6, 22, 26, .9); } .xp i { display: block; height: 100%; background: var(--patina); } .buffs { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; } .buffs span { background: rgba(6, 22, 26, .86); box-shadow: inset 0 -3px 0 var(--k); padding: 2px 10px 5px; font-weight: 700; font-size: 16px; }
-.menu { right: 14px; bottom: 12px; display: grid; grid-template-columns: repeat(10, 44px); gap: 3px; pointer-events: auto; } .quick { position: relative; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(16, 38, 43, .88); } .quick .glyph { width: 24px; height: 24px; margin-top: -13px; } .quick:hover, .quick:focus-visible { background: var(--pane-lit); } .quick kbd { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-size: 13px; color: var(--mist); } .quick span { position: absolute; bottom: 52px; right: 0; padding: 3px 10px 4px; background: var(--ink); font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; } .quick:hover span, .quick:focus-visible span { opacity: 1; }
+.menu { right: 14px; bottom: 12px; display: grid; grid-template-columns: repeat(11, 44px); gap: 3px; pointer-events: auto; } .quick { position: relative; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(16, 38, 43, .88); } .quick .glyph { width: 24px; height: 24px; margin-top: -13px; } .quick:hover, .quick:focus-visible { background: var(--pane-lit); } .quick kbd { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-size: 13px; color: var(--mist); } .quick span { position: absolute; bottom: 52px; right: 0; padding: 3px 10px 4px; background: var(--ink); font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; } .quick:hover span, .quick:focus-visible span { opacity: 1; }
 .bossbar { left: 50%; top: 16px; transform: translateX(-50%); width: min(640px, 42vw); text-align: center; text-shadow: var(--halo); } .bossbar p { margin-bottom: 7px; line-height: 1.1; } .bossbar b { display: block; font: 600 38px/.95 var(--gothic); } .bossbar span { font-size: 18px; } .bossline { position: relative; height: 16px; background: var(--ink); box-shadow: 0 0 0 3px var(--lead); } .bossline i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#f0665c 0 4px, var(--ruby) 4px); } .bossline .lag { background: #f3dcae; } .bossbar.shield .bossline i:last-child { background: linear-gradient(#dcebee 0 4px, #86a5ad 4px); } .bossbar.weak .bossline { box-shadow: 0 0 0 3px var(--brass-lit); }
 .timer { left: 50%; top: 108px; transform: translateX(-50%); font: 700 34px/1 var(--name); text-shadow: var(--halo); } .timer.hurry { color: var(--ember); }
 .banner { position: absolute; left: 0; right: 0; top: 18vh; text-align: center; text-shadow: 0 3px 0 var(--ink), 0 0 26px var(--ink), 0 0 9px var(--ink); padding: 0 16px; } .banner b { display: block; font: 600 clamp(46px, 6.4vw, 92px)/.92 var(--gothic); } .banner span { font-size: 21px; display: block; margin: 12px auto 0; max-width: 58ch; } .banner.in { animation: banner 4s both; } @keyframes banner { 0% { opacity: 0; } 9%, 80% { opacity: 1; } 100% { opacity: 0; } }
@@ -174,17 +181,21 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 .fatal { position: absolute; inset: 0; margin: auto; width: min(460px, 90vw); height: fit-content; display: grid; gap: 12px; pointer-events: auto; justify-items: start; }
 
 /* ---- narrower windows ---------------------------------------------------------------------------- */
-@media (max-width: 1620px) { .chat { bottom: 176px; } .menu { grid-template-columns: repeat(5, 44px); } .nave { grid-template-columns: 366px minmax(0, 1fr) 420px; } .aisle { padding-left: 22px; } .east { padding-left: 24px; } .bay { --w: 82px; } .bay span { font-size: 15px; } }
+@media (max-width: 1800px) { .chat { bottom: 176px; } .menu { grid-template-columns: repeat(6, 44px); } }
+@media (max-width: 1620px) { .nave { grid-template-columns: 366px minmax(0, 1fr) 420px; } .aisle { padding-left: 22px; } .east { padding-left: 24px; } .bay { --w: 82px; } .bay span { font-size: 15px; } }
 @media (max-width: 1280px) { .nave { grid-template-columns: 320px minmax(0, 1fr) 356px; } .bay { --w: 68px; height: 70px; } .bay.on { height: 74px; } .bay span { font-size: 13.5px; } .bar h2 { font-size: 36px; } .page .bar, .map .bar { height: 76px; } .nave.title { grid-template-columns: 400px minmax(0, 1fr) 220px; } .nave.create { grid-template-columns: 350px minmax(0, 1fr) 380px; } .slot { width: 50px; height: 50px; } .slot .cool { width: 46px; height: 46px; } .corner { width: 230px; } .mapbox canvas { width: 160px; height: 160px; } .mapname { width: 170px; font-size: 19px; } }
+@media (max-width: 1500px) { .nave.codex { grid-template-columns: minmax(0, 1fr) 390px; } .codex .shelves { padding-left: 24px; } .codex .tabs { gap: 17px; } .codex .tab { font-size: 20px; } .codex-top .find { width: 180px; } }
+@media (max-width: 1200px) { .menu { grid-template-columns: repeat(4, 44px); } }
 @media (max-width: 1280px) { .nave.skills { grid-template-columns: 390px minmax(0, 1fr) 390px; } }
 /* Large screens: wider aisles, larger words. */
-@media (min-width: 1900px) and (min-height: 960px) { html, body { font-size: 19px; } .nave { grid-template-columns: 450px minmax(0, 1fr) 520px; } .nave.skills { grid-template-columns: 480px minmax(0, 1fr) 480px; } .aisle { padding: 28px 28px 30px 34px; } .stall, .figures { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .win.side { width: 620px; } .win.rest { width: 1020px; } }
-@media (min-width: 2400px) and (min-height: 1300px) { html, body { font-size: 21px; } small, .quest i, .beast i, .figure i { font-size: 18px; } h3, .entry b, .rail-row b, .talent h3 { font-size: 24px; } .nave { grid-template-columns: 560px minmax(0, 1fr) 640px; } .nave.skills { grid-template-columns: 580px minmax(0, 1fr) 580px; } .win.side { width: 720px; } .win.rest { width: 1180px; } .btn { font-size: 21px; } .bay { --w: 112px; } .bay span { font-size: 18px; } .slot { width: 70px; height: 70px; } .slot .cool { width: 66px; height: 66px; } .slot .glyph { width: 48px; height: 48px; } .lancet { width: 112px; height: 184px; } .lancet b { font-size: 30px; bottom: 20px; } .corner { width: 340px; } .mapbox canvas { width: 268px; height: 268px; } .mapname { width: 278px; font-size: 25px; } .quest b { font-size: 23px; } .menu { grid-template-columns: repeat(9, 56px); } .quick { width: 56px; height: 56px; } .quick .glyph { width: 36px; height: 36px; } .quick span { bottom: 64px; } .quick kbd { font-size: 15px; } .who-am-i .face { --w: 88px; height: 108px; } .who-am-i .who b { font-size: 30px; } .toasts { top: 142px; } }
+@media (min-width: 1900px) and (min-height: 960px) { html, body { font-size: 19px; } .nave.codex { grid-template-columns: minmax(0, 1fr) 560px; } .codex .figures, .codex .stall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .codex .figure canvas, .codex .beast .pic canvas { width: 100px; height: 100px; } .codex .shot { height: 290px; } .codex .shot canvas { height: 274px; } .codex .shot.small canvas { height: 220px; } .nave { grid-template-columns: 450px minmax(0, 1fr) 520px; } .nave.skills { grid-template-columns: 480px minmax(0, 1fr) 480px; } .aisle { padding: 28px 28px 30px 34px; } .stall, .figures { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .win.side { width: 620px; } .win.rest { width: 1020px; } }
+@media (min-width: 2400px) and (min-height: 1300px) { html, body { font-size: 21px; } .nave.codex { grid-template-columns: minmax(0, 1fr) 680px; } small, .quest i, .beast i, .figure i { font-size: 18px; } h3, .entry b, .rail-row b, .talent h3 { font-size: 24px; } .nave { grid-template-columns: 560px minmax(0, 1fr) 640px; } .nave.skills { grid-template-columns: 580px minmax(0, 1fr) 580px; } .win.side { width: 720px; } .win.rest { width: 1180px; } .btn { font-size: 21px; } .bay { --w: 112px; } .bay span { font-size: 18px; } .slot { width: 70px; height: 70px; } .slot .cool { width: 66px; height: 66px; } .slot .glyph { width: 48px; height: 48px; } .lancet { width: 112px; height: 184px; } .lancet b { font-size: 30px; bottom: 20px; } .corner { width: 340px; } .mapbox canvas { width: 268px; height: 268px; } .mapname { width: 278px; font-size: 25px; } .quest b { font-size: 23px; } .menu { grid-template-columns: repeat(11, 56px); } .quick { width: 56px; height: 56px; } .quick .glyph { width: 36px; height: 36px; } .quick span { bottom: 64px; } .quick kbd { font-size: 15px; } .who-am-i .face { --w: 88px; height: 108px; } .who-am-i .who b { font-size: 30px; } .toasts { top: 142px; } }
 /* Low windows: the hero gives way before the words do. */
 @media (max-height: 760px) { .quest:nth-child(n+4):not(.hunt) { display: none; } .logo h1 { font-size: 104px; } .banner { top: 13vh; } .lancet { width: 56px; height: 92px; } .lancet b { font-size: 18px; bottom: 9px; } .bust { --w: 124px; height: 156px; } .parley .bust { --w: 140px; height: 176px; margin-top: -50px; } .side .bar { margin-bottom: 8px; } }
 
 /* Phones and upright tablets: whoever it is on top, everything else scrolls below, the windows at the bottom. */
 @media (max-width: 1000px) {
+  .nave.nave.codex { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 340px !important; } .codex > .aisle.aisle { display: grid; } .page .codex .closet.closet, .page .codex .leaf-of.leaf-of { padding-bottom: 100px; overflow: auto; }
   html, body { font-size: 17px; }
   .sheet-win { grid-template-rows: auto minmax(0, 1fr); } .page .bar, .map .bar { height: 56px; padding: 0 4px 0 16px; gap: 10px; } .page .bar h2, .map .bar h2 { font-size: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; } .bays { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; gap: 0; padding-top: 6px; background: linear-gradient(transparent, var(--deep) 30%); justify-content: center; } .bay { --w: calc(100vw / 7); max-width: 96px; height: 58px; padding-bottom: 6px; } .bay.on { height: 62px; } .bay::before { inset: 2px 2px 0; } .bay .glyph { width: 24px; height: 24px; } .bay span { font-size: 11.5px; letter-spacing: -.01em; }
   .page .sheet-win:has(.bays) .aisles { padding-bottom: 84px; } .nave { grid-template: 38dvh minmax(0, 1fr) / minmax(0, 1fr) !important; } .dais { grid-area: 1 / 1; } .aisles { grid-area: 2 / 1; display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; overflow: auto; background: var(--glass); box-shadow: inset 0 4px 0 var(--lead); padding: 18px 14px 26px; } .aisle.aisle { display: contents; } .aisle > h3:not(:first-child) { margin-top: 6px; } .foot { bottom: 10px; gap: 6px; } .plaque { font-size: 16px; } .plaque b { font-size: 20px; }
@@ -206,6 +217,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
 /* Phones on their side */
 @media (max-height: 560px) { .is-touch .menu { grid-template-columns: repeat(5, 40px); } .is-touch .tracker { position: absolute; right: 190px; top: 0; width: 230px; margin: 0; } .is-touch .bossbar { width: 34vw; } .corner { width: 170px; } .mapbox canvas { width: 116px; height: 116px; } .mapname { width: 126px; font-size: 16px; } .voyage-text { bottom: 62px; } .voyage-bar { bottom: 16px; } .voyage-bar i { height: 32px; } .voyage-text h2 { font-size: 44px; } .voyage-text p { font-size: 17px; } .parley { min-height: 0; bottom: 6px; } .said { font-size: 18px; } .tale-text { bottom: 56px; gap: 4px; } .tale .after { bottom: 10px; } .tale-text h2 { font-size: 44px; } .tale .said { min-height: 2.8em; } .maps .legend { display: none; } }
 @media (max-height: 560px) and (min-width: 700px) and (max-width: 1000px) { .nave.nave.nave { grid-template: minmax(0, 1fr) / minmax(0, 40%) minmax(0, 1fr) !important; } .aisles.aisles { grid-area: 1 / 2; box-shadow: inset 4px 0 0 var(--lead); } .title .aisles { box-shadow: none; background: rgba(5, 17, 20, .8); } .logo { position: static; text-align: left; } .logo h1 { font-size: 46px; } .heroes { max-height: none; } }
+@media (max-height: 560px) and (min-width: 700px) and (max-width: 1000px) { .nave.nave.nave.codex { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 330px !important; } }
 @media (prefers-reduced-motion: reduce) { .banner.in, .unlock, .aisle.in, .voyage-art canvas.in, .tale-art canvas.in, .pin.lead::after, .gala::before, .gala::after, .gala .veil { animation: none; } .btn:active { transform: none; } }
 
 </style>
@@ -273,18 +285,18 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     chance(p2) {
       return this.next() < p2;
     }
-    pick(list) {
-      return list[Math.floor(this.next() * list.length)];
+    pick(list2) {
+      return list2[Math.floor(this.next() * list2.length)];
     }
-    weighted(list) {
+    weighted(list2) {
       let total = 0;
-      for (const e of list) total += e[1];
+      for (const e of list2) total += e[1];
       let r = this.next() * total;
-      for (const e of list) {
+      for (const e of list2) {
         r -= e[1];
         if (r <= 0) return e[0];
       }
-      return list[list.length - 1][0];
+      return list2[list2.length - 1][0];
     }
   };
   var hash2 = (x, y, s2 = 0) => {
@@ -1014,7 +1026,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
     /** Wear the corners of whole cells: a cell mostly surrounded by air goes, a notch mostly surrounded by matter fills. */
     round() {
-      const { nx, ny, nz, d, how } = this, S4 = [1, -1, nx, -nx, nx * ny, -nx * ny], cut = [], fill = [], ink2 = [], [x0, y0, z0] = this.lo, [x1, y1, z1] = this.hi, k = this.k, h2 = k >> 1, plain2 = this.plain, thick = (i) => S4.every((s2) => d[i + s2] !== 0 || d[i - s2 * k] !== 0 && d[i - s2 * k * 2] !== void 0 && d[i - s2 * k * 2] !== 0);
+      const { nx, ny, nz, d, how } = this, S4 = [1, -1, nx, -nx, nx * ny, -nx * ny], cut = [], fill = [], ink2 = [], [x0, y0, z0] = this.lo, [x1, y1, z1] = this.hi, k = this.k, h2 = k >> 1, plain3 = this.plain, thick = (i) => S4.every((s2) => d[i + s2] !== 0 || d[i - s2 * k] !== 0 && d[i - s2 * k * 2] !== void 0 && d[i - s2 * k * 2] !== 0);
       const alone = (x, y, z) => {
         const c3 = [x, y, z].map((q2) => Math.floor(q2 / k) * k + h2);
         for (let a = 0; a < 3; a++) for (const s2 of [-1, 1]) {
@@ -1026,13 +1038,13 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       };
       for (let z = Math.max(1, z0 - 1); z <= Math.min(nz - 2, z1 + 1); z++) for (let y = Math.max(1, y0 - 1); y <= Math.min(ny - 2, y1 + 1); y++) for (let x = Math.max(1, x0 - 1); x <= Math.min(nx - 2, x1 + 1); x++) {
         const i = x + nx * (y + ny * z), h4 = how[i];
-        if (h4 > 1 || plain2 && !h4) continue;
+        if (h4 > 1 || plain3 && !h4) continue;
         let near3 = 0, n = 0;
         for (const s2 of S4) if (d[i + s2]) near3++;
         if (h4 === 1 ? near3 > 4 : near3 < 2) continue;
         for (let c3 = -1; c3 < 2; c3++) for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if (d[i + a + nx * (b + ny * c3)]) n++;
         if (h4 === 1) {
-          if (plain2 ? n < 13 && thick(i) : n < 13 && (n < 12 || !alone(x, y, z))) cut.push(i);
+          if (plain3 ? n < 13 && thick(i) : n < 13 && (n < 12 || !alone(x, y, z))) cut.push(i);
         } else if (n > 13) {
           const s2 = S4.find((q2) => how[i + q2] === 1);
           if (s2 !== void 0) {
@@ -1100,11 +1112,11 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     return g5 <= cap2 ? c3 : shade((c3 & 4043309055 | cap2 << 24) >>> 0, 1 - 0.3 * lum);
   }
   function grain(c3, x, y, z, e) {
-    const glow = c3 >>> 24 & 15, plain2 = (c3 & 1073741823) >>> 0, edge = e > 2 ? 1 : e > 1 ? 0.6 : 0;
+    const glow = c3 >>> 24 & 15, plain3 = (c3 & 1073741823) >>> 0, edge = e > 2 ? 1 : e > 1 ? 0.6 : 0;
     let k = 1;
     if (glow > 6) {
       const h2 = hash3(x, y, z);
-      return h2 < 0.07 ? blend(plain2, 16777215, 0.45) : h2 > 0.9 ? shade(plain2, 0.84) : shade(plain2, 0.96 + edge * 0.06);
+      return h2 < 0.07 ? blend(plain3, 16777215, 0.45) : h2 > 0.9 ? shade(plain3, 0.84) : shade(plain3, 0.96 + edge * 0.06);
     }
     switch (MATTER.get(c3)) {
       case "wood":
@@ -1124,7 +1136,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       case "rust": {
         const h2 = hash3(x >> 1, y >> 1, z >> 1);
         k = 0.82 + 0.34 * h2 + edge * 0.18;
-        if (hash3(x, y, z) < 0.1) return shade(blend(plain2, 13135930, 0.55), k);
+        if (hash3(x, y, z) < 0.1) return shade(blend(plain3, 13135930, 0.55), k);
         break;
       }
       case "ice":
@@ -1133,7 +1145,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
       default:
         k = c3 & 1 << 28 ? 0.95 + 0.1 * hash3(x + y * 5, 3, z >> 2) + edge * 0.17 : 1 + (hash3(x >> 1, y >> 1, z >> 1) - 0.5) * (c3 >>> 30) * 0.13 + edge * 0.09;
     }
-    return shade(plain2, clamp(k, 0.4, 1.5));
+    return shade(plain3, clamp(k, 0.4, 1.5));
   }
 
   // src/assets/forge.ts
@@ -10323,13 +10335,13 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     nightmare: { id: "nightmare", name: "Cauchemar", bridle: "Mors de braise", blurb: "Sa crinière brûle, et le sol qu’il charge aussi.", speed: 2.2, radius: 0.46, dust: "#ff7a2a", from: { quest: "r3" }, charge: "trample", step: "hoof", blaze: true },
     phoenix: { id: "phoenix", name: "Phénix", bridle: "Fil de cendre", blurb: "Il ne se pose jamais : ni l’eau ni la lave ne comptent. Sa charge plane et met le feu.", speed: 2.25, radius: 0.5, dust: "#ffb347", from: { quest: "h7" }, charge: "glide", step: "none", wade: true, blaze: true },
     serpent: { id: "serpent", name: "Serpent-nuage", bridle: "Longe de brume", blurb: "Il nage dans le ciel et ne touche jamais terre : ni l’eau ni la lave ne comptent. Sa charge file loin, et la foudre tombe où elle s’arrête.", speed: 2.3, radius: 0.5, dust: "#dff4ff", from: { quest: "n3" }, charge: "glide", step: "none", wade: true, long: 1.3, wide: 1.4, mist: true },
-    dragon: { id: "dragon", name: "Dragon d’aurore", bridle: "Rêne du centième pas", blurb: "Réservé à ceux qui n’ont plus rien à prouver. Le plus rapide ; il plane, il brûle, il encaisse un cinquième des dégâts.", speed: 2.35, radius: 0.6, dust: "#ffe9a0", from: { deed: true }, charge: "glide", step: "clang", blaze: true, guard: 0.2, long: 1.2, wide: 1.4 },
+    dragon: { id: "dragon", name: "Dragon d’aurore", bridle: "Rêne du centième pas", blurb: "Réservé à ceux qui n’ont plus rien à prouver. Le plus rapide ; il plane, il brûle, il encaisse un cinquième des dégâts.", speed: 2.35, radius: 0.6, dust: "#ffe9a0", from: { deed: true }, charge: "glide", step: "flap", blaze: true, guard: 0.2, long: 1.2, wide: 1.4 },
     hen: { id: "hen", name: "Poule de combat", bridle: "Collier de grain", blurb: "Toute petite, très en colère. Elle court partout, et son poussin tient bon derrière la selle.", speed: 1.9, radius: 0.42, dust: "#e8dcc4", from: shop("baker", 700), charge: "leap", step: "click" },
     rat: { id: "rat", name: "Roi des rats", bridle: "Anneau d’égout", blurb: "Bas sur pattes, il se faufile partout. La couronne attire l’or.", speed: 2, radius: 0.42, dust: "#8a7a6a", from: shop("baker", 2800), charge: "bite", step: "click", magnet: 4 },
     ram: { id: "ram", name: "Bélier des cimes", bridle: "Cloche de transhumance", blurb: "Il ne contourne pas. Sa charge s’arrête d’un coup de tête qui étourdit.", speed: 1.9, radius: 0.5, dust: "#cfc4b0", from: { level: 20 }, charge: "quake", step: "hoof", guard: 0.15 },
     broom: { id: "broom", name: "Balai de minuit", bridle: "Ficelle de rebouteuse", blurb: "Il vole au-dessus de tout, eau et lave comprises. Le chat était déjà dessus.", speed: 2.1, radius: 0.42, dust: "#b48aff", from: shop("alchemist", 11e3), charge: "glide", step: "none", wade: true, lamp: 1.3 },
     fox: { id: "fox", name: "Renard aux neuf queues", bridle: "Grelot du sanctuaire", blurb: "Une queue par siècle, et chacune finit en flamme. Sa charge rend 5 % de votre vie.", speed: 2.2, radius: 0.46, dust: "#ff9ac8", from: shop("tailor", 3e4), charge: "leap", step: "none", mend: 0.05, lamp: 1.3 },
-    manticore: { id: "manticore", name: "Manticore", bridle: "Muselière de bronze", blurb: "Plus haute qu’un cheval, des ailes de cuir et un dard au-dessus de votre tête. Sa charge plane et mord.", speed: 2.15, radius: 0.58, dust: "#b8ff4a", from: { deed: true }, charge: "glide", step: "hop", wide: 1.4, web: true },
+    manticore: { id: "manticore", name: "Manticore", bridle: "Muselière de bronze", blurb: "Plus haute qu’un cheval, des ailes de cuir et un dard au-dessus de votre tête. Sa charge plane et mord.", speed: 2.15, radius: 0.58, dust: "#b8ff4a", from: { deed: true }, charge: "glide", step: "flap", wide: 1.4, web: true },
     boat: { id: "boat", name: "Barque des noyés", bridle: "Corde d’amarrage", blurb: "Elle rame toute seule, sur l’eau, la lave ou les pavés. Sa lanterne éclaire deux fois plus loin.", speed: 1.95, radius: 0.62, dust: "#6affc8", from: { quest: "h9" }, charge: "trample", step: "none", wade: true, lamp: 2, wide: 1.3, mist: true, far: 0.95 },
     hydra: { id: "hydra", name: "Hydre des marais", bridle: "Trois colliers de cuivre", blurb: "Trois têtes, trois avis, une seule direction. Elle mord en large, vous soigne et encaisse un quart des dégâts.", speed: 1.8, radius: 0.68, dust: "#4ab8a8", from: { quest: "h10" }, charge: "bite", step: "hop", guard: 0.25, wide: 1.8, wade: true, far: 0.92 },
     treant: { id: "treant", name: "Vieux chêne marcheur", bridle: "Gland d’argent", blurb: "Vous siégez à trois hauteurs d’homme. Il encaisse 40 % des dégâts, et son poing réveille le sol.", speed: 1.6, radius: 0.7, dust: "#8ac04a", from: { quest: "h11" }, charge: "quake", step: "clang", guard: 0.4, lamp: 1.4, far: 0.88 },
@@ -16941,11 +16953,11 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
   });
   var colonne = (v12) => G6(40, 40, 62, (g5) => {
-    const one3 = (x, y, H2, whole2) => {
+    const one3 = (x, y, H2, whole3) => {
       g5.box(x - 7, y - 7, -1, x + 7, y + 7, 3, marbleD);
       g5.box(x - 6, y - 6, 3, x + 6, y + 6, 5, marbleL);
-      g5.cyl(x, y, 5, H2, 4.8, 4.3, (a, b, z) => !whole2 && z > H2 - 5 && hash3(a >> 1, b >> 1, 3) < (z - H2 + 5) * 0.2 ? 0 : Math.round(Math.atan2(b - y, a - x) * 5) & 1 ? marble : marbleD);
-      if (whole2) {
+      g5.cyl(x, y, 5, H2, 4.8, 4.3, (a, b, z) => !whole3 && z > H2 - 5 && hash3(a >> 1, b >> 1, 3) < (z - H2 + 5) * 0.2 ? 0 : Math.round(Math.atan2(b - y, a - x) * 5) & 1 ? marble : marbleD);
+      if (whole3) {
         g5.box(x - 6, y - 6, H2, x + 6, y + 6, H2 + 2, gold2);
         g5.box(x - 7, y - 7, H2 + 2, x + 7, y + 7, H2 + 5, marbleL);
       }
@@ -19138,7 +19150,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   }
   function caravanserai(g5) {
     const s2 = ADOBE, [F, S4] = cube(g5, [-46, -42, 38, 38], -1, 46, 131);
-    for (const [f, list] of [[F, [-33, -16, 18]], [S4, [-36, -19, 15]]]) for (const u of list) {
+    for (const [f, list2] of [[F, [-33, -16, 18]], [S4, [-36, -19, 15]]]) for (const u of list2) {
       for (let z = 0; z < 32; z++) for (let q2 = 0; q2 < 14; q2++) {
         const e = Math.hypot(q2 - 6.5, Math.max(0, z - 20));
         if (e < 6) f(u + q2, z, -7, u + q2 + 1, z + 1, 1, 0);
@@ -19792,7 +19804,7 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     const F = front(g5, 21), S4 = side(g5, 21);
     door(F, -6, 7, 24, s2, true, V7("#5a1826"));
     lantern2(F, 4, 13);
-    for (const [f, list] of [[F, [-8, -17]], [S4, [-17, -8, 1]]]) for (const u of list) lancet(f, u, 34, 6, 16, s2, u === -17);
+    for (const [f, list2] of [[F, [-8, -17]], [S4, [-17, -8, 1]]]) for (const u of list2) lancet(f, u, 34, 6, 16, s2, u === -17);
     lancet(S4, -14, 8, 14, 17, s2);
     for (let k = 0; k < 12; k++) for (let q2 = 0; q2 < 12; q2++) {
       const e = R3(k, q2, 6);
@@ -26581,6 +26593,25 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
   var NIL = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
   var RIM = [{ x: -1.5, y: 1.2, z: 1.6, r: 4.5, color: [0.55, 0.7, 1], power: 0.5 }];
   var GIRTH2 = { dragon: 2, mere: 1.2, colosse: 1.25, roirat: 1.45, rat: 2, gelee: 1.35, crabe: 1.75, spider: 1.6, hound: 1.45, murene: 1.9, chauve: 1.7, pendule: 1.5, meduse: 1.2, archonte: 1.3, comtesse: 1.3, aude: 1.35 };
+  function whole(take) {
+    for (let far = 1; ; far *= 1.4) {
+      const c3 = take(far), { width: W3, height: H2 } = c3, d = new Uint32Array(c3.getContext("2d").getImageData(0, 0, W3, H2).data.buffer);
+      let x0 = W3, x1 = -1, y0 = H2, y1 = -1;
+      for (let y = 0, i = 0; y < H2; y++) for (let x = 0; x < W3; x++, i++) if (d[i] >>> 24 > 24) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        y1 = y;
+      }
+      if (x1 < 0) return c3;
+      if (far < 2.5 && (!x0 || !y0 || x1 === W3 - 1 || y1 === H2 - 1)) continue;
+      const w2 = x1 - x0 + 1, t = y1 - y0 + 1, o = document.createElement("canvas");
+      o.width = w2;
+      o.height = t;
+      o.getContext("2d").drawImage(c3, -x0, -y0);
+      return o;
+    }
+  }
   var AssetFactory = class {
     constructor(gfx) {
       this.gfx = gfx;
@@ -26852,6 +26883,10 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     portrait(look) {
       return this.pic(`p:${lookKey(look)}`, () => this.lend([`h:${lookKey(look)}`], () => this.shoot(this.hero(look, { weapon: null, shield: null, mount: null }), { w: 64, h: 64, angle: 0.62, height: 0.92, at: 1.62 })));
     }
+    /** From head to foot, on a clear background; painted anew each time. */
+    figure(look, w2, h2, far = 1) {
+      return this.lend([`h:${lookKey(look)}`], () => this.shoot(this.hero(look, { weapon: null, shield: null, mount: null }), { w: w2, h: h2, angle: 0.5, height: 2.9 * far, at: 1.15 }));
+    }
     npcPortrait(look) {
       return this.pic(`np:${look}`, () => {
         const m5 = this.npc(look);
@@ -26906,8 +26941,12 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     }
     mountIcon(id, dye) {
       return this.pic(`im:${id}:${dye}`, () => {
-        const p2 = this.mount(id, dye);
-        return this.shoot(p2, { w: 72, h: 72, angle: 0.06, height: p2.art.height * 0.98, at: p2.art.height * 0.38 });
+        const p2 = this.mount(id, dye), H2 = p2.art.height, c3 = whole((far) => this.shoot(p2, { w: 130, h: 100, angle: 0.06, height: H2 * 1.1 * far, at: H2 * 0.42 })), o = document.createElement("canvas"), k = Math.min(1.1, 140 / Math.max(c3.width, c3.height)), w2 = c3.width * k, t = c3.height * k;
+        o.width = o.height = 144;
+        const g5 = o.getContext("2d");
+        g5.imageSmoothingQuality = "high";
+        g5.drawImage(c3, (144 - w2) / 2, (144 - t) / 2, w2, t);
+        return o;
       });
     }
     modelIcon(key, paint2, size, zoom, angle = 0.6) {
@@ -27940,7 +27979,9 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
     // The great and the strange.
     rune: { n: 2, vol: 0.62, wet: 0.9, make: (s2) => mix3(1.7, s2, (r) => air(r, 1.5, [[0, 160], [0.9, 1200], [1.5, 2400]], 3, 0.6, 1.4), ...[0, 0.2, 0.4, 0.62].map((t, i) => (_) => [chime([196, 294, 392, 588][i], [[1, 0.6, 0.9], [2.01, 0.3, 0.7], [2.99, 0.18, 0.5], [5.2, 0.08, 0.3]]), t, 0.5])) },
     roar: { n: 2, vol: 1, wet: 0.9, make: (s2) => mix3(2.3, s2, (r) => throat(r, { dur: 2.05, hz: [[0, 58], [0.25, 112], [0.9, 96], [2.05, 44]], mouth: [[[0, 260], [0.3, 640], [1.2, 520], [2.05, 260]], [[0, 700], [0.3, 1180], [2.05, 640]], [[0, 1900], [0.4, 2700], [2.05, 1700]]], rough: 0.85, breath: 0.55, drive: 4, sub: 0.9, top: 0.09, end: 0.5 }), () => [thud(52, 34, 1.3, 2), 0.05, 0.6], (r) => [puff2(r, 1.8, 900, 0.5, "band", 2.4), 0.05, 0.3]) },
-    ailes: { n: 3, vol: 0.55, wet: 0.3, make: (s2) => mix3(0.6, s2, (r) => air(r, 0.46, [[0, 90], [0.2, 420], [0.46, 130]], 0.9, 0.42, 1.8)) },
+    ailes: { n: 3, vol: 0.5, wet: 0.3, make: (s2) => mix3(0.66, s2, (r) => air(r, 0.54, [[0, 60], [0.24, 165], [0.54, 70]], 1.1, 0.44, 1.8), () => [thud(110, 64, 0.3, 1.2), 0.13, 0.4]) },
+    // A sail as wide as a house, once: the air it pushes, and the leather that snaps taut at the bottom.
+    voilure: { n: 3, vol: 0.74, wet: 0.45, make: (s2) => mix3(1.25, s2, (r) => air(r, 0.95, [[0, 48], [0.4, 130], [0.95, 54]], 1, 0.42, 1.8), (r) => [air(r, 0.6, [[0, 80], [0.3, 190], [0.6, 85]], 1.2, 0.5, 2), 0.08, 0.32], () => [thud(98, 52, 0.55, 1.5), 0.3, 0.75]) },
     impact: { n: 4, vol: 0.55, wet: 0.35, make: (s2) => mix3(0.36, s2, (r) => puff2(r, 0.1, 1800 + r() * 700, 0.8), () => [thud(180, 58, 0.18, 1.8), 0, 0.9], (r) => [air(r, 0.26, [[0, 2600], [0.26, 500]], 1.4, 0.05), 0, 0.6]) }
   };
   var CRIES = ["eveil", "coup", "mal", "mort"];
@@ -29004,9 +29045,9 @@ input[type=text] { background: var(--ink); border: 0; box-shadow: inset 0 0 0 2p
         const i = S4.parts[n.part].i, root2 = nearest(i, n.n);
         out.set(`${i}:${root2}`, { i, root: root2 });
       }
-      const list = [...out.values()];
-      this.lists.set(key, list);
-      return list;
+      const list2 = [...out.values()];
+      this.lists.set(key, list2);
+      return list2;
     }
     missing(id, opening = false) {
       return this.needs(id, opening).filter((q2) => !this.bank.has(`${q2.i}:${q2.root}`));
@@ -30192,10 +30233,10 @@ void main(){
       g5.drawElements(g5.TRIANGLES, i.mesh.n * 6, g5.UNSIGNED_INT, 0);
       this.drawn += i.mesh.n;
     }
-    lit(p2, list) {
+    lit(p2, list2) {
       const g5 = this.gl, u = p2.u;
       let see = 0, fade = 1, min12 = 0, fl = NOFLASH;
-      for (const i of list) {
+      for (const i of list2) {
         if (i.see !== see) {
           see = i.see;
           g5.uniform1f(u.uSee, see);
@@ -30349,8 +30390,8 @@ void main(){
     Enter: "chat",
     NumpadEnter: "chat"
   };
-  var BY_KEY = { v: "mount", i: "inventory", m: "map", c: "map", b: "beasts", j: "journal", k: "talents", p: "portal", n: "mute", h: "wardrobe", g: "stables", x: "gestures", o: "party" };
-  var PANELS = ["pause", "inventory", "map", "beasts", "journal", "talents", "wardrobe", "stables", "mute", "party"];
+  var BY_KEY = { v: "mount", i: "inventory", m: "map", c: "codex", b: "beasts", j: "journal", k: "talents", p: "portal", n: "mute", h: "wardrobe", g: "stables", x: "gestures", o: "party" };
+  var PANELS = ["pause", "inventory", "map", "beasts", "journal", "talents", "wardrobe", "stables", "codex", "mute", "party"];
   var ZOOM = { PageUp: 1, PageDown: -1, NumpadAdd: 1, NumpadSubtract: -1 };
   var find = (e) => BY_CODE[e.code] ?? BY_KEY[e.key.toLowerCase()];
   var BUFFER_MS = 320;
@@ -34280,31 +34321,31 @@ void main(){
 
   // src/game/data/feats.ts
   var SECRET = { text: "#a8ffd2", glow: "#4dffb0" };
-  var whole = (s2) => PIECES.map((p2) => pieceLook(s2, p2));
+  var whole2 = (s2) => PIECES.map((p2) => pieceLook(s2, p2));
   var sum = (o) => Object.values(o).reduce((a, b) => a + (b ?? 0), 0);
   var trials2 = (s2, rank, among) => Object.entries(s2.trials).filter(([k, r]) => (r ?? -1) >= rank && (!among || among.includes(k))).length;
-  var mastery = (id, name, cls, who, set) => ({ id, name, cls, what: `Avec ${who}, vaincre les huit grands boss à l’arbre, en Difficile ou plus.`, need: BOSS_IDS.length, gives: whole(set), of: (s2) => trials2(s2, 2, BOSS_IDS) });
+  var mastery = (id, name, cls, who, set) => ({ id, name, cls, what: `Avec ${who}, vaincre les huit grands boss à l’arbre, en Difficile ou plus.`, need: BOSS_IDS.length, gives: whole2(set), of: (s2) => trials2(s2, 2, BOSS_IDS) });
   var FEATS = [
     { id: "chaste", name: "Cinq îles", what: "Ouvrir cinq coffres posés sur des îles.", need: 5, gives: ["espadon"], of: (s2) => s2.tally.isles ?? 0 },
     { id: "bornes", name: "Allumeur de bornes", what: "Éveiller vingt bornes dans les régions sauvages.", need: 20, gives: ["lampadaire"], of: (s2) => Object.values(s2.stones).reduce((a, b) => a + (b?.length ?? 0), 0) },
     { id: "bal", name: "Le dernier bal", what: "Tuer mille ennemis avec un même héros.", need: 1e3, gives: ["luth"], of: (s2) => sum(s2.kills) },
     { id: "clef", name: "Bourgeois d’honneur", what: "Rendre vingt-cinq quêtes avec un même héros. Chaque acte de la quête principale compte pour une.", need: 25, gives: ["clef-ville"], of: (s2) => Object.values(s2.quests).filter((q2) => q2.state === "closed").length + (STORY[s2.story.at]?.act ?? ACTS.length + 1) - 1 },
     { id: "cauchemar", name: "Cinq nuits blanches", what: "Gagner cinq épreuves de l’arbre contre des créatures différentes, en Cauchemar ou plus.", need: 5, gives: ["croissant-lune"], of: (s2) => trials2(s2, 3) },
-    { id: "intact", name: "Intouchable", what: "Abattre un grand boss sans être touché une seule fois, dans son antre ou à l’arbre en Normale ou plus.", need: 1, gives: whole("drap-fantome"), of: (s2) => s2.tally.clean ?? 0 },
-    { id: "chasse", name: "Tableau de chasse", what: "Tuer cinq fois chaque créature du bestiaire, et une fois chaque grand boss.", need: BEAST_IDS.length + BOSS_IDS.length, gives: whole("grand-veneur"), of: (s2) => BEAST_IDS.filter((b) => (s2.kills[b] ?? 0) >= 5).length + BOSS_IDS.filter((b) => (s2.kills[b] ?? 0) >= 1).length },
-    { id: "failles", name: "Au bout du trou", what: "Refermer une faille de palier 10 dans les temps.", need: 10, gives: whole("arpenteur-failles"), of: (s2) => s2.rift - 1 },
-    { id: "sacre", name: "Le trésor de la couronne", what: "Réunir 120 apparences dans votre garde-robe.", need: 120, gives: whole("sacre"), all: (d) => d.looks.length },
-    { id: "haras", name: "Grand haras", what: "Réunir douze montures dans vos écuries.", need: 12, gives: whole("cavalier-nuages"), all: (d) => d.mounts.length },
-    { id: "chat", name: "À quatre pattes", what: "Caresser Mimine dans cinq cachettes différentes de Haute-Cloche.", need: 5, gives: whole("costume-mimine"), all: (d) => d.purrs.length },
-    { id: "chope", name: "Pilier de comptoir", what: "Boire vingt-cinq chopes à La Chope Percée avec un même héros.", need: 25, gives: whole("roi-chope"), of: (s2) => s2.tally.pints ?? 0 },
-    { id: "cierges", name: "Marchand de lumière", what: "Allumer vingt cierges à la cathédrale avec un même héros.", need: 20, gives: whole("vitrail"), of: (s2) => s2.tally.candles ?? 0 },
+    { id: "intact", name: "Intouchable", what: "Abattre un grand boss sans être touché une seule fois, dans son antre ou à l’arbre en Normale ou plus.", need: 1, gives: whole2("drap-fantome"), of: (s2) => s2.tally.clean ?? 0 },
+    { id: "chasse", name: "Tableau de chasse", what: "Tuer cinq fois chaque créature du bestiaire, et une fois chaque grand boss.", need: BEAST_IDS.length + BOSS_IDS.length, gives: whole2("grand-veneur"), of: (s2) => BEAST_IDS.filter((b) => (s2.kills[b] ?? 0) >= 5).length + BOSS_IDS.filter((b) => (s2.kills[b] ?? 0) >= 1).length },
+    { id: "failles", name: "Au bout du trou", what: "Refermer une faille de palier 10 dans les temps.", need: 10, gives: whole2("arpenteur-failles"), of: (s2) => s2.rift - 1 },
+    { id: "sacre", name: "Le trésor de la couronne", what: "Réunir 120 apparences dans votre garde-robe.", need: 120, gives: whole2("sacre"), all: (d) => d.looks.length },
+    { id: "haras", name: "Grand haras", what: "Réunir douze montures dans vos écuries.", need: 12, gives: whole2("cavalier-nuages"), all: (d) => d.mounts.length },
+    { id: "chat", name: "À quatre pattes", what: "Caresser Mimine dans cinq cachettes différentes de Haute-Cloche.", need: 5, gives: whole2("costume-mimine"), all: (d) => d.purrs.length },
+    { id: "chope", name: "Pilier de comptoir", what: "Boire vingt-cinq chopes à La Chope Percée avec un même héros.", need: 25, gives: whole2("roi-chope"), of: (s2) => s2.tally.pints ?? 0 },
+    { id: "cierges", name: "Marchand de lumière", what: "Allumer vingt cierges à la cathédrale avec un même héros.", need: 20, gives: whole2("vitrail"), of: (s2) => s2.tally.candles ?? 0 },
     { id: "clous", name: "Tout est un clou", what: "Tuer deux cents ennemis, un marteau de guerre à la main, avec un même héros.", need: 200, gives: ["jambon"], of: (s2) => s2.tally.nails ?? 0 },
     { id: "moissons", name: "Toutes les moissons", what: "Réunir douze apparences de faux dans votre garde-robe.", need: 12, gives: ["constellation-verte"], all: (d) => d.looks.filter((l) => isArm(l) && !ARMS[l].secret && ARM_LOOKS[l].type === "scythe").length },
     { id: "fond-du-ciel", name: "Au fond, un ciel", what: "Refermer une faille de palier 20 dans les temps.", need: 20, gives: ["fend-les-astres"], of: (s2) => s2.rift - 1 },
     { id: "parade", name: "La grande parade", what: "Réunir trente montures dans vos écuries.", need: 30, gives: ["eventail-paon"], all: (d) => d.mounts.length },
     { id: "soupe", name: "À pleines mains", what: "Réunir vingt apparences de grandes épées, de haches et de marteaux dans votre garde-robe.", need: 20, gives: ["cuillere"], all: (d) => d.looks.filter((l) => isArm(l) && !ARMS[l].secret && ["greatsword", "axe", "hammer"].includes(ARM_LOOKS[l].type)).length },
-    { id: "recolte", name: "La dernière récolte", what: "Tuer cent Souches hurlantes avec un même héros.", need: 100, gives: whole("courge"), of: (s2) => s2.kills.husk ?? 0 },
-    { id: "neige", name: "Bataille de neige", what: "Tuer cent Gisants de givre avec un même héros.", need: 100, gives: whole("bonhomme"), of: (s2) => s2.kills.gisant ?? 0 },
+    { id: "recolte", name: "La dernière récolte", what: "Tuer cent Souches hurlantes avec un même héros.", need: 100, gives: whole2("courge"), of: (s2) => s2.kills.husk ?? 0 },
+    { id: "neige", name: "Bataille de neige", what: "Tuer cent Gisants de givre avec un même héros.", need: 100, gives: whole2("bonhomme"), of: (s2) => s2.kills.gisant ?? 0 },
     mastery("m-guerrier", "Le Rempart", "guerrier", "un Guerrier", "rempart"),
     mastery("m-demoniste", "Le contrat rempli", "demoniste", "un Démoniste", "archidemon"),
     mastery("m-necromancien", "La Mort prend congé", "necromancien", "un Nécromancien", "faucheur"),
@@ -35832,13 +35873,13 @@ void main(){
     for (const [x, y, v12] of [[-3.6, -5.6, 1], [-5.8, 0.4, 0], [5.6, -3.4, 0]]) set("bench", x, y, v12, 1.2, 2);
     set("etal", 8.4, -4.6, k % 5, 2);
     set("etal", -8, 6.6, (k + 3) % 5, 2);
-    const [chief, trade, mounts, healer] = B2.folk, H2 = doors[0] ?? { x: -5, y: -3, ang: 0 }, put = (id, x, y, ang, far = 4) => {
+    const [chief, trade2, mounts, healer] = B2.folk, H2 = doors[0] ?? { x: -5, y: -3, ang: 0 }, put = (id, x, y, ang, far = 4) => {
       const p2 = some(x, y, 0.45, far, 1.2) ?? some(x, y, 0.35, 9, 0) ?? [W3(4), V15(4)];
       L4.npcs.push({ id, x: p2[0], y: p2[1], ang });
       return p2;
     }, stand = (p2, x, y, dx, dy) => p2 ? [p2[0] - a.x + dx, p2[1] - a.y + dy] : [x, y];
     put(chief, H2.x + (H2.ang ? 1.8 : 0.7), H2.y + (H2.ang ? 0.7 : 1.8), 0.78);
-    put(trade, ...stand(market, 3, -5, 0, 1.9), TAU / 4, 2);
+    put(trade2, ...stand(market, 3, -5, 0, 1.9), TAU / 4, 2);
     put(healer, ...stand(side2, -5, 4, 1.9, 0), 0.2, 2);
     put(mounts, 10.4, 1.6, 2.6, 6);
     const T = some(H2.ang ? H2.x - 3.4 : H2.x + 1.4, H2.ang ? H2.y + 1.4 : H2.y - 3.4, 1.5, 4, 2.4);
@@ -37701,14 +37742,15 @@ void main(){
     const cls = CLASS_IDS[n % CLASS_IDS.length], all = SETS_IDS.filter((s2) => SETS[s2].cls === cls && !SETS[s2].secret), set = all[n * 5 % all.length], bare2 = n % 3 === 0;
     return { cls, sex: n % 2 ? "f" : "m", skin: n % 5, hair: n * 3 % 8, hairColor: n * 5 % 6, beard: n % 4, mark: 0, dye: n * 3 % DYES.length, wear: { helm: bare2 ? null : set, pads: set, armor: set, back: set } };
   }
-  function aura(id, plain2) {
-    if (!id) return plain2;
+  function aura(id, plain3) {
+    if (!id) return plain3;
     const e = lookEntry(id);
-    return e.theme !== "plain" ? THEMES[e.theme].color : e.rarity !== "normal" ? RARITY[e.rarity].glow : plain2;
+    return e.theme !== "plain" ? THEMES[e.theme].color : e.rarity !== "normal" ? RARITY[e.rarity].glow : plain3;
   }
   var mogPrice = (level3) => 15 + level3 * 6;
 
   // src/game/Hero.ts
+  var SAILS = /* @__PURE__ */ new Set(["dragon", "manticore"]);
   var ELEMENT_COLOR = { physical: "#fff2d8", fire: "#ff8a34", frost: "#8fdcff", storm: "#9cc4ff", soul: "#5fe8c0", acid: "#a8f03a" };
   var DASH = 0.2;
   var DASH_CD = 1;
@@ -37762,6 +37804,9 @@ void main(){
     pending = -1;
     echo = 0;
     stride = 0;
+    /** Wing beats since take-off, and the last one counted. */
+    flaps = 0;
+    beat0 = 0;
     dx = 1;
     dy = 0;
     bumped = /* @__PURE__ */ new Set();
@@ -38361,8 +38406,17 @@ void main(){
       this.stride += gait2;
       if (v12 > 1 && Math.floor(this.stride * 2) !== Math.floor((this.stride - gait2) * 2)) {
         if (!M4) g5.audio.play("step", 0.16);
-        else if (M4.step !== "none") g5.audio.play({ hoof: "hoof", hop: "slam", click: "bone", clang: "hit", flap: "ailes" }[M4.step], { hoof: 0.3, hop: 0.1, click: 0.14, clang: 0.14, flap: 0.4 }[M4.step]);
+        else if (M4.step !== "none" && M4.step !== "flap") g5.audio.play({ hoof: "hoof", hop: "slam", click: "bone", clang: "hit" }[M4.step], { hoof: 0.3, hop: 0.1, click: 0.14, clang: 0.14 }[M4.step]);
         g5.fx.burst(this.x, this.y, 0.05, M4 ? 4 : 2, [M4 ? M4.dust : "#6a645a"], { speed: 0.7, up: 0.9, size: 0.05, life: 0.4 });
+      }
+      if (M4?.step === "flap") {
+        const n = Math.floor(M4.far ? (g5.clock * 5.4 - 1.7) / TAU : this.stride * 0.62);
+        if (v12 < 5.2 && this.state !== "dash") this.flaps = 0;
+        else if (n !== this.beat0) {
+          const k = this.flaps++;
+          if (k % (M4.far ? k < 2 ? 1 : 2 : SAILS.has(M4.id) ? 5 : 4) === 0) g5.audio.play(M4.far || SAILS.has(M4.id) ? "voilure" : "ailes", (M4.far ? 0.62 : 0.36) * (k < 2 ? 1 : 0.55));
+        }
+        this.beat0 = n;
       }
       const q2 = this.t / this.dur;
       if (this.state === "attack") this.play(this.swing, q2);
@@ -44463,13 +44517,13 @@ void main(){
     return h("span", { class: `arch frame ${cls}` }, pic);
   };
   var coins = (n) => Math.round(n).toLocaleString("fr-FR");
-  function sure(label, ask, go, cls = "btn") {
+  function sure(label2, ask, go, cls = "btn") {
     let t = 0;
     const b = h("button", { class: cls, click: () => {
       if (t) {
         clearTimeout(t);
         t = 0;
-        b.textContent = label;
+        b.textContent = label2;
         b.classList.remove("hot");
         go();
       } else {
@@ -44477,11 +44531,11 @@ void main(){
         b.classList.add("hot");
         t = window.setTimeout(() => {
           t = 0;
-          b.textContent = label;
+          b.textContent = label2;
           b.classList.remove("hot");
         }, 3e3);
       }
-    } }, label);
+    } }, label2);
     return b;
   }
   var shut2 = () => {
@@ -44543,6 +44597,7 @@ void main(){
     robe: map(`....###..... ...#...#.... .......#.... ......#..... .....##..... ....####.... ...##..##... ..##....##.. .##......##. ############ ............ ............`),
     star: map(`.....##..... .....##..... ....####.... ############ .####++####. ..##++++##.. ...##++##... ...######... ..###..###.. ..##....##.. .##......##. ............`),
     book: map(`............ .####..####. ######.##### #....##....# #.##.##.##.# #....##....# #.##.##.##.# #....##....# #.##.##.##.# ############ .####..####. ............`),
+    codex: map(`............ .##########. .#........#. .#..####..#. .#.#....#.#. .#.#.##.#.#. .#.#.##.#.#. .#.#....#.#. .#..####..#. .#........#. .##########. ..#########.`),
     horns: map(`#..........# ##........## .##.####.##. ..########.. .##########. .##..##..##. .##..##..##. .##########. ..###..###.. ...######... ...#.##.#... ............`),
     chart: map(`............ .##......##. .####..####. .#..####..#. .#...##...#. .#...##.#.#. .#.#.##..##. .#..###.#.#. .#...##...#. .####..####. .##......##. ............`),
     gear: map(`.....##..... ..#.####.#.. .##########. ..###..###.. .###....###. ###......### ###......### .###....###. ..###..###.. .##########. ..#.####.#.. .....##.....`),
@@ -44907,6 +44962,910 @@ void main(){
     }
   };
 
+  // src/ui/Easel.ts
+  var known2 = /* @__PURE__ */ new Set();
+  var Easel = class _Easel {
+    constructor(root2) {
+      this.root = root2;
+    }
+    root;
+    boxes = /* @__PURE__ */ new Map();
+    jobs = [];
+    busy = false;
+    idle = 0;
+    /** The canvas of one place on the page. The same one comes back each time, and keeps its last picture until the next is ready. */
+    pic(place2, key, size, make) {
+      let b = this.boxes.get(place2);
+      if (!b) {
+        b = { box: h("canvas", { width: size, height: size }), key: "" };
+        this.boxes.set(place2, b);
+      }
+      if (b.key === key) return b.box;
+      b.key = key;
+      const { box } = b;
+      this.jobs = this.jobs.filter((j) => j.box !== box);
+      if (known2.has(key)) _Easel.lay(box, make());
+      else {
+        this.jobs.push({ key, make, box });
+        this.work();
+      }
+      return box;
+    }
+    /** How many are still to come. */
+    get left() {
+      return this.jobs.length;
+    }
+    static lay(box, c3) {
+      if (box.width !== c3.width || box.height !== c3.height) {
+        box.width = c3.width;
+        box.height = c3.height;
+      }
+      const g5 = box.getContext("2d");
+      g5.clearRect(0, 0, box.width, box.height);
+      g5.drawImage(c3, 0, 0);
+    }
+    work() {
+      if (this.busy) return;
+      this.busy = true;
+      this.idle = 0;
+      window.setTimeout(this.step, 16);
+    }
+    step = () => {
+      if (!this.root.isConnected) {
+        if (this.idle++ < 20) window.setTimeout(this.step, 30);
+        else {
+          this.busy = false;
+          this.jobs = [];
+          this.boxes.clear();
+        }
+        return;
+      }
+      const end = performance.now() + 7, H2 = innerHeight, seen = [], rest2 = [];
+      for (const j of this.jobs) {
+        const r = j.box.isConnected ? j.box.getBoundingClientRect() : null;
+        (r && r.width && r.bottom > 0 && r.top < H2 ? seen : rest2).push(j);
+      }
+      this.jobs = [...seen, ...rest2];
+      do {
+        const j = this.jobs.shift();
+        if (!j) break;
+        known2.add(j.key);
+        _Easel.lay(j.box, j.make());
+      } while (performance.now() < end);
+      if (this.jobs.length) window.setTimeout(this.step, 10);
+      else this.busy = false;
+    };
+  };
+
+  // src/ui/Nave.ts
+  function nave2(A4, cls, label2, foot = 0.13) {
+    const under = h("div", { class: "foot" }), dais2 = h("section", { class: "dais", "aria-label": label2 }, under), left = h("section", { class: "aisle west" }), right = h("section", { class: "aisle east" });
+    A4.scene.fit(dais2, foot);
+    A4.scene.handle(dais2);
+    return { el: h("div", { class: `nave ${cls}` }, dais2, h("div", { class: "aisles" }, left, right)), dais: dais2, left, right, foot: under };
+  }
+
+  // src/ui/Stable.ts
+  var comma = (n) => String(n).replace(".", ",");
+  var CHARGE = { trample: "Charge qui piétine", leap: "Bond qui assomme", toll: "Volée de cloche", quake: "Coup de poing sismique", bite: "Charge qui mord", glide: "Vol plané" };
+  var facts = (M4) => [`${comma(M4.speed)} fois votre allure`, CHARGE[M4.charge], ...M4.wade ? ["Traverse l’eau et la lave"] : M4.charge === "leap" || M4.charge === "glide" ? ["Franchit les falaises"] : [], ...M4.guard ? [`Encaisse ${Math.round(M4.guard * 100)} % des coups`, "Ne vous désarçonne jamais"] : [], ...M4.blaze ? ["Met le feu au sol"] : [], ...M4.mend ? [`Rend ${Math.round(M4.mend * 100)} % de vie par charge`] : [], ...M4.web ? ["Ralentit les ennemis autour"] : [], ...M4.storm || M4.mist && M4.wide ? ["La foudre tombe au bout de la charge"] : [], ...M4.aura ? ["Porte sa propre aura"] : [], ...M4.magnet ? ["Attire l’or"] : [], ...M4.lamp ? ["Éclaire plus loin"] : []];
+  function mountSource(app, m5) {
+    const F = MOUNTS[m5].from, g5 = app.game, fit2 = worthy(m5, app.store.data), many2 = stepsOf(m5).length > 0;
+    if ("secret" in F) return F.secret;
+    if ("deed" in F) return "Personne ne la vend, personne ne la donne. Elle viendra d’elle-même, le jour où ce sera fait.";
+    if ("level" in F) return F.level > 1 ? `Elle rejoint ceux qui atteignent le niveau ${F.level}. Vous êtes au niveau ${g5.hero.level}.` : "Elle vous attend depuis le premier jour.";
+    if ("shop" in F) return `${many2 && !fit2 ? "Ensuite, en vente" : "En vente"} chez ${midName(NPCS[F.shop].name)}, ${NPCS[F.shop].job.toLowerCase()} à ${townOf(F.shop)}, pour ${coins(F.price)} or.`;
+    const q2 = questById(F.quest), s2 = g5.quest(q2.id), who = NPCS[q2.giver], at3 = townOf(q2.giver);
+    return s2?.state === "ready" ? `Quête « ${q2.name} » accomplie : ${who.name} vous attend à ${at3}.` : s2 ? `Au bout de la quête « ${q2.name} », en cours : ${s2.n} sur ${g5.goalCount(q2)}.` : !fit2 ? `Ensuite, ${who.name}, à ${at3}, vous parlera d’elle. Pas avant.` : `Au bout de la quête « ${q2.name} », que donne ${who.name}, à ${at3}${g5.due(q2) ? "." : ", un peu plus tard dans votre histoire."}`;
+  }
+  function mountSteps(app, m5) {
+    const D2 = app.store.data, S4 = stepsOf(m5);
+    if (!S4.length) return null;
+    return h("ul", { class: "deeds" }, ...S4.map((s2) => {
+      const n = reached(s2, D2), done = n >= s2.need;
+      return h("li", { class: done ? "done" : "" }, h("span", {}, s2.what), s2.need > 1 && !done ? h("b", {}, `${coins(n)} sur ${coins(s2.need)}`) : done ? h("b", {}, "Fait") : null, h("i", { style: `--v:${Math.round(n / s2.need * 100)}%` }));
+    }));
+  }
+  var Stable = class {
+    constructor(app, seller) {
+      this.app = app;
+      this.seller = seller;
+      const sold = MOUNT_IDS.filter((m5) => seller && saleOf(m5)?.shop === seller);
+      this.pick = sold.find((m5) => !app.store.owns(m5)) ?? sold[0] ?? steedOf(app.game.hero.save);
+      this.N = nave2(app, "corral", "Votre héros en selle. Glissez pour le tourner.", 0.16);
+      this.el = this.N.el;
+      this.N.left.classList.add("ring");
+      this.N.right.classList.add("stalls");
+      this.easel = new Easel(this.el);
+      app.scene.drift = 0.14;
+      app.scene.face(0.12);
+      this.draw();
+    }
+    app;
+    seller;
+    el;
+    N;
+    pick;
+    msg = "";
+    up = null;
+    easel;
+    get save() {
+      return this.app.game.hero.save;
+    }
+    has(m5) {
+      return this.app.store.owns(m5);
+    }
+    hidden(m5) {
+      return !SHOWN.includes(m5) && !this.has(m5);
+    }
+    /** Up on whichever is picked. */
+    view() {
+      if (this.up === this.pick) return;
+      this.up = this.pick;
+      const C2 = this.app.scene, S4 = this.save, gear = { ...armed(S4), mount: this.pick };
+      C2.show(dressed(S4), gear);
+      C2.frameFor(gear);
+      if (MOUNTS[this.pick].far) C2.face(0.72);
+      C2.shade = this.hidden(this.pick);
+      C2.play("trot", 1, 0.7);
+    }
+    icon(m5) {
+      const dye = this.save.look.dye, c3 = this.easel.pic(m5, `m:${m5}:${dye}`, 144, () => this.app.assets.mountIcon(m5, dye));
+      c3.classList.toggle("shade", this.hidden(m5));
+      return h("span", { class: "pic" }, c3);
+    }
+    tile(m5) {
+      const M4 = MOUNTS[m5], F = saleOf(m5), K3 = this.has(m5), dark2 = this.hidden(m5), on = steedOf(this.save) === m5, D2 = this.app.store.data, G10 = gradeOf(m5), w2 = way(m5, D2), tag = on ? "En selle" : K3 ? "" : dark2 ? "Secret" : w2 < 1 ? `${Math.floor(w2 * 100)} %` : F ? `${coins(F.price)} or` : "level" in M4.from ? `Niveau ${M4.from.level}` : "Quête";
+      return h("button", { class: `beast ${G10}${K3 ? "" : " away"}${this.pick === m5 ? " on" : ""}${on ? " rides" : ""}`, style: `--g:${GRADES[G10].color}`, "aria-pressed": this.pick === m5, click: () => {
+        this.pick = m5;
+        this.msg = "";
+        this.app.audio.play("equip", 0.4);
+        this.draw();
+      } }, this.icon(m5), h("b", {}, dark2 ? "???" : M4.name), h("i", {}, tag));
+    }
+    card() {
+      const m5 = this.pick, M4 = MOUNTS[m5], g5 = this.app.game, S4 = this.save, K3 = this.has(m5), dark2 = this.hidden(m5), F = saleOf(m5), G10 = GRADES[gradeOf(m5)], fit2 = worthy(m5, this.app.store.data), on = steedOf(S4) === m5, near3 = !!F && g5.within(F.shop), hunted = S4.hunt === m5, say = (e, ok) => {
+        this.msg = e ?? ok;
+        this.draw();
+      };
+      const word = this.msg || (near3 && F && !K3 && fit2 && S4.gold < F.price ? `Il vous manque ${coins(F.price - S4.gold)} or.` : "");
+      return [
+        h("h2", {}, dark2 ? "Quelqu’un" : M4.name),
+        dark2 ? null : h("p", { class: "grade", style: `--g:${G10.color}` }, G10.name),
+        dark2 ? h("p", {}, mountSource(this.app, m5)) : h("p", { class: "lore" }, M4.blurb),
+        dark2 ? null : h("ul", { class: "facts" }, ...facts(M4).map((t) => h("li", {}, t))),
+        K3 || dark2 ? null : mountSteps(this.app, m5),
+        K3 || dark2 ? null : h("p", { class: "hint" }, mountSource(this.app, m5)),
+        h(
+          "div",
+          { class: "row" },
+          K3 ? h("button", { class: "btn gold", disabled: on, click: () => {
+            g5.saddle(m5);
+            say(null, "Elle viendra au prochain sifflet, touche V.");
+          } }, on ? "Déjà en selle" : "Choisir cette monture") : near3 && F ? h("button", { class: "btn gold", disabled: !fit2 || S4.gold < F.price, click: () => say(g5.adopt(m5), "Elle est à vous. Et réciproquement.") }, `Acheter pour ${coins(F.price)} or`) : null,
+          !K3 && !dark2 && stepsOf(m5).length && !fit2 ? h("button", { class: "btn", "aria-pressed": hunted, click: () => {
+            g5.track(hunted ? null : m5);
+            say(null, hunted ? "" : "Sa piste reste affichée à droite de l’écran.");
+          } }, hunted ? "Ne plus suivre sa piste" : "Suivre sa piste") : null,
+          S4.steed && S4.equip.bridle?.mount && S4.equip.bridle.mount !== S4.steed ? h("button", { class: "btn", click: () => {
+            g5.saddle(null);
+            say(null, "Vous montez de nouveau selon votre bride.");
+          } }, "Suivre ma bride") : null
+        ),
+        h("p", { class: this.msg.startsWith("Pas") || !this.msg && word ? "warn" : "known", role: "status" }, word)
+      ];
+    }
+    draw() {
+      const { left, right } = this.N, top = right.scrollTop, own = this.app.store.mounts.length, N5 = this.seller && NPCS[this.seller], sold = MOUNT_IDS.filter((m5) => this.seller && saleOf(m5)?.shop === this.seller), rest2 = MOUNT_IDS.filter((m5) => !sold.includes(m5)), away = rest2.filter((m5) => !this.has(m5)), D2 = this.app.store.data;
+      const group = (t, sub2, l, c3 = "") => l.length ? [h("h3", c3 ? { style: `color:${c3}` } : {}, t, sub2 ? h("small", {}, sub2) : null), h("div", { class: "stall" }, ...l.map((m5) => this.tile(m5)))] : [];
+      const about = { legendaire: "De très longs exploits, et rien d’autre", epique: "Un exploit, puis quelqu’un vous parlera d’elles", rare: "Le marchand attend de voir ce que vous valez", commune: "Contre de l’or" };
+      left.replaceChildren(...this.card().filter((x) => x !== null));
+      right.replaceChildren(h("p", { class: "purse" }, h("span", {}, `${own} monture${own > 1 ? "s" : ""} sur ${MOUNT_IDS.length}`)), ...N5 ? group(`Chez ${N5.name}`, N5.job, sold) : [], ...group("Les vôtres", "", rest2.filter((m5) => this.has(m5))), ...["legendaire", "epique", "rare", "commune"].flatMap((k) => group(GRADES[k].many, about[k], away.filter((m5) => gradeOf(m5) === k && !this.hidden(m5)).sort((a, b) => way(b, D2) - way(a, D2)), GRADES[k].color)), ...group("À découvrir", "", away.filter((m5) => this.hidden(m5))));
+      right.scrollTop = top;
+      this.view();
+    }
+  };
+
+  // src/ui/Wardrobe.ts
+  var cap = (s2) => s2.charAt(0).toUpperCase() + s2.slice(1);
+  var KEEP = 6;
+  var slotName = (k) => SLOT_NAME[k === "arm" ? "weapon" : k];
+  var dungeon2 = (z) => ZONES[z].name;
+  var chance = (p2) => p2 >= 0.5 ? "1 chance sur 2" : `1 chance sur ${Math.round(1 / p2)}`;
+  var tint = (id) => {
+    const e = lookEntry(id);
+    return e.secret ? SECRET.text : RARITY[e.rarity].text;
+  };
+  var featOf = (id) => FEATS.find((f) => f.gives.includes(id));
+  var Wardrobe = class {
+    constructor(app, first) {
+      this.app = app;
+      const S4 = app.game.hero.save;
+      this.draft = { ...S4.mog };
+      this.dye = S4.look.dye;
+      this.plume = { ...S4.wings };
+      if (first) this.tab = first;
+      this.N = nave2(app, "wardrobe", "Votre héros. Glissez pour le tourner.", 0.31);
+      this.el = this.N.el;
+      this.N.foot.classList.add("stand");
+      this.easel = new Easel(this.el);
+      app.scene.drift = 0;
+      app.scene.face(0.32);
+      this.draw();
+    }
+    app;
+    el;
+    N;
+    tab = "pieces";
+    slot = "helm";
+    /** Family of weapons on the page. */
+    kin = null;
+    draft;
+    dye;
+    /** Something tried on without owning it. */
+    peek = [];
+    info = null;
+    set = null;
+    all = true;
+    msg = "";
+    /** Wings in the mirror: those worn, or tried on before their time. */
+    plume;
+    easel;
+    was = "";
+    view = null;
+    get save() {
+      return this.app.game.hero.save;
+    }
+    // ---- mirror ------------------------------------------------------------------------------------
+    look() {
+      const S4 = this.save, mog = { ...this.draft };
+      for (const id of this.peek) mog[mogSlotOf(id)] = id;
+      const l = dressed(S4, mog, this.dye), g5 = armed(S4, false, mog, true);
+      if (this.peek.some(isShield)) g5.shield = this.peek.find(isShield);
+      g5.wings = this.tab === "wings" ? wingsOf(S4, this.plume, WING_FULL) : wingsOf(S4);
+      return { l, g: g5 };
+    }
+    /** The hero on the dais wears what is chosen, and swings a weapon just picked. */
+    mirror() {
+      const C2 = this.app.scene, { l, g: g5 } = this.look(), key = `${lookKey(l)}|${g5.weapon}|${g5.shield}|${g5.wings?.form}${g5.wings?.level}`;
+      if (this.was !== key) {
+        const old = this.was;
+        this.was = key;
+        C2.show(l, g5);
+        const w2 = kindOf(g5.weapon);
+        if (old && w2 && old.split("|")[1] !== g5.weapon) {
+          const st2 = WEAPONS[w2].style;
+          C2.play(st2 === "slash" ? "slash" : st2 === "chop" ? "chop" : "cast", 0.7);
+        }
+      }
+      C2.frameFor(g5, this.tab === "wings");
+      if (this.view !== this.tab) {
+        if (this.tab === "wings") C2.face(Math.PI * 0.94);
+        else if (this.view === "wings") C2.face(0.32);
+        this.view = this.tab;
+      }
+    }
+    // ---- pieces ------------------------------------------------------------------------------------
+    /** Same worth together, treasures last. */
+    order = (a, b) => {
+      const w2 = (i) => {
+        const e = lookEntry(i);
+        return RARITIES.indexOf(e.rarity) * 100 + (e.secret ? 500 : 0) + (e.boss ? 50 : 0) + e.min;
+      };
+      return w2(a) - w2(b);
+    };
+    looks(k) {
+      return ALL_LOOKS.filter((i) => mogSlotOf(i) === k && suits(this.save, i)).sort(this.order);
+    }
+    pick(id) {
+      const K3 = this.app.store.knows(id);
+      this.info = id;
+      this.msg = "";
+      if (K3) {
+        this.draft[mogSlotOf(id)] = id;
+        this.peek = [];
+      } else this.peek = [id];
+      this.app.audio.play("equip", 0.4);
+      this.draw();
+    }
+    /** A picture that takes its place when it is painted, and keeps it while the page around it changes. */
+    art(where, id) {
+      return this.easel.pic(`${where}:${id}`, `${id}:${this.dye}`, 112, () => lookPic(this.app.assets, id, this.dye));
+    }
+    /** Somebody wearing a whole outfit. */
+    face(where, s2, cls = this.save.look.cls) {
+      const l = { ...dressed(this.save, Object.fromEntries(PIECES.map((p2) => [p2, pieceLook(s2, p2)])), this.dye), cls };
+      return this.easel.pic(where, lookKey(l), 128, () => this.app.assets.portrait(l));
+    }
+    tile(id) {
+      const e = lookEntry(id), K3 = this.app.store.knows(id), on = this.draft[mogSlotOf(id)] === id;
+      return h("button", { class: `cell r-${e.rarity}${e.secret ? " secret" : ""}${K3 ? "" : " unknown"}${on ? " on" : ""}${this.info === id ? " seen" : ""}`, "aria-label": `${e.name}${K3 ? "" : ", pas encore trouvée"}`, title: e.name, "aria-pressed": on, click: () => this.pick(id) }, this.art("grid", id));
+    }
+    rail() {
+      const S4 = this.save;
+      return h("nav", { class: "rail", "aria-label": "Emplacements" }, ...mogSlots(S4).map((k) => {
+        const m5 = this.draft[k], id = m5 && m5 !== "none" ? m5 : worn(S4, k), blank2 = slotGlyph(k === "arm" ? "weapon" : k);
+        return h("button", { class: `rail-row${this.slot === k && this.tab === "pieces" ? " on" : ""}${m5 ? " changed" : ""}`, "aria-pressed": this.slot === k && this.tab === "pieces", click: () => {
+          this.slot = k;
+          this.tab = "pieces";
+          this.peek = [];
+          this.info = null;
+          this.msg = "";
+          this.draw();
+        } }, h("span", { class: "cell" }, m5 === "none" || !id ? blank2 : this.art(k, id)), h("span", {}, h("b", {}, slotName(k)), h("i", {}, m5 === "none" ? "Masqué" : m5 ? lookEntry(m5).name : id ? "Équipement porté" : "Vide")));
+      }));
+    }
+    /** Where to find an appearance. */
+    source(id) {
+      const e = lookEntry(id), D2 = this.app.store.data, f = featOf(id), out = [];
+      if (f) {
+        const n = progress(f, D2);
+        out.push(h("p", { class: "hint" }, h("b", {}, `Défi « ${f.name} » : `), f.what), h("div", { class: "gauge" }, h("i", { style: `width:${n / f.need * 100}%` })), h("p", { class: "dim" }, `${n} sur ${f.need}`));
+      } else if (e.boss) out.push(h("p", { class: "hint" }, h("b", {}, "Butin rarissime : "), `${BOSSES[e.boss].name}, dans son antre, au fond d’une faille ou à l’Arbre aux Épreuves.`));
+      else if (e.zone) out.push(h("p", { class: "hint" }, h("b", {}, "Trouvaille rarissime : "), `${dungeon2(e.zone)}, dans les coffres, sur les champions ou sur le maître des lieux.`));
+      else {
+        const z = HAUNTS[e.theme].filter((q2) => q2 !== "faille").map((q2) => ZONES[q2].name);
+        out.push(h("p", { class: "hint" }, h("b", {}, "Butin : "), `à partir du niveau ${e.min}${z.length ? `, plus souvent ici : ${z.join(", ")}` : ", partout"}.`));
+      }
+      return out;
+    }
+    card() {
+      const id = this.info;
+      if (!id) return h("p", { class: "dim" }, "Touchez une apparence pour l’essayer. Celles qui restent dans l’ombre peuvent être essayées, pas encore portées.");
+      const e = lookEntry(id), K3 = this.app.store.knows(id), p2 = parsePiece(id);
+      return h("div", { class: "look-card", style: `--r:${tint(id)}` }, h("h3", {}, e.name), h("p", {}, `${e.secret ? "Apparence secrète" : RARITY[e.rarity].label}${p2 ? `, ${SETS[p2.set].name}` : isArm(id) ? `, ${WEAPONS[ARM_LOOKS[id].type].name}` : ", bouclier"}`), h("p", { class: "lore" }, e.lore), isArm(id) ? h("p", { class: "charm" }, `Effet : ${charmText(id)}.`) : null, ...K3 ? [h("p", { class: "known" }, "Dans votre garde-robe.")] : this.source(id));
+    }
+    pieces() {
+      const k = this.slot, kin = this.kin ?? kindOf(this.draft.arm ?? worn(this.save, "arm")) ?? "sword", whole3 = this.looks(k), l = k === "arm" ? whole3.filter((i) => kindOf(i) === kin) : whole3, n = l.filter((i) => this.app.store.knows(i)).length, S4 = this.save, it = S4.equip[k === "arm" ? "weapon" : k], set = (m5) => {
+        if (m5) this.draft[k] = m5;
+        else delete this.draft[k];
+        this.peek = [];
+        this.info = null;
+        this.msg = "";
+        this.draw();
+      };
+      return h(
+        "section",
+        { class: "closet" },
+        h("div", { class: "head" }, h("h3", {}, `${k === "arm" ? cap(WEAPONS[kin].name) : slotName(k)}, ${n} sur ${l.length}`), h("label", { class: "tick" }, h("input", { type: "checkbox", checked: !this.all, change: (e) => {
+          this.all = !e.target.checked;
+          this.draw();
+        } }), "Trouvées seulement")),
+        h("div", { class: "row" }, h("button", { class: `mini${this.draft[k] ? "" : " on"}`, "aria-pressed": !this.draft[k], click: () => set(void 0) }, it ? itemPic(this.app.assets, it, this.dye) : null, "Équipement porté"), k === "arm" ? null : h("button", { class: `mini${this.draft[k] === "none" ? " on" : ""}`, "aria-pressed": this.draft[k] === "none", click: () => set("none") }, "Masquer")),
+        ...k === "arm" ? [h("div", { class: "row kins", role: "group", "aria-label": "Familles d’armes" }, ...WEAPON_IDS.map((w2) => h("button", { class: `mini${w2 === kin ? " on" : ""}`, "aria-pressed": w2 === kin, click: () => {
+          this.kin = w2;
+          this.info = null;
+          this.draw();
+        } }, cap(WEAPONS[w2].name)))), h("p", { class: "dim" }, it?.weapon && this.draft.arm && kindOf(this.draft.arm) !== it.weapon ? `Votre ${WEAPONS[it.weapon].name} se tient et se manie comme une arme de la famille « ${WEAPONS[kindOf(this.draft.arm)].name} ». Ses coups et ses statistiques ne changent pas.` : "N’importe quelle arme peut prendre l’apparence et les gestes d’une autre. Ses coups et ses statistiques ne changent pas.")] : [],
+        h("div", { class: "grid" }, ...l.filter((i) => this.all || this.app.store.knows(i)).map((i) => this.tile(i))),
+        this.card()
+      );
+    }
+    // ---- whole outfits -----------------------------------------------------------------------------
+    dress(s2) {
+      const ids = PIECES.map((p2) => pieceLook(s2, p2)), K3 = ids.filter((i) => this.app.store.knows(i));
+      this.set = s2;
+      this.info = null;
+      this.msg = "";
+      for (const i of K3) this.draft[mogSlotOf(i)] = i;
+      this.peek = K3.length === 4 ? [] : ids;
+      this.app.audio.play("equip", 0.4);
+      this.draw();
+    }
+    suitsTab() {
+      const l = SETS_IDS.filter((s3) => suits(this.save, pieceLook(s3, "armor"))).sort((a, b) => this.order(pieceLook(a, "armor"), pieceLook(b, "armor"))), s2 = this.set, d = s2 && SETS[s2];
+      return h("section", { class: "closet" }, h("div", { class: "figures" }, ...l.map((x) => {
+        const n = PIECES.filter((p2) => this.app.store.knows(pieceLook(x, p2))).length, id = pieceLook(x, "armor"), c3 = this.face(`fig:${x}`, x);
+        return h("button", { class: `figure${n ? "" : " unknown"}${s2 === x ? " on" : ""}${SETS[x].secret ? " secret" : ""}`, "aria-pressed": s2 === x, click: () => this.dress(x) }, c3, h("b", { style: `color:${tint(id)}` }, SETS[x].name), h("i", {}, `${n} sur 4`));
+      })), s2 && d ? h("div", { class: "look-card", style: `--r:${tint(pieceLook(s2, "armor"))}` }, h("h3", {}, d.name), h("p", { class: "lore" }, d.lore), h("ul", { class: "parts" }, ...PIECES.map((p2, i) => {
+        const id = pieceLook(s2, p2), K3 = this.app.store.knows(id);
+        return h("li", { class: K3 ? "known" : "dim" }, `${SLOT_NAME[p2]} : ${d.parts[i]}${K3 ? "" : ", à trouver"}`);
+      })), ...PIECES.every((p2) => this.app.store.knows(pieceLook(s2, p2))) ? [] : this.source(pieceLook(s2, "armor"))) : h("p", { class: "dim" }, "Touchez une tenue pour l’enfiler d’un coup. Les pièces qui vous manquent sont seulement essayées."));
+    }
+    // ---- wings -------------------------------------------------------------------------------------
+    /** Take these wings if they have come out, otherwise only show them in the mirror. */
+    grow(o) {
+      const S4 = this.save, top = wingRight(S4), need = o.age === void 0 ? WING_FROM : WING_FROM + o.age * 10;
+      this.plume = o;
+      this.msg = "";
+      if (top >= need || top && o.off) this.app.game.plume(o);
+      else this.app.audio.play("equip", 0.4);
+      this.draw();
+    }
+    wings() {
+      const S4 = this.save, o = this.plume, top = wingRight(S4), form = o.form ?? WING_OF[S4.look.cls], own = WING_OF[S4.look.cls], L4 = S4.level, l = dressed(S4, this.draft, this.dye), need = o.age === void 0 ? WING_FROM : WING_FROM + o.age * 10, show = o.age === void 0 ? Math.max(WING_FROM, L4) : need, without = (k) => {
+        const c3 = { ...o };
+        delete c3[k];
+        return c3;
+      };
+      return h(
+        "section",
+        { class: "closet" },
+        h("h3", {}, "Ailes"),
+        h("p", { class: "dim" }, top >= WING_FULL ? "Toutes les formes et toutes les tailles vous sont ouvertes." : top ? `Elles grandissent à chaque niveau et changent tous les dix niveaux, jusqu’au ${WING_FULL}. Vous êtes au niveau ${L4}.` : `Elles s’ouvriront au niveau ${WING_FROM} et grandiront jusqu’au ${WING_FULL}. Vous êtes au niveau ${L4} : essayez-les en attendant.`),
+        h("div", { class: "gauge" }, h("i", { style: `width:${Math.min(100, top >= WING_FULL ? 100 : L4 < WING_FROM ? L4 / WING_FROM * 100 : (L4 - WING_FROM) / (WING_FULL - WING_FROM) * 100)}%` })),
+        h("div", { class: "figures" }, ...WING_FORMS.map((f) => h("button", { class: `figure${form === f && !o.off ? " on" : ""}`, "aria-pressed": form === f && !o.off, click: () => {
+          const c3 = without("off");
+          c3.form = f;
+          this.grow(c3);
+        } }, this.easel.pic(`wing:${f}`, `${f}:${show}:${lookKey(l)}`, 176, () => this.app.assets.shoot(this.app.assets.hero(l, { weapon: null, shield: null, mount: null, wings: { form: f, level: show } }), { w: 88, h: 88, angle: Math.PI * 1.22, height: 2.5 + (show - WING_FROM) * 0.02, at: 1.2 })), h("b", { style: `color:${WINGS[f].color}` }, WINGS[f].name), h("i", {}, f === own ? "De votre vocation" : "Au choix")))),
+        h("h3", {}, "Taille"),
+        h("div", { class: "row" }, h("button", { class: `mini${o.age === void 0 && !o.off ? " on" : ""}`, "aria-pressed": o.age === void 0 && !o.off, click: () => {
+          const c3 = without("age");
+          delete c3.off;
+          this.grow(c3);
+        } }, "Au fil des niveaux"), ...WING_AGES.map((a, i) => h("button", { class: `mini${o.age === i && !o.off ? " on" : ""}${top >= WING_FROM + i * 10 ? "" : " later"}`, "aria-pressed": o.age === i && !o.off, click: () => {
+          const c3 = without("off");
+          c3.age = i;
+          this.grow(c3);
+        } }, `${cap(a)}, ${WING_FROM + i * 10}`)), h("button", { class: `mini${o.off ? " on" : ""}`, "aria-pressed": !!o.off, click: () => this.grow(need > top ? { ...S4.wings, off: true } : { ...o, off: true }) }, "Masquer")),
+        h("div", { class: "look-card", style: `--r:${WINGS[form].color}` }, h("h3", {}, WINGS[form].name), h("p", { class: "lore" }, WINGS[form].blurb), h("p", { class: top >= need ? "known" : "hint" }, o.off ? "Repliées et invisibles." : top >= need ? "Portées. Changer d’ailes est gratuit, en ville comme ailleurs." : `Simple essayage : il faut le niveau ${need}.`))
+      );
+    }
+    // ---- feats and treasures -----------------------------------------------------------------------
+    reward(ids, done) {
+      const id = ids.find((i) => i.endsWith("/armor")) ?? ids[0], p2 = parsePiece(id), c3 = p2 ? this.face(`deed:${ids[0]}`, p2.set, SETS[p2.set].cls ?? void 0) : this.art("deed", id);
+      return h("span", { class: `cell ${lookEntry(id).secret ? "secret" : "r-mythic"}${done ? "" : " unknown"}` }, c3);
+    }
+    show(ids) {
+      const fit2 = ids.filter((i) => suits(this.save, i));
+      this.peek = fit2;
+      this.msg = fit2.length ? "" : "Cette apparence est taillée pour une autre vocation.";
+      this.draw();
+    }
+    secrets() {
+      const D2 = this.app.store.data, K3 = (l) => l.every((i) => this.app.store.knows(i)), row = (ids, name, gives, body3, done) => h("button", { class: `deed${done ? " done" : ""}`, click: () => this.show(ids) }, this.reward(ids, done || K3(ids)), h("span", {}, h("b", {}, name), h("i", {}, gives), ...body3));
+      const feat = (f) => {
+        const n = progress(f, D2), p2 = parsePiece(f.gives[0]), done = !!D2.feats[f.id];
+        return row(f.gives, f.name, `${p2 ? `Tenue entière « ${SETS[p2.set].name} »` : lookEntry(f.gives[0]).name}`, [h("span", {}, f.what), done ? h("span", { class: "known" }, "Accompli.") : h("span", { class: "tally" }, h("span", { class: "gauge" }, h("i", { style: `width:${n / f.need * 100}%` })), `${n} sur ${f.need}`)], done);
+      };
+      const luck = (k) => D2.luck[k] ?? 0, tries = (n) => n ? ` ${n} essai${n > 1 ? "s" : ""} manqué${n > 1 ? "s" : ""} : vos chances sont multipliées par ${boost(n).toFixed(2).replace(/\.?0+$/, "").replace(".", ",")}.` : "";
+      const boss2 = (b) => {
+        const H2 = HOARDS[b], ids = PIECES.map((p2) => pieceLook(H2.set, p2)), q2 = luck(`tenue:${b}`), done = K3(ids), w2 = luck(`arme:${b}`), all = K3(H2.arms);
+        return [
+          row(ids, SETS[H2.set].name, `Tenue entière sur ${BOSSES[b].name}`, [done ? h("span", { class: "known" }, "Trouvée.") : h("span", {}, `${chance(Math.min(0.5, RARE.lair * boost(q2)))} dans son antre, ${chance(Math.min(0.5, RARE.tree[4] * boost(q2)))} à l’arbre en Abîme.${tries(q2)}`)], done),
+          row(H2.arms, H2.arms.map((a) => lookEntry(a).name).join(" et "), `${H2.arms.length > 1 ? "Objets mythiques" : "Objet mythique"} sur ${BOSSES[b].name}`, [all ? h("span", { class: "known" }, H2.arms.length > 1 ? "Trouvés." : "Trouvé.") : h("span", {}, `Aux mêmes chances que sa tenue, tirées à part.${tries(w2)}`)], all)
+        ];
+      };
+      const relics = Object.entries(RELICS).map(([z, id]) => {
+        const n = luck(`lieu:${z}`), done = K3([id]);
+        return row([id], lookEntry(id).name, dungeon2(z), [done ? h("span", { class: "known" }, "Trouvé.") : h("span", {}, `Par coffre, ${chance(Math.min(0.5, RARE.chest * boost(n)))} ; par champion, ${chance(Math.min(0.5, RARE.champion * boost(n)))} ; sur le maître des lieux, ${chance(Math.min(0.5, RARE.boss * boost(n)))}.${tries(n)}`)], done);
+      });
+      return h("section", { class: "closet deeds" }, h("h3", {}, `Défis, ${FEATS.filter((f) => D2.feats[f.id]).length} sur ${FEATS.length}`), ...FEATS.map(feat), h("h3", {}, "Trésors des boss"), h("p", { class: "dim" }, "Chaque essai manqué augmente vos chances au suivant."), ...BOSS_IDS.flatMap(boss2), h("h3", {}, "Curiosités des donjons"), ...relics);
+    }
+    // ---- frame -------------------------------------------------------------------------------------
+    apply() {
+      const g5 = this.app.game, e = g5.restyle(this.draft, this.dye);
+      this.msg = e ?? "C’est fait. Vous voilà quelqu’un d’autre.";
+      this.draw();
+    }
+    outfits() {
+      const S4 = this.save, name = h("input", { type: "text", maxlength: 18, placeholder: "Nom de la tenue", "aria-label": "Nom de la tenue", spellcheck: "false", autocomplete: "off" });
+      return h(
+        "div",
+        { class: "kept" },
+        ...S4.outfits.map((o, i) => h("span", { class: "keep" }, h("button", { class: "mini", click: () => {
+          this.draft = { ...o.mog };
+          this.dye = o.dye;
+          this.peek = [];
+          this.msg = "";
+          this.draw();
+        } }, o.name), sure("×", "Effacer ?", () => {
+          S4.outfits.splice(i, 1);
+          this.app.store.write();
+          this.draw();
+        }, "mini drop"))),
+        S4.outfits.length < KEEP ? h("form", { class: "keep", submit: (e) => {
+          e.preventDefault();
+          S4.outfits.push({ name: name.value.trim() || `Tenue ${S4.outfits.length + 1}`, mog: { ...this.draft }, dye: this.dye });
+          this.app.store.write();
+          this.draw();
+        } }, name, h("button", { type: "submit", class: "mini" }, "Garder")) : null
+      );
+    }
+    draw() {
+      const g5 = this.app.game, S4 = this.save, N5 = this.N, top = N5.right.querySelector(".closet")?.scrollTop ?? 0, was = this.el.dataset.tab, cost = g5.mogCost(this.draft, this.dye), same = this.dye === S4.look.dye && JSON.stringify(Object.entries(this.draft).sort()) === JSON.stringify(Object.entries(S4.mog).sort()), V15 = NPCS.tailor, tried = this.peek.some((i) => !this.app.store.knows(i));
+      const go = (t, s2) => h("button", { class: `tab${this.tab === t ? " on" : ""}`, "aria-pressed": this.tab === t, click: () => {
+        this.tab = t;
+        this.peek = [];
+        this.msg = "";
+        this.draw();
+      } }, s2);
+      this.el.dataset.tab = this.tab;
+      const word = this.msg || (tried ? "Simple essayage : ce qui vous manque ne sera pas appliqué." : g5.town ? "" : `Pour appliquer, voyez ${V15.name}, ${V15.job.toLowerCase()} à Haute-Cloche.`);
+      N5.left.replaceChildren(h("h3", {}, "Emplacements"), this.rail(), h("h3", {}, "Tenues gardées"), this.outfits(), h("p", { class: "dim" }, `${this.app.store.looks.length} apparences trouvées sur ${ALL_LOOKS.length}.`));
+      N5.foot.replaceChildren(
+        h("p", { class: this.msg.startsWith("C’est") ? "known" : "warn", role: "status" }, word),
+        h("div", { class: "swatches" }, ...DYES.map((d, i) => h("button", { class: `sw${i === this.dye ? " on" : ""}`, style: `--c:${d[0]}`, title: DYE_NAMES[i], "aria-label": `Teinture : ${DYE_NAMES[i]}`, "aria-pressed": i === this.dye, click: () => {
+          this.dye = i;
+          this.msg = "";
+          this.draw();
+        } }))),
+        h("div", { class: "row" }, h("button", { class: "btn gold", disabled: same || !g5.town, click: () => this.apply() }, cost ? `Appliquer pour ${coins(cost)} or` : "Appliquer"), h("button", { class: "btn", disabled: same && !this.peek.length, click: () => {
+          this.draft = { ...S4.mog };
+          this.dye = S4.look.dye;
+          this.peek = [];
+          this.msg = "";
+          this.draw();
+        } }, "Annuler"), h("button", { class: "btn", disabled: !Object.keys(this.draft).length, click: () => {
+          this.draft = {};
+          this.peek = [];
+          this.msg = "";
+          this.draw();
+        } }, "Tout ôter"))
+      );
+      const page = this.tab === "pieces" ? this.pieces() : this.tab === "suits" ? this.suitsTab() : this.tab === "wings" ? this.wings() : this.secrets(), card2 = page.querySelector(":scope > .look-card");
+      N5.right.replaceChildren(h("div", { class: "tabs" }, go("pieces", "Pièces"), go("suits", "Tenues"), go("wings", "Ailes"), go("secrets", "Défis et trésors")), page, card2 ?? "");
+      if (was === this.tab) page.scrollTop = top;
+      this.mirror();
+    }
+  };
+  function galaCard(id, how) {
+    const M4 = MOUNTS[id], R10 = GRADES[gradeOf(id)];
+    return h("div", { class: "gala", style: `--k:${R10.color};--g:${R10.glow}`, role: "status" }, h("div", { class: "veil" }), h("div", { class: "title" }, h("i", {}, `Monture ${R10.name.toLowerCase()}`), h("b", {}, M4.name), h("span", {}, M4.blurb), h("small", {}, `${how}. Elle répondra désormais au sifflet, touche V.`)));
+  }
+  function unlockCard(app, u) {
+    if (u.mount) {
+      const M4 = MOUNTS[u.mount], R10 = GRADES[gradeOf(u.mount)], p3 = app.assets.mount(u.mount, app.game.hero.save.look.dye);
+      return h("div", { class: "unlock thing", style: `--k:${R10.color}`, role: "status" }, arch3(copy(app.assets.shoot(p3, { w: 160, h: 200, angle: 0.42, height: p3.art.height * 1.15, at: p3.art.height * 0.46, dpr: 1.5 }))), h("div", {}, h("i", {}, gradeOf(u.mount) === "commune" ? u.title : `Monture ${R10.name.toLowerCase()}`), h("b", {}, M4.name), h("span", {}, M4.blurb), h("small", {}, "À choisir dans les écuries, touche G.")));
+    }
+    const S4 = app.game.hero.save, p2 = parsePiece(u.looks[0]), A4 = app.assets, name = p2 ? SETS[p2.set].name : lookEntry(u.looks[0]).name, col = tint(u.looks[0]);
+    let pic;
+    if (p2) {
+      const mog = Object.fromEntries(u.looks.map((l2) => [mogSlotOf(l2), l2])), l = { ...dressed(S4, mog), cls: SETS[p2.set].cls ?? S4.look.cls };
+      pic = A4.shoot(A4.hero(l, { weapon: null, shield: null, mount: null }), { w: 190, h: 210, angle: 0.5, height: 2.3, at: 1.02, dpr: 1.5 });
+    } else pic = lookPic(A4, u.looks[0], S4.look.dye, 160);
+    return h("div", { class: `unlock${p2 ? "" : " thing"}`, style: `--k:${col}`, role: "status" }, arch3(copy(pic)), h("div", {}, h("i", {}, u.title), h("b", {}, name), h("span", {}, u.how === name ? p2 ? SETS[p2.set].lore : lookEntry(u.looks[0]).lore : `Pour « ${u.how} ».`), h("small", {}, "À porter depuis la garde-robe, touche H.")));
+  }
+
+  // src/ui/Codex.ts
+  var TABS = [["arms", "Armes", "Armes"], ["shields", "Boucliers", "Boucliers"], ["suits", "Tenues", "Tenues"], ["jewels", "Bijoux", "Bijoux et brides"], ["mounts", "Montures", "Montures"], ["wings", "Ailes", "Ailes"]];
+  var plain2 = (s2) => s2.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[’']/g, " ");
+  var LABEL = { normal: "Communes", magic: "Magiques", rare: "Rares", legendary: "Légendaires", mythic: "Mythiques, sur les grands boss", secret: "Secrètes" };
+  var label = (k, tab) => tab !== "shields" && tab !== "jewels" ? LABEL[k] : { normal: "Communs", magic: "Magiques", rare: "Rares", legendary: "Légendaires", mythic: "Mythiques, sur les grands boss", secret: "Secrets" }[k];
+  var list = (l, and = "et") => l.length > 1 ? `${l.slice(0, -1).join(", ")} ${and} ${l[l.length - 1]}` : l[0] ?? "";
+  var nb = (s2) => s2.replace(/ ([:;!?»%])/g, " $1").replace(/« /g, "« ").replace(/\b(niveau|palier|au|sur|chance) (\d)/g, "$1 $2").replace(/(\d) (chance|essai)/g, "$1 $2");
+  var pct2 = (n) => String(Math.abs(Math.round((n - 1) * 100)));
+  var KINDS = { ring: "Anneau", amulet: "Amulette", bridle: "Bride" };
+  var QUALITY = { normal: ["commun", "commune"], magic: ["magique", "magique"], rare: ["rare", "rare"], legendary: ["légendaire", "légendaire"], mythic: ["mythique", "mythique"] };
+  var trade = (c3) => `un ${CLASSES[c3].name}`;
+  var lairs = (b) => Object.keys(ZONES).find((z) => ZONES[z].boss === b && z !== "faille" && z !== "fond");
+  var Codex = class _Codex {
+    constructor(app, C2) {
+      this.app = app;
+      this.C = C2;
+      this.things = this.gather();
+      this.byKey = new Map(this.things.map((t) => [t.key, t]));
+      const L4 = _Codex.last, own = armed(app.game.hero.save).weapon;
+      this.tab = L4.tab;
+      this.pick = this.byKey.get(L4.pick) ?? this.byKey.get(`look:${own ?? ""}`) ?? this.things[0];
+      const find2 = h("input", { type: "text", class: "find", placeholder: "Nom, boss, lieu…", "aria-label": "Chercher dans tout le codex", spellcheck: "false", autocomplete: "off", input: (e) => {
+        this.query = plain2(e.target.value.trim());
+        this.head();
+        this.fill();
+      } });
+      this.find = find2;
+      this.el = h("div", { class: "nave codex" }, h("section", { class: "aisle shelves", "aria-label": "Tous les objets" }, h("div", { class: "codex-top" }, this.tabs, find2, h("label", { class: "tick" }, h("input", { type: "checkbox", change: (e) => {
+        this.todo = e.target.checked;
+        this.fill();
+      } }), "À trouver seulement")), this.bar, this.shelf), this.leaf);
+      this.easel = new Easel(this.el);
+      app.scene.show(null, { weapon: null, shield: null, mount: null });
+      app.scene.drift = 0;
+      app.scene.fit(this.el);
+      this.head();
+      this.fill();
+      this.choose(this.pick, false);
+      requestAnimationFrame(() => this.tiles.get(this.pick.key)?.scrollIntoView({ block: "center" }));
+    }
+    app;
+    C;
+    el;
+    easel;
+    things;
+    byKey;
+    /** Where one was when the page was last left. */
+    static last = { tab: "arms", pick: "" };
+    tab;
+    pick;
+    kin = null;
+    cls = null;
+    grade = null;
+    todo = false;
+    query = "";
+    age = WING_AGES.length - 1;
+    /** The page of the object picked, its picture, and the picture still to come. */
+    leaf = h("section", { class: "aisle ring leaf-of", "aria-label": "Fiche de l’objet" });
+    shot = h("div", { class: "shot" });
+    shown = "";
+    due = 0;
+    tiles = /* @__PURE__ */ new Map();
+    find;
+    tabs = h("div", { class: "tabs" });
+    bar = h("div", { class: "row kins", role: "group", "aria-label": "Filtres" });
+    shelf = h("section", { class: "closet" });
+    get save() {
+      return this.app.game.hero.save;
+    }
+    // ---- the catalogue ------------------------------------------------------------------------------
+    /** Everything, once: what it is called, where it stands, and the words that find it. */
+    gather() {
+      const S4 = this.app.store, out = [], place2 = (e) => [e.secret ? "secrete" : RARITY[e.rarity].label, e.boss ? `${BOSSES[e.boss].name} ${BOSSES[e.boss].title} ${lairs(e.boss) ? dungeon2(lairs(e.boss)) : "failles"}` : "", e.zone ? dungeon2(e.zone) : "", !e.secret && !e.boss ? HAUNTS[e.theme].map(dungeon2).join(" ") : ""].join(" ");
+      const look = (id, tab, extra) => {
+        const e = lookEntry(id), k = e.secret ? "secret" : e.rarity, f = FEATS.find((q2) => q2.gives.includes(id));
+        out.push({ key: `look:${id}`, tab, look: id, name: e.name, group: label(k, tab), order: (k === "secret" ? 9 : RARITIES.indexOf(e.rarity)) * 1e3 + e.min, color: k === "secret" ? SECRET.text : RARITY[k].text, words: plain2(`${e.name} ${extra} ${place2(e)} ${f ? `${f.name} defi` : ""}`), got: () => S4.knows(id) });
+      };
+      for (const id of ARM_IDS) look(id, "arms", WEAPONS[ARM_LOOKS[id].type].name);
+      for (const id of SHIELD_IDS) look(id, "shields", "bouclier");
+      for (const s2 of SETS_IDS) {
+        const d = SETS[s2], k = d.secret ? d.boss ? "mythic" : "secret" : d.rarity, f = FEATS.find((q2) => q2.gives.includes(pieceLook(s2, "armor")));
+        out.push({ key: `set:${s2}`, tab: "suits", set: s2, name: d.name, group: k === "secret" ? LABEL.secret : k === "mythic" ? "Trésors des grands boss" : LABEL[k], order: (k === "secret" ? 9 : RARITIES.indexOf(k)) * 1e3 + d.min, color: d.secret ? SECRET.text : RARITY[d.rarity].text, words: plain2(`${d.name} ${d.parts.join(" ")} tenue armure ${d.cls ? CLASSES[d.cls].name : ""} ${place2(d)} ${f ? `${f.name} defi` : ""}`), got: () => PIECES.every((p2) => S4.knows(pieceLook(s2, p2))) });
+      }
+      const every = () => [...S4.data.stash, ...S4.data.heroes.flatMap((q2) => [...q2.bag, ...Object.values(q2.equip)])];
+      const jewel = (j, name) => {
+        out.push({ key: `jewel:${name}`, tab: "jewels", jewel: j, name, group: label(j.rarity, "jewels"), order: RARITIES.indexOf(j.rarity) * 1e3, color: RARITY[j.rarity].text, words: plain2(`${name} ${KINDS[j.slot]} bijou ${RARITY[j.rarity].label}`), got: () => every().some((i) => i.slot === j.slot && i.rarity === j.rarity && (!j.legend || i.name === name)) });
+      };
+      for (const slot of ["ring", "amulet", "bridle"]) for (const r of ["normal", "magic", "rare"]) jewel({ slot, rarity: r }, `${KINDS[slot]} ${QUALITY[r][slot === "ring" ? 0 : 1]}`);
+      for (const l of LEGENDS) jewel({ slot: l.slot, rarity: "legendary", legend: l }, l.name);
+      const G10 = Object.keys(GRADES);
+      for (const m5 of MOUNT_IDS) {
+        const g5 = gradeOf(m5), M4 = MOUNTS[m5];
+        out.push({ key: `mount:${m5}`, tab: "mounts", mount: m5, name: M4.name, group: GRADES[g5].many, order: G10.indexOf(g5) * 1e3 + stepsOf(m5).length * 10, color: GRADES[g5].color, words: plain2(`${M4.name} monture ${GRADES[g5].name} ${stepsOf(m5).map((s2) => s2.what).join(" ")} ${mountSource(this.app, m5)}`), got: () => S4.owns(m5) });
+      }
+      for (const w2 of WING_FORMS) out.push({ key: `wing:${w2}`, tab: "wings", wing: w2, name: WINGS[w2].name, group: "Du niveau 50 au niveau 100", order: 0, color: WINGS[w2].color, words: plain2(`${WINGS[w2].name} ailes`), got: () => wingRight(this.save) >= WING_FROM });
+      return out.map((t, i) => [t, i]).sort(([a, i], [b, j]) => a.order - b.order || i - j).map(([t]) => t);
+    }
+    fits = (t) => (this.query ? this.query.split(/\s+/).every((w2) => t.words.includes(w2)) : t.tab === this.tab && (t.tab !== "arms" || !this.kin || isArm(t.look) && ARM_LOOKS[t.look].type === this.kin) && (t.tab !== "suits" || !this.cls || SETS[t.set].cls === this.cls) && (t.tab !== "mounts" || !this.grade || gradeOf(t.mount) === this.grade)) && (!this.todo || !t.got());
+    // ---- shelves ------------------------------------------------------------------------------------
+    pic(t) {
+      const A4 = this.app.assets, S4 = this.save, dye = S4.look.dye, E2 = this.easel;
+      if (t.look) return E2.pic(t.key, `${t.look}:${dye}`, 112, () => lookPic(A4, t.look, dye));
+      if (t.set) {
+        const l = { ...dressed(S4, this.whole(t.set)), cls: SETS[t.set].cls ?? S4.look.cls };
+        return E2.pic(t.key, lookKey(l), 128, () => A4.portrait(l));
+      }
+      if (t.mount) return E2.pic(t.key, `m:${t.mount}:${dye}`, 144, () => A4.mountIcon(t.mount, dye));
+      if (t.wing) {
+        const l = dressed(S4), f = t.wing;
+        return E2.pic(t.key, `${f}:${WING_FULL}:${lookKey(l)}`, 176, () => A4.shoot(A4.hero(l, { weapon: null, shield: null, mount: null, wings: { form: f, level: WING_FULL } }), { w: 88, h: 88, angle: Math.PI * 1.22, height: 3.5, at: 1.2 }));
+      }
+      const it = this.sample(t.jewel);
+      return E2.pic(t.key, t.key, 112, () => copy(A4.modelIcon(trinketKey(it), () => paintTrinket(it), 56, 0.56, 0.5)));
+    }
+    whole = (s2) => Object.fromEntries(PIECES.map((p2) => [p2, pieceLook(s2, p2)]));
+    /** Something to draw for a kind of jewel. */
+    sample(j) {
+      return { id: 0, slot: j.slot, name: "", rarity: j.rarity, theme: j.legend?.theme ?? (j.rarity === "normal" ? "plain" : j.slot === "ring" ? "holy" : "frost"), level: 1, stats: {}, ...j.slot === "bridle" ? { mount: "warhorse" } : {} };
+    }
+    tile(t) {
+      const got = t.got(), on = t === this.pick, go = () => {
+        this.app.audio.play("equip", 0.4);
+        this.choose(t);
+      }, A4 = { "data-key": t.key, "aria-pressed": on, click: go }, mark = `${got ? " got" : ""}${on ? " on" : ""}`;
+      if (t.look || t.jewel) {
+        const e = t.look ? lookEntry(t.look) : null, r = e?.rarity ?? t.jewel.rarity;
+        return h("button", { ...A4, class: `figure thing${r === "normal" ? " plain" : ""}${mark}`, style: `--r:${t.color}`, "aria-label": `${t.name}${got ? ", trouvé" : ", à trouver"}` }, this.pic(t), h("b", {}, t.name));
+      }
+      if (t.mount) {
+        const D2 = this.app.store.data, w2 = way(t.mount, D2), G10 = gradeOf(t.mount);
+        return h("button", { ...A4, class: `beast ${G10}${mark}`, style: `--g:${GRADES[G10].color}` }, h("span", { class: "pic" }, this.pic(t)), h("b", {}, t.name), h("i", {}, got ? "À vous" : w2 < 1 ? `${Math.floor(w2 * 100)} %` : "shop" in MOUNTS[t.mount].from ? "En vente" : "À gagner"));
+      }
+      const n = t.set ? PIECES.filter((p2) => this.app.store.knows(pieceLook(t.set, p2))).length : 0, d = t.set && SETS[t.set];
+      return h("button", { ...A4, class: `figure${d && d.secret ? " secret" : ""}${mark}` }, this.pic(t), h("b", { style: `color:${t.color}` }, t.name), h("i", {}, d ? d.cls ? CLASSES[d.cls].name : "Pour tous" : got ? "Ouvertes" : `Niveau ${WING_FROM}`), d ? h("i", {}, `${n} sur 4`) : null);
+    }
+    /** Tabs, and the filters of the one in front. */
+    head() {
+      const count = (t) => {
+        const l = this.things.filter((x) => x.tab === t);
+        return `${l.filter((x) => x.got()).length} sur ${l.length}`;
+      };
+      const mini = (on, s2, go) => h("button", { class: `mini${on ? " on" : ""}`, "aria-pressed": on, click: () => {
+        go();
+        this.head();
+        this.fill();
+      } }, s2), Q2 = !!this.query;
+      const row = this.tab === "arms" ? [mini(!this.kin, "Toutes", () => {
+        this.kin = null;
+      }), ...WEAPON_IDS.map((w2) => mini(this.kin === w2, cap(WEAPONS[w2].name), () => {
+        this.kin = w2;
+      }))] : this.tab === "suits" ? [mini(!this.cls, "Toutes", () => {
+        this.cls = null;
+      }), ...CLASS_IDS.map((c3) => mini(this.cls === c3, CLASSES[c3].name, () => {
+        this.cls = c3;
+      }))] : this.tab === "mounts" ? [mini(!this.grade, "Toutes", () => {
+        this.grade = null;
+      }), ...Object.keys(GRADES).map((g5) => mini(this.grade === g5, GRADES[g5].many, () => {
+        this.grade = g5;
+      }))] : [];
+      this.tabs.replaceChildren(...TABS.map(([t, s2]) => h("button", { class: `tab${this.tab === t && !Q2 ? " on" : ""}`, "aria-pressed": this.tab === t && !Q2, title: count(t), click: () => {
+        this.query = "";
+        this.find.value = "";
+        this.tab = t;
+        this.head();
+        this.fill();
+        this.shelf.scrollTop = 0;
+        if (this.pick.tab !== t) {
+          const first = this.things.find(this.fits);
+          if (first) this.choose(first);
+        }
+      } }, s2)));
+      this.bar.replaceChildren(...row);
+      this.bar.hidden = Q2 || !row.length;
+    }
+    fill() {
+      const l = this.things.filter(this.fits), Q2 = !!this.query, by = /* @__PURE__ */ new Map(), title = (t) => Q2 ? TABS.find(([k]) => k === t.tab)[2] : t.group;
+      for (const t of l) {
+        const k = title(t);
+        by.set(k, [...by.get(k) ?? [], t]);
+      }
+      this.tiles.clear();
+      const make = (t) => {
+        const e = this.tile(t);
+        this.tiles.set(t.key, e);
+        return e;
+      };
+      const groups = Q2 ? TABS.map(([, , s2]) => s2).filter((s2) => by.has(s2)) : [...by.keys()];
+      this.shelf.replaceChildren(...l.length ? groups.flatMap((k) => {
+        const g5 = by.get(k), t = g5[0], n = g5.filter((x) => x.got()).length;
+        return [h("h3", Q2 ? {} : { style: `color:${t.color}` }, k, h("small", {}, this.todo ? `${g5.length} à trouver` : `${n} sur ${g5.length}`)), h("div", { class: t.mount ? "stall" : "figures" }, ...g5.map(make))];
+      }) : [h("p", { class: "dim" }, Q2 ? "Rien à ce nom. Essayez un boss, une région ou une famille d’armes." : "Vous avez déjà tout trouvé ici.")]);
+    }
+    /** Only the page beside changes: the shelves stay as they are. */
+    choose(t, moved = true) {
+      this.tiles.get(this.pick.key)?.classList.remove("on");
+      this.tiles.get(this.pick.key)?.setAttribute("aria-pressed", "false");
+      this.pick = t;
+      this.tiles.get(t.key)?.classList.add("on");
+      this.tiles.get(t.key)?.setAttribute("aria-pressed", "true");
+      _Codex.last = { tab: this.query ? t.tab : this.tab, pick: t.key };
+      this.leaf.replaceChildren(this.shot, ...this.card(t));
+      if (moved) this.leaf.scrollTop = 0;
+      this.draw(t);
+    }
+    /** The picture at the head of the page. Painted once the click is answered; only the last one asked for is. */
+    draw(t) {
+      const key = `${t.key}|${t.wing ? this.age : ""}`;
+      if (this.shown === key) return;
+      this.shown = key;
+      window.clearTimeout(this.due);
+      this.due = window.setTimeout(() => {
+        const A4 = this.app.assets, S4 = this.save, dye = S4.look.dye, none = { weapon: null, shield: null, mount: null };
+        let c3;
+        if (t.look) c3 = copy(lookPic(A4, t.look, dye, 112));
+        else if (t.set) {
+          const l = { ...dressed(S4, this.whole(t.set)), cls: SETS[t.set].cls ?? S4.look.cls };
+          c3 = whole((far) => A4.figure(l, 520, 400, far));
+        } else if (t.mount) {
+          const p2 = A4.mount(t.mount, dye), H2 = p2.art.height;
+          c3 = whole((far) => A4.shoot(p2, { w: 520, h: 400, angle: 0.06, height: H2 * 1.3 * far, at: H2 * 0.45 }));
+        } else if (t.wing) {
+          const p2 = A4.hero(dressed(S4), { ...none, wings: { form: t.wing, level: WING_FROM + this.age * 10 } });
+          c3 = whole((far) => A4.shoot(p2, { w: 520, h: 400, angle: Math.PI * 1.22, height: 3.9 * far, at: 1.3 }));
+        } else {
+          const it = this.sample(t.jewel);
+          c3 = copy(A4.modelIcon(trinketKey(it), () => paintTrinket(it), 112, 1.12, 0.5));
+        }
+        this.shot.replaceChildren(c3);
+        this.shot.style.setProperty("--r", t.color);
+        this.shot.className = `shot${t.look || t.jewel ? " small" : ""}`;
+      }, 0);
+    }
+    // ---- the card -----------------------------------------------------------------------------------
+    card(t) {
+      const got = t.got(), g5 = this.app.game, S4 = this.save, B2 = [], line = (l) => h("ul", { class: "facts" }, ...l.filter((x) => !!x).map((x) => h("li", {}, nb(x))));
+      let sub2 = "", lore = "", ways = [];
+      if (t.look) {
+        const id = t.look, e = lookEntry(id);
+        lore = e.lore;
+        ways = this.trail(e, id);
+        if (isArm(id)) {
+          const d = ARMS[id], T = ARM_LOOKS[id].type, W3 = WEAPONS[T], who = CLASS_IDS.filter((c3) => weaponsOf(c3).includes(T));
+          sub2 = `${e.secret ? "Apparence secrète" : `Arme ${QUALITY[e.rarity][1]}`}, ${W3.name}`;
+          B2.push(line([T === "staff" ? "Se porte bas, d’une main, sans bouclier" : W3.twoHanded ? "Se tient à deux mains" : T === "daggers" ? "Une dans chaque main" : "Se tient d’une main", !e.secret && (d.speed === 1 ? `Coups et vitesse dans la moyenne des armes de sa famille` : d.speed < 1 ? `Coups ${pct2(d.dmg)} % plus forts, ${pct2(d.speed)} % plus lents` : `Coups ${pct2(d.speed)} % plus rapides, ${pct2(d.dmg)} % moins forts`), !e.secret && `Toujours un bonus : ${STATS[e.stat].name.toLowerCase()}`, !e.secret && (who.length === CLASS_IDS.length ? "Pour toutes les vocations" : `Pour ${list(who.map(trade), "ou")}`), e.secret && "Une apparence : à poser sur n’importe quelle arme"]));
+          if (e.power) B2.push(h("p", { class: "power" }, POWERS[e.power]));
+          B2.push(h("p", { class: "charm" }, `Effet : ${charmText(id)}.`));
+        } else {
+          sub2 = e.secret ? "Apparence secrète, bouclier" : `Bouclier ${QUALITY[e.rarity][0]}`;
+          const d = SHIELDS[id];
+          B2.push(line([!e.secret && (d.guard === 1 ? "Protection moyenne" : `Protège ${pct2(d.guard)} % ${d.guard > 1 ? "de plus" : "de moins"} qu’un bouclier moyen`), !e.secret && `Toujours un bonus : ${STATS[e.stat].name.toLowerCase()}`, "Pour un Guerrier, avec une arme à une main"]));
+          if (e.power) B2.push(h("p", { class: "power" }, POWERS[e.power]));
+        }
+      } else if (t.set) {
+        const s2 = t.set, d = SETS[s2], bonus = setLines(s2, 0, S4.level);
+        lore = d.lore;
+        ways = this.trail(d, pieceLook(s2, "armor"));
+        sub2 = `${d.boss ? "Trésor de boss" : d.secret ? "Tenue secrète" : `Tenue ${QUALITY[d.rarity][1]}`}, ${d.cls ? `pour ${trade(d.cls)}` : "pour toutes les vocations"}`;
+        B2.push(h("ul", { class: "parts" }, ...PIECES.map((p2, i) => {
+          const K3 = this.app.store.knows(pieceLook(s2, p2));
+          return h("li", { class: K3 ? "known" : "dim", title: K3 ? "Dans votre garde-robe" : "À trouver" }, d.parts[i]);
+        })));
+        if (!d.secret) B2.push(line(bonus.lines.map((b) => `${b.need} pièces portées : ${STATS[b.stat].text(b.value)}`)));
+        if (d.power) B2.push(h("p", { class: "power" }, `Sur l’armure : ${POWERS[d.power].charAt(0).toLowerCase()}${POWERS[d.power].slice(1)}`));
+      } else if (t.jewel) {
+        const j = t.jewel, L4 = j.legend;
+        sub2 = L4 ? `${KINDS[j.slot]} légendaire` : { ring: "Se porte au doigt", amulet: "Se porte au cou", bridle: "Pour l’un de vos chevaux" }[j.slot];
+        lore = L4?.lore ?? (j.slot === "bridle" ? "Elle se porte comme un bijou, et mène l’un de vos chevaux." : "Un métal, une pierre, et ce que quelqu’un y a laissé.");
+        const n = { normal: "Un bonus tiré", magic: "Trois bonus tirés", rare: "Quatre bonus tirés", legendary: "Cinq bonus tirés", mythic: "Cinq bonus tirés" }[j.rarity];
+        B2.push(line([`${n} au hasard`, "De meilleurs chiffres à chaque niveau de l’objet", "Pour toutes les vocations"]));
+        if (L4) B2.push(h("p", { class: "power" }, POWERS[L4.power]));
+        ways = this.jewels(j);
+      } else if (t.mount) {
+        const m5 = t.mount, G10 = GRADES[gradeOf(m5)], F = MOUNTS[m5].from, steps = mountSteps(this.app, m5), fit2 = worthy(m5, this.app.store.data), hunted = S4.hunt === m5;
+        sub2 = `Monture ${G10.name.toLowerCase()}`;
+        lore = MOUNTS[m5].blurb;
+        B2.push(line(facts(MOUNTS[m5])));
+        if (steps) ways.push({ title: "D’abord, un exploit", text: steps });
+        ways.push({ title: "shop" in F ? "Chez un marchand" : "quest" in F ? "Une quête" : "secret" in F ? "Un secret de Haute-Cloche" : steps ? "Puis elle vient à vous" : "Au fil des niveaux", text: "secret" in F ? "Une chatte rousse, Mimine, se cache quelque part en ville et change de cachette. Approchez, touche F, et caressez-la dans chacune de ses neuf cachettes. À la neuvième, elle vous porte." : got && "shop" in F ? `Vendue par ${midName(NPCS[F.shop].name)}.` : mountSource(this.app, m5), ..."secret" in F ? { done: [Math.min(9, this.app.store.data.purrs.length), 9] } : {} });
+        const btn = [h("button", { class: "btn", click: () => this.C.open("stables") }, "Ouvrir les écuries")];
+        if (!got && steps && !fit2) btn.unshift(h("button", { class: "btn gold", "aria-pressed": hunted, click: () => {
+          g5.track(hunted ? null : m5);
+          this.choose(t, false);
+        } }, hunted ? "Ne plus suivre sa piste" : "Suivre sa piste"));
+        else if (got) btn.unshift(h("button", { class: "btn gold", disabled: steedOf(S4) === m5, click: () => {
+          g5.saddle(m5);
+          this.choose(t, false);
+        } }, steedOf(S4) === m5 ? "Déjà en selle" : "Choisir cette monture"));
+        B2.push(h("div", { class: "row acts" }, ...btn));
+      } else if (t.wing) {
+        const w2 = t.wing, who = CLASS_IDS.find((c3) => WING_OF[c3] === w2);
+        lore = WINGS[w2].blurb;
+        sub2 = who ? `Les ailes du ${CLASSES[who].name}` : "Au choix, pour toutes les vocations";
+        ways = [{ title: `Atteindre le niveau ${WING_FROM}`, text: `Toutes les formes s’ouvrent d’un coup, quelle que soit votre vocation${who ? `. Celles-ci viennent d’elles-mêmes à ${trade(who)}` : ""}.`, done: [Math.min(S4.level, WING_FROM), WING_FROM] }, { title: "Les voir grandir", text: `Elles s’allongent à chaque niveau et changent tous les dix niveaux, jusqu’au ${WING_FULL}.`, done: [Math.min(S4.level, WING_FULL), WING_FULL] }];
+        B2.push(h("div", { class: "row kins", role: "group", "aria-label": "Taille des ailes" }, ...WING_AGES.map((a, i) => h("button", { class: `mini${this.age === i ? " on" : ""}`, "aria-pressed": this.age === i, click: () => {
+          this.age = i;
+          this.choose(t, false);
+        } }, `${cap(a)}, ${WING_FROM + i * 10}`))));
+      }
+      const acts = B2.at(-1)?.classList.contains("acts") ? B2.pop() : t.jewel ? null : h("div", { class: "row acts" }, h("button", { class: "btn", click: () => this.C.open("wardrobe") }, "Ouvrir la garde-robe"));
+      return [
+        h("h2", {}, t.name),
+        h("p", { class: "grade", style: `--g:${t.color}` }, sub2),
+        h("p", { class: "lore" }, lore),
+        ...B2.filter((x) => x !== null),
+        h("h3", {}, "Comment l’obtenir"),
+        ...got ? [h("p", { class: "known got-it" }, t.mount ? "Elle est dans vos écuries." : t.jewel ? "Vous en possédez." : t.wing ? "Vos ailes sont ouvertes." : "Dans votre garde-robe.")] : [],
+        h("ol", { class: "ways" }, ...ways.map((w2) => h("li", {}, h("b", {}, w2.title), typeof w2.text === "string" ? h("p", {}, nb(w2.text)) : w2.text, ...w2.done && w2.done[0] < w2.done[1] ? [h("div", { class: "gauge" }, h("i", { style: `width:${w2.done[0] / w2.done[1] * 100}%` })), h("small", {}, `${coins(w2.done[0])} sur ${coins(w2.done[1])}`)] : w2.done ? [h("small", { class: "known" }, "C’est fait.")] : []))),
+        ...acts ? [acts] : []
+      ];
+    }
+    // ---- ways ---------------------------------------------------------------------------------------
+    tries = (k) => {
+      const n = this.app.store.data.luck[k] ?? 0;
+      return n ? ` ${n} essai${n > 1 ? "s" : ""} manqué${n > 1 ? "s" : ""} : vos chances sont multipliées par ${boost(n).toFixed(2).replace(/\.?0+$/, "").replace(".", ",")}.` : " Chaque essai manqué augmente vos chances au suivant.";
+    };
+    /** Everything that can bring a weapon, a shield or an outfit. */
+    trail(e, id) {
+      const D2 = this.app.store.data, f = FEATS.find((q2) => q2.gives.includes(id)), arm = isArm(id), shield = isShield(id), kind2 = arm ? "arme" : shield ? "arme" : "tenue", lv = this.app.game.hero.level;
+      if (f) return [{ title: `Défi « ${f.name} »`, text: f.what, done: [progress(f, D2), f.need] }];
+      if (e.boss) {
+        const b = BOSSES[e.boss], k = `${kind2}:${e.boss}`, m5 = boost(D2.luck[k] ?? 0), p2 = (x) => chance(Math.min(0.5, x * m5)), z = lairs(e.boss), whole3 = kind2 === "tenue" ? "La tenue tombe entière, en une fois." : `${shield ? "Il" : "Elle"} ne tombe jamais ailleurs.`, eye2 = e.boss === "oeil";
+        return [z && !eye2 ? { title: `${b.name}, ${b.title}`, text: `Dans son antre, au fond de ce lieu : ${dungeon2(z)}. ${cap(p2(RARE.lair))} à chaque victoire. ${whole3}` } : { title: `${b.name}, ${b.title}`, text: `Il attend au fond des failles : ${p2(riftOdds(1))} au palier 1, et jusqu’à ${p2(riftOdds(18))} au palier 18. ${whole3}` }, { title: "L’Arbre aux Épreuves", text: `Choisissez ce boss à l’arbre de Haute-Cloche : ${p2(RARE.tree[2])} en Difficile, ${p2(RARE.tree[3])} en Cauchemar, ${p2(RARE.tree[4])} en Abîme. Rien en Paisible.${this.tries(k)}` }, ...eye2 || e.boss === "roirat" ? [] : [{ title: "Les failles", text: `Une fois vaincu, ce boss garde parfois une faille à partir du palier 3 : ${p2(riftOdds(3))}, et jusqu’à ${p2(riftOdds(18))} au palier 18.` }]];
+      }
+      if (e.zone) {
+        const k = `lieu:${e.zone}`, m5 = boost(D2.luck[k] ?? 0), p2 = (x) => chance(Math.min(0.5, x * m5));
+        return [{ title: dungeon2(e.zone), text: `Cet objet ne se trouve que dans ce donjon : ${p2(RARE.boss)} sur ${this.master(e.zone)}, ${p2(RARE.chest)} par coffre, ${p2(RARE.champion)} par champion.${this.tries(k)}` }];
+      }
+      const out = [], first = CLASS_IDS.filter((c3) => arm ? startOf(c3)[0] === id : !shield && pieceLook(startOf(c3)[1], "armor") === id), haunts = [...new Set(HAUNTS[e.theme])], T = arm ? ARM_LOOKS[id].type : null, who = T ? CLASS_IDS.filter((c3) => weaponsOf(c3).includes(T)) : [], high = e.rarity === "legendary" || e.rarity === "rare";
+      if (first.length) out.push({ title: "Équipement de départ", text: `${cap(list(first.map(trade), "ou"))} commence la partie avec.` });
+      out.push({ title: "Butin des monstres et des coffres", text: `Dès que les monstres du lieu sont au niveau ${e.min}${lv < e.min ? ` (vous êtes au ${lv})` : ""}. ${arm ? who.length === CLASS_IDS.length ? "N’importe quel héros peut la trouver." : `Elle tombe surtout pour ${list(who.map(trade), "ou")}.` : shield ? "Il tombe surtout pour un Guerrier." : e.cls ? `Pièce par pièce, et seulement pour ${trade(e.cls)}.` : "Pièce par pièce."}` });
+      if (haunts.length) out.push({ title: "Où chercher", text: `Quatre fois plus de chances ici : ${list(haunts.map((z) => z === "faille" ? "les failles" : dungeon2(z)))}.` });
+      if (high) out.push({ title: "Les plus généreux", text: `Les grands boss, les monstres nommés, les coffres des îles et l’Arbre aux Épreuves en Cauchemar ou en Abîme.${e.rarity === "legendary" ? " La première victoire sur chaque grand boss donne toujours un objet légendaire, et chaque dizaine de niveaux à partir du 50 aussi." : ""}` });
+      out.push({ title: arm ? "Marchands d’armes" : "Marchands d’armures", text: `${high ? "Rarement" : "Parfois"} en vente, à Haute-Cloche comme dans les bourgs. ${arm ? "Leur étal change" : "Leurs étals changent"} à chaque retour en ville.` });
+      return out;
+    }
+    master(z) {
+      const b = ZONES[z].boss;
+      return b && BOSS_IDS.includes(b) ? `${BOSSES[b].name}, son maître` : "son maître";
+    }
+    jewels(j) {
+      const out = [{ title: "Butin des monstres et des coffres", text: j.rarity === "legendary" ? "Partout, mais très rarement sur un monstre ordinaire. Les champions, les monstres nommés, les coffres et surtout les grands boss en laissent plus souvent." : "Partout, dès le premier niveau. Un champion ou un coffre ne laisse jamais moins qu’un objet magique." }];
+      if (j.slot === "bridle") out.push({ title: `${NPCS.stable.name}, aux écuries`, text: j.rarity === "normal" || j.rarity === "magic" ? "Elle en vend huit, communes ou magiques, taillées pour vos chevaux." : "Elle ne vend que des brides communes et magiques. Celle-ci se trouve." });
+      else out.push({ title: "Marchands d’armures", text: "Un anneau et une amulette sur leur étal, renouvelés à chaque retour en ville." });
+      if (j.rarity === "legendary") out.push({ title: "L’Arbre aux Épreuves", text: "Plus la difficulté choisie est haute, plus un objet légendaire a de chances de tomber." });
+      return out;
+    }
+  };
+
   // src/ui/Chat.ts
   var STAY = 14;
   var Chat = class {
@@ -44960,10 +45919,10 @@ void main(){
         this.shut();
         return;
       }
-      const now = performance.now(), list = P2.log.slice(-8).filter((l) => this.writing || now - l.at < STAY * 1e3), sig = `${list.length}:${list[0]?.at ?? 0}:${list[list.length - 1]?.at ?? 0}`;
+      const now = performance.now(), list2 = P2.log.slice(-8).filter((l) => this.writing || now - l.at < STAY * 1e3), sig = `${list2.length}:${list2[0]?.at ?? 0}:${list2[list2.length - 1]?.at ?? 0}`;
       if (sig === this.sig) return;
       this.sig = sig;
-      this.lines.replaceChildren(...list.map((l) => h("p", {}, h("b", { style: `color:${l.color}` }, `${l.who} : `), l.text)));
+      this.lines.replaceChildren(...list2.map((l) => h("p", {}, h("b", { style: `color:${l.color}` }, `${l.who} : `), l.text)));
     }
   };
 
@@ -45005,9 +45964,9 @@ void main(){
       A4.play(hero.id);
       return null;
     });
-    const list = h("div", { class: "games" });
+    const list2 = h("div", { class: "games" });
     const games = () => {
-      list.replaceChildren(...found?.length ? found.map((f) => h("div", { class: "game" }, h("span", { class: "who" }, h("b", {}, `Partie de ${plain(f.nom, 16)}`), h("i", {}, !f.jouable ? `Autre version du jeu (${plain(f.version, 12)}). Relancez les deux lanceurs pour les mettre à jour.` : f.joueurs >= f.places ? "Complète" : `${f.joueurs} joueur${f.joueurs > 1 ? "s" : ""} sur ${f.places}`)), h("button", { class: "btn gold", disabled: !f.jouable || f.joueurs >= f.places, click: (e) => void join2(e.currentTarget, f.adresse, f.port) }, "Rejoindre"))) : [h("p", { class: "dim" }, found ? "Aucune partie ouverte près de vous. La recherche continue." : "Recherche des parties ouvertes près de vous…")]);
+      list2.replaceChildren(...found?.length ? found.map((f) => h("div", { class: "game" }, h("span", { class: "who" }, h("b", {}, `Partie de ${plain(f.nom, 16)}`), h("i", {}, !f.jouable ? `Autre version du jeu (${plain(f.version, 12)}). Relancez les deux lanceurs pour les mettre à jour.` : f.joueurs >= f.places ? "Complète" : `${f.joueurs} joueur${f.joueurs > 1 ? "s" : ""} sur ${f.places}`)), h("button", { class: "btn gold", disabled: !f.jouable || f.joueurs >= f.places, click: (e) => void join2(e.currentTarget, f.adresse, f.port) }, "Rejoindre"))) : [h("p", { class: "dim" }, found ? "Aucune partie ouverte près de vous. La recherche continue." : "Recherche des parties ouvertes près de vous…")]);
     };
     const search = () => {
       if (busy || performance.now() - asked < 2500) return;
@@ -45035,7 +45994,7 @@ void main(){
         L4,
         says,
         h("section", {}, h("h3", {}, "Ouvrir une partie"), h("p", {}, "Les autres entrent dans votre monde et vous retrouvent là où vous êtes."), h("button", { class: "btn gold big", click: (e) => void open2(e.currentTarget) }, `Ouvrir avec ${hero.name}`), h("p", { class: "dim" }, "La première fois, Windows demande si Arkenfall peut utiliser le réseau privé. Sans cet accord, les autres ne vous trouveront pas.")),
-        h("section", {}, h("h3", {}, "Rejoindre une partie"), list, h("form", { class: "row", submit: (e) => {
+        h("section", {}, h("h3", {}, "Rejoindre une partie"), list2, h("form", { class: "row", submit: (e) => {
           e.preventDefault();
           const t = field.value.trim(), m5 = /^(.*?)(?::(\d{2,5}))?$/.exec(t);
           if (t) void join2(go, m5 && !t.startsWith("[") && (m5[1].match(/:/g) ?? []).length === 0 ? m5[1] : t, m5?.[2] && !m5[1].includes(":") ? +m5[2] : void 0);
@@ -45640,11 +46599,11 @@ void main(){
       this.app = app;
       const I = app.input, cv = h("canvas", { width: 320, height: 320 });
       this.map = new Minimap(cv);
-      const quick = (a, label, key, pic) => h("button", { class: "quick", "aria-label": label, click: () => I.press(a) }, glyph(pic, "#dfeee8"), h("kbd", {}, key), h("span", {}, label));
+      const quick = (a, label2, key, pic) => h("button", { class: "quick", "aria-label": label2, click: () => I.press(a) }, glyph(pic, "#dfeee8"), h("kbd", {}, key), h("span", {}, label2));
       this.boss.append(this.bossName, h("div", { class: "bossline" }, this.bossLag, this.bossFill));
       this.boss.hidden = true;
       this.timer.hidden = true;
-      this.el = h("div", { class: "hud" }, this.who, this.boss, this.timer, h("div", { class: "corner" }, h("div", { class: "mapbox" }, h("div", { class: "rosace" }, h("div", { class: "rosace" }, cv))), h("div", { class: "mapname" }, this.zoneName), this.side), h("div", { class: "belt" }, this.life.el, h("div", { class: "mid" }, this.buffs, this.bar, h("div", { class: "xp", role: "presentation" }, this.xp)), this.res.el), h("nav", { class: "menu", "aria-label": "Panneaux" }, quick("inventory", "Sac", "I", UI_GLYPHS.bag), quick("wardrobe", "Garde-robe", "H", UI_GLYPHS.robe), quick("stables", "Montures", "G", UI_GLYPHS.mount), quick("talents", "Talents", "K", UI_GLYPHS.star), quick("journal", "Journal", "J", UI_GLYPHS.book), quick("beasts", "Bestiaire", "B", UI_GLYPHS.horns), quick("map", "Carte", "M", UI_GLYPHS.chart), quick("party", "Jouer à plusieurs", "O", UI_GLYPHS.folk), quick("gestures", "Gestes", "X", UI_GLYPHS.hand), quick("pause", "Pause", "Éch", UI_GLYPHS.gear)), this.touch, this.knob);
+      this.el = h("div", { class: "hud" }, this.who, this.boss, this.timer, h("div", { class: "corner" }, h("div", { class: "mapbox" }, h("div", { class: "rosace" }, h("div", { class: "rosace" }, cv))), h("div", { class: "mapname" }, this.zoneName), this.side), h("div", { class: "belt" }, this.life.el, h("div", { class: "mid" }, this.buffs, this.bar, h("div", { class: "xp", role: "presentation" }, this.xp)), this.res.el), h("nav", { class: "menu", "aria-label": "Panneaux" }, quick("inventory", "Sac", "I", UI_GLYPHS.bag), quick("wardrobe", "Garde-robe", "H", UI_GLYPHS.robe), quick("stables", "Montures", "G", UI_GLYPHS.mount), quick("talents", "Talents", "K", UI_GLYPHS.star), quick("journal", "Journal", "J", UI_GLYPHS.book), quick("codex", "Codex", "C", UI_GLYPHS.codex), quick("beasts", "Bestiaire", "B", UI_GLYPHS.horns), quick("map", "Carte", "M", UI_GLYPHS.chart), quick("party", "Jouer à plusieurs", "O", UI_GLYPHS.folk), quick("gestures", "Gestes", "X", UI_GLYPHS.hand), quick("pause", "Pause", "Éch", UI_GLYPHS.gear)), this.touch, this.knob);
       this.who.addEventListener("click", () => I.press("inventory"));
       this.el.hidden = true;
       app.root.append(this.el);
@@ -45732,8 +46691,8 @@ void main(){
       return e;
     }
     track() {
-      const g5 = this.app.game, list = g5.running().slice(0, 4), first = !list.length && !Object.keys(g5.hero.save.quests).length, far = (q2) => (q2.goal.type === "touch" || q2.goal.type === "talk") && q2.goal.at ? `${q2.goal.at}, ${ZONES[q2.zone].name}` : ZONES[q2.zone].name;
-      this.side.replaceChildren(...first ? [h("div", { class: "quest" }, h("b", {}, g5.town ? "Bienvenue à Haute-Cloche" : "Sans quête"), h("span", {}, g5.town ? "Parlez à ceux qui portent un point d’exclamation." : "On embauche à Haute-Cloche. Touche P pour y rentrer."))] : list.map((q2) => {
+      const g5 = this.app.game, list2 = g5.running().slice(0, 4), first = !list2.length && !Object.keys(g5.hero.save.quests).length, far = (q2) => (q2.goal.type === "touch" || q2.goal.type === "talk") && q2.goal.at ? `${q2.goal.at}, ${ZONES[q2.zone].name}` : ZONES[q2.zone].name;
+      this.side.replaceChildren(...first ? [h("div", { class: "quest" }, h("b", {}, g5.town ? "Bienvenue à Haute-Cloche" : "Sans quête"), h("span", {}, g5.town ? "Parlez à ceux qui portent un point d’exclamation." : "On embauche à Haute-Cloche. Touche P pour y rentrer."))] : list2.map((q2) => {
         const s2 = g5.quest(q2.id), n = g5.goalCount(q2);
         return h("div", { class: `quest${q2.main ? " main" : ""}${s2.state === "ready" ? " ready" : ""}` }, h("b", {}, q2.name), h("span", {}, s2.state === "ready" ? `Retournez voir ${midName(NPCS[q2.giver].name)}${homeOf(q2.giver) ? `, à ${townOf(q2.giver)}` : ""}` : `${q2.todo}${n > 1 ? `, ${s2.n} sur ${n}` : ""}`), h("i", {}, s2.state === "ready" ? "Haute-Cloche" : far(q2)));
       }), ...this.hunt());
@@ -46747,89 +47706,6 @@ void main(){
     return [T.el, info, legend2(["town", "Capitale"], ["wild", "Région"], ["dungeon", "Donjon"], ["rift", "Faille"], ["lead", "Quête principale"], ["shut", "Fermé"]), rose5()];
   }
 
-  // src/ui/Nave.ts
-  function nave2(A4, cls, label, foot = 0.13) {
-    const under = h("div", { class: "foot" }), dais2 = h("section", { class: "dais", "aria-label": label }, under), left = h("section", { class: "aisle west" }), right = h("section", { class: "aisle east" });
-    A4.scene.fit(dais2, foot);
-    A4.scene.handle(dais2);
-    return { el: h("div", { class: `nave ${cls}` }, dais2, h("div", { class: "aisles" }, left, right)), dais: dais2, left, right, foot: under };
-  }
-
-  // src/ui/Easel.ts
-  var known2 = /* @__PURE__ */ new Set();
-  var Easel = class _Easel {
-    constructor(root2) {
-      this.root = root2;
-    }
-    root;
-    boxes = /* @__PURE__ */ new Map();
-    jobs = [];
-    busy = false;
-    idle = 0;
-    /** The canvas of one place on the page. The same one comes back each time, and keeps its last picture until the next is ready. */
-    pic(place2, key, size, make) {
-      let b = this.boxes.get(place2);
-      if (!b) {
-        b = { box: h("canvas", { width: size, height: size }), key: "" };
-        this.boxes.set(place2, b);
-      }
-      if (b.key === key) return b.box;
-      b.key = key;
-      const { box } = b;
-      this.jobs = this.jobs.filter((j) => j.box !== box);
-      if (known2.has(key)) _Easel.lay(box, make());
-      else {
-        this.jobs.push({ key, make, box });
-        this.work();
-      }
-      return box;
-    }
-    /** How many are still to come. */
-    get left() {
-      return this.jobs.length;
-    }
-    static lay(box, c3) {
-      if (box.width !== c3.width || box.height !== c3.height) {
-        box.width = c3.width;
-        box.height = c3.height;
-      }
-      const g5 = box.getContext("2d");
-      g5.clearRect(0, 0, box.width, box.height);
-      g5.drawImage(c3, 0, 0);
-    }
-    work() {
-      if (this.busy) return;
-      this.busy = true;
-      this.idle = 0;
-      window.setTimeout(this.step, 16);
-    }
-    step = () => {
-      if (!this.root.isConnected) {
-        if (this.idle++ < 20) window.setTimeout(this.step, 30);
-        else {
-          this.busy = false;
-          this.jobs = [];
-          this.boxes.clear();
-        }
-        return;
-      }
-      const end = performance.now() + 7, H2 = innerHeight, seen = [], rest2 = [];
-      for (const j of this.jobs) {
-        const r = j.box.isConnected ? j.box.getBoundingClientRect() : null;
-        (r && r.width && r.bottom > 0 && r.top < H2 ? seen : rest2).push(j);
-      }
-      this.jobs = [...seen, ...rest2];
-      do {
-        const j = this.jobs.shift();
-        if (!j) break;
-        known2.add(j.key);
-        _Easel.lay(j.box, j.make());
-      } while (performance.now() < end);
-      if (this.jobs.length) window.setTimeout(this.step, 10);
-      else this.busy = false;
-    };
-  };
-
   // src/ui/Panels.ts
   var reward = (q2) => `${coins(q2.gold)} or, ${coins(q2.xp)} expérience${q2.item ? `, un objet ${RARITY[q2.item].label.toLowerCase()}` : ""}${q2.mount ? `, une monture : ${MOUNTS[q2.mount].name}` : ""}`;
   var speaker = (A4, id, words) => h("div", { class: "speaker" }, arch3(copy(A4.assets.npcBust(id)), "bust"), h("div", {}, h("p", { class: "job" }, NPCS[id].job), h("blockquote", {}, words)));
@@ -47474,129 +48350,6 @@ void main(){
     }
   };
 
-  // src/ui/Stable.ts
-  var comma = (n) => String(n).replace(".", ",");
-  var CHARGE = { trample: "Charge qui piétine", leap: "Bond qui assomme", toll: "Volée de cloche", quake: "Coup de poing sismique", bite: "Charge qui mord", glide: "Vol plané" };
-  var facts = (M4) => [`${comma(M4.speed)} fois votre allure`, CHARGE[M4.charge], ...M4.wade ? ["Traverse l’eau et la lave"] : M4.charge === "leap" || M4.charge === "glide" ? ["Franchit les falaises"] : [], ...M4.guard ? [`Encaisse ${Math.round(M4.guard * 100)} % des coups`, "Ne vous désarçonne jamais"] : [], ...M4.blaze ? ["Met le feu au sol"] : [], ...M4.mend ? [`Rend ${Math.round(M4.mend * 100)} % de vie par charge`] : [], ...M4.web ? ["Ralentit les ennemis autour"] : [], ...M4.storm || M4.mist && M4.wide ? ["La foudre tombe au bout de la charge"] : [], ...M4.aura ? ["Porte sa propre aura"] : [], ...M4.magnet ? ["Attire l’or"] : [], ...M4.lamp ? ["Éclaire plus loin"] : []];
-  var Stable = class {
-    constructor(app, seller) {
-      this.app = app;
-      this.seller = seller;
-      const sold = MOUNT_IDS.filter((m5) => seller && saleOf(m5)?.shop === seller);
-      this.pick = sold.find((m5) => !app.store.owns(m5)) ?? sold[0] ?? steedOf(app.game.hero.save);
-      this.N = nave2(app, "corral", "Votre héros en selle. Glissez pour le tourner.", 0.16);
-      this.el = this.N.el;
-      this.N.left.classList.add("ring");
-      this.N.right.classList.add("stalls");
-      this.easel = new Easel(this.el);
-      app.scene.drift = 0.14;
-      app.scene.face(0.12);
-      this.draw();
-    }
-    app;
-    seller;
-    el;
-    N;
-    pick;
-    msg = "";
-    up = null;
-    easel;
-    get save() {
-      return this.app.game.hero.save;
-    }
-    has(m5) {
-      return this.app.store.owns(m5);
-    }
-    hidden(m5) {
-      return !SHOWN.includes(m5) && !this.has(m5);
-    }
-    /** Up on whichever is picked. */
-    view() {
-      if (this.up === this.pick) return;
-      this.up = this.pick;
-      const C2 = this.app.scene, S4 = this.save, gear = { ...armed(S4), mount: this.pick };
-      C2.show(dressed(S4), gear);
-      C2.frameFor(gear);
-      if (MOUNTS[this.pick].far) C2.face(0.72);
-      C2.shade = this.hidden(this.pick);
-      C2.play("trot", 1, 0.7);
-    }
-    /** Where this one comes from, once its deeds are done. */
-    source(m5) {
-      const F = MOUNTS[m5].from, g5 = this.app.game, fit2 = worthy(m5, this.app.store.data), many2 = stepsOf(m5).length > 0;
-      if ("secret" in F) return F.secret;
-      if ("deed" in F) return "Personne ne la vend, personne ne la donne. Elle viendra d’elle-même, le jour où ce sera fait.";
-      if ("level" in F) return F.level > 1 ? `Elle rejoint ceux qui atteignent le niveau ${F.level}. Vous êtes au niveau ${g5.hero.level}.` : "Elle vous attend depuis le premier jour.";
-      if ("shop" in F) return `${many2 && !fit2 ? "Ensuite, en vente" : "En vente"} chez ${midName(NPCS[F.shop].name)}, ${NPCS[F.shop].job.toLowerCase()} à ${townOf(F.shop)}, pour ${coins(F.price)} or.`;
-      const q2 = questById(F.quest), s2 = g5.quest(q2.id), who = NPCS[q2.giver], at3 = townOf(q2.giver);
-      return s2?.state === "ready" ? `Quête « ${q2.name} » accomplie : ${who.name} vous attend à ${at3}.` : s2 ? `Au bout de la quête « ${q2.name} », en cours : ${s2.n} sur ${g5.goalCount(q2)}.` : !fit2 ? `Ensuite, ${who.name}, à ${at3}, vous parlera d’elle. Pas avant.` : `Au bout de la quête « ${q2.name} », que donne ${who.name}, à ${at3}${g5.due(q2) ? "." : ", un peu plus tard dans votre histoire."}`;
-    }
-    /** What it asks first, and how far along that is. */
-    steps(m5) {
-      const D2 = this.app.store.data, S4 = stepsOf(m5);
-      if (!S4.length) return null;
-      return h("ul", { class: "deeds" }, ...S4.map((s2) => {
-        const n = reached(s2, D2), done = n >= s2.need;
-        return h("li", { class: done ? "done" : "" }, h("span", {}, s2.what), s2.need > 1 && !done ? h("b", {}, `${coins(n)} sur ${coins(s2.need)}`) : done ? h("b", {}, "Fait") : null, h("i", { style: `--v:${Math.round(n / s2.need * 100)}%` }));
-      }));
-    }
-    icon(m5) {
-      const dye = this.save.look.dye, c3 = this.easel.pic(m5, `m:${m5}:${dye}`, 144, () => this.app.assets.mountIcon(m5, dye));
-      c3.classList.toggle("shade", this.hidden(m5));
-      return h("span", { class: "pic" }, c3);
-    }
-    tile(m5) {
-      const M4 = MOUNTS[m5], F = saleOf(m5), K3 = this.has(m5), dark2 = this.hidden(m5), on = steedOf(this.save) === m5, D2 = this.app.store.data, G10 = gradeOf(m5), w2 = way(m5, D2), tag = on ? "En selle" : K3 ? "" : dark2 ? "Secret" : w2 < 1 ? `${Math.floor(w2 * 100)} %` : F ? `${coins(F.price)} or` : "level" in M4.from ? `Niveau ${M4.from.level}` : "Quête";
-      return h("button", { class: `beast ${G10}${K3 ? "" : " away"}${this.pick === m5 ? " on" : ""}${on ? " rides" : ""}`, style: `--g:${GRADES[G10].color}`, "aria-pressed": this.pick === m5, click: () => {
-        this.pick = m5;
-        this.msg = "";
-        this.app.audio.play("equip", 0.4);
-        this.draw();
-      } }, this.icon(m5), h("b", {}, dark2 ? "???" : M4.name), h("i", {}, tag));
-    }
-    card() {
-      const m5 = this.pick, M4 = MOUNTS[m5], g5 = this.app.game, S4 = this.save, K3 = this.has(m5), dark2 = this.hidden(m5), F = saleOf(m5), G10 = GRADES[gradeOf(m5)], fit2 = worthy(m5, this.app.store.data), on = steedOf(S4) === m5, near3 = !!F && g5.within(F.shop), hunted = S4.hunt === m5, say = (e, ok) => {
-        this.msg = e ?? ok;
-        this.draw();
-      };
-      const word = this.msg || (near3 && F && !K3 && fit2 && S4.gold < F.price ? `Il vous manque ${coins(F.price - S4.gold)} or.` : "");
-      return [
-        h("h2", {}, dark2 ? "Quelqu’un" : M4.name),
-        dark2 ? null : h("p", { class: "grade", style: `--g:${G10.color}` }, G10.name),
-        dark2 ? h("p", {}, this.source(m5)) : h("p", { class: "lore" }, M4.blurb),
-        dark2 ? null : h("ul", { class: "facts" }, ...facts(M4).map((t) => h("li", {}, t))),
-        K3 || dark2 ? null : this.steps(m5),
-        K3 || dark2 ? null : h("p", { class: "hint" }, this.source(m5)),
-        h(
-          "div",
-          { class: "row" },
-          K3 ? h("button", { class: "btn gold", disabled: on, click: () => {
-            g5.saddle(m5);
-            say(null, "Elle viendra au prochain sifflet, touche V.");
-          } }, on ? "Déjà en selle" : "Choisir cette monture") : near3 && F ? h("button", { class: "btn gold", disabled: !fit2 || S4.gold < F.price, click: () => say(g5.adopt(m5), "Elle est à vous. Et réciproquement.") }, `Acheter pour ${coins(F.price)} or`) : null,
-          !K3 && !dark2 && stepsOf(m5).length && !fit2 ? h("button", { class: "btn", "aria-pressed": hunted, click: () => {
-            g5.track(hunted ? null : m5);
-            say(null, hunted ? "" : "Sa piste reste affichée à droite de l’écran.");
-          } }, hunted ? "Ne plus suivre sa piste" : "Suivre sa piste") : null,
-          S4.steed && S4.equip.bridle?.mount && S4.equip.bridle.mount !== S4.steed ? h("button", { class: "btn", click: () => {
-            g5.saddle(null);
-            say(null, "Vous montez de nouveau selon votre bride.");
-          } }, "Suivre ma bride") : null
-        ),
-        h("p", { class: this.msg.startsWith("Pas") || !this.msg && word ? "warn" : "known", role: "status" }, word)
-      ];
-    }
-    draw() {
-      const { left, right } = this.N, top = right.scrollTop, own = this.app.store.mounts.length, N5 = this.seller && NPCS[this.seller], sold = MOUNT_IDS.filter((m5) => this.seller && saleOf(m5)?.shop === this.seller), rest2 = MOUNT_IDS.filter((m5) => !sold.includes(m5)), away = rest2.filter((m5) => !this.has(m5)), D2 = this.app.store.data;
-      const group = (t, sub2, l, c3 = "") => l.length ? [h("h3", c3 ? { style: `color:${c3}` } : {}, t, sub2 ? h("small", {}, sub2) : null), h("div", { class: "stall" }, ...l.map((m5) => this.tile(m5)))] : [];
-      const about = { legendaire: "De très longs exploits, et rien d’autre", epique: "Un exploit, puis quelqu’un vous parlera d’elles", rare: "Le marchand attend de voir ce que vous valez", commune: "Contre de l’or" };
-      left.replaceChildren(...this.card().filter((x) => x !== null));
-      right.replaceChildren(h("p", { class: "purse" }, h("span", {}, `${own} monture${own > 1 ? "s" : ""} sur ${MOUNT_IDS.length}`)), ...N5 ? group(`Chez ${N5.name}`, N5.job, sold) : [], ...group("Les vôtres", "", rest2.filter((m5) => this.has(m5))), ...["legendaire", "epique", "rare", "commune"].flatMap((k) => group(GRADES[k].many, about[k], away.filter((m5) => gradeOf(m5) === k && !this.hidden(m5)).sort((a, b) => way(b, D2) - way(a, D2)), GRADES[k].color)), ...group("À découvrir", "", away.filter((m5) => this.hidden(m5))));
-      right.scrollTop = top;
-      this.view();
-    }
-  };
-
   // src/ui/Story.ts
   var GIANT = { prieur: "Anselme", mere: "Ysmère", dragon: "Kharn-Aza", oeil: "L’Œil sans Fond", comtesse: "Vespre", aude: "Aude la Première" };
   var THINGS = { stele: "Stèle de bronze", arret: "Arrêt du tribunal", carnet: "Carnet d’Aubin", livre: "Livre de bord", acte: "Acte de vente", canif: "Gravé au canif" };
@@ -48196,360 +48949,8 @@ void main(){
     } }, "Revenir à l’arbre")));
   }
 
-  // src/ui/Wardrobe.ts
-  var cap = (s2) => s2.charAt(0).toUpperCase() + s2.slice(1);
-  var KEEP = 6;
-  var slotName = (k) => SLOT_NAME[k === "arm" ? "weapon" : k];
-  var dungeon2 = (z) => ZONES[z].name;
-  var chance = (p2) => p2 >= 0.5 ? "1 chance sur 2" : `1 chance sur ${Math.round(1 / p2)}`;
-  var tint = (id) => {
-    const e = lookEntry(id);
-    return e.secret ? SECRET.text : RARITY[e.rarity].text;
-  };
-  var featOf = (id) => FEATS.find((f) => f.gives.includes(id));
-  var Wardrobe = class {
-    constructor(app, first) {
-      this.app = app;
-      const S4 = app.game.hero.save;
-      this.draft = { ...S4.mog };
-      this.dye = S4.look.dye;
-      this.plume = { ...S4.wings };
-      if (first) this.tab = first;
-      this.N = nave2(app, "wardrobe", "Votre héros. Glissez pour le tourner.", 0.31);
-      this.el = this.N.el;
-      this.N.foot.classList.add("stand");
-      this.easel = new Easel(this.el);
-      app.scene.drift = 0;
-      app.scene.face(0.32);
-      this.draw();
-    }
-    app;
-    el;
-    N;
-    tab = "pieces";
-    slot = "helm";
-    /** Family of weapons on the page. */
-    kin = null;
-    draft;
-    dye;
-    /** Something tried on without owning it. */
-    peek = [];
-    info = null;
-    set = null;
-    all = true;
-    msg = "";
-    /** Wings in the mirror: those worn, or tried on before their time. */
-    plume;
-    easel;
-    was = "";
-    view = null;
-    get save() {
-      return this.app.game.hero.save;
-    }
-    // ---- mirror ------------------------------------------------------------------------------------
-    look() {
-      const S4 = this.save, mog = { ...this.draft };
-      for (const id of this.peek) mog[mogSlotOf(id)] = id;
-      const l = dressed(S4, mog, this.dye), g5 = armed(S4, false, mog, true);
-      if (this.peek.some(isShield)) g5.shield = this.peek.find(isShield);
-      g5.wings = this.tab === "wings" ? wingsOf(S4, this.plume, WING_FULL) : wingsOf(S4);
-      return { l, g: g5 };
-    }
-    /** The hero on the dais wears what is chosen, and swings a weapon just picked. */
-    mirror() {
-      const C2 = this.app.scene, { l, g: g5 } = this.look(), key = `${lookKey(l)}|${g5.weapon}|${g5.shield}|${g5.wings?.form}${g5.wings?.level}`;
-      if (this.was !== key) {
-        const old = this.was;
-        this.was = key;
-        C2.show(l, g5);
-        const w2 = kindOf(g5.weapon);
-        if (old && w2 && old.split("|")[1] !== g5.weapon) {
-          const st2 = WEAPONS[w2].style;
-          C2.play(st2 === "slash" ? "slash" : st2 === "chop" ? "chop" : "cast", 0.7);
-        }
-      }
-      C2.frameFor(g5, this.tab === "wings");
-      if (this.view !== this.tab) {
-        if (this.tab === "wings") C2.face(Math.PI * 0.94);
-        else if (this.view === "wings") C2.face(0.32);
-        this.view = this.tab;
-      }
-    }
-    // ---- pieces ------------------------------------------------------------------------------------
-    /** Same worth together, treasures last. */
-    order = (a, b) => {
-      const w2 = (i) => {
-        const e = lookEntry(i);
-        return RARITIES.indexOf(e.rarity) * 100 + (e.secret ? 500 : 0) + (e.boss ? 50 : 0) + e.min;
-      };
-      return w2(a) - w2(b);
-    };
-    looks(k) {
-      return ALL_LOOKS.filter((i) => mogSlotOf(i) === k && suits(this.save, i)).sort(this.order);
-    }
-    pick(id) {
-      const K3 = this.app.store.knows(id);
-      this.info = id;
-      this.msg = "";
-      if (K3) {
-        this.draft[mogSlotOf(id)] = id;
-        this.peek = [];
-      } else this.peek = [id];
-      this.app.audio.play("equip", 0.4);
-      this.draw();
-    }
-    /** A picture that takes its place when it is painted, and keeps it while the page around it changes. */
-    art(where, id) {
-      return this.easel.pic(`${where}:${id}`, `${id}:${this.dye}`, 112, () => lookPic(this.app.assets, id, this.dye));
-    }
-    /** Somebody wearing a whole outfit. */
-    face(where, s2, cls = this.save.look.cls) {
-      const l = { ...dressed(this.save, Object.fromEntries(PIECES.map((p2) => [p2, pieceLook(s2, p2)])), this.dye), cls };
-      return this.easel.pic(where, lookKey(l), 128, () => this.app.assets.portrait(l));
-    }
-    tile(id) {
-      const e = lookEntry(id), K3 = this.app.store.knows(id), on = this.draft[mogSlotOf(id)] === id;
-      return h("button", { class: `cell r-${e.rarity}${e.secret ? " secret" : ""}${K3 ? "" : " unknown"}${on ? " on" : ""}${this.info === id ? " seen" : ""}`, "aria-label": `${e.name}${K3 ? "" : ", pas encore trouvée"}`, title: e.name, "aria-pressed": on, click: () => this.pick(id) }, this.art("grid", id));
-    }
-    rail() {
-      const S4 = this.save;
-      return h("nav", { class: "rail", "aria-label": "Emplacements" }, ...mogSlots(S4).map((k) => {
-        const m5 = this.draft[k], id = m5 && m5 !== "none" ? m5 : worn(S4, k), blank2 = slotGlyph(k === "arm" ? "weapon" : k);
-        return h("button", { class: `rail-row${this.slot === k && this.tab === "pieces" ? " on" : ""}${m5 ? " changed" : ""}`, "aria-pressed": this.slot === k && this.tab === "pieces", click: () => {
-          this.slot = k;
-          this.tab = "pieces";
-          this.peek = [];
-          this.info = null;
-          this.msg = "";
-          this.draw();
-        } }, h("span", { class: "cell" }, m5 === "none" || !id ? blank2 : this.art(k, id)), h("span", {}, h("b", {}, slotName(k)), h("i", {}, m5 === "none" ? "Masqué" : m5 ? lookEntry(m5).name : id ? "Équipement porté" : "Vide")));
-      }));
-    }
-    /** Where to find an appearance. */
-    source(id) {
-      const e = lookEntry(id), D2 = this.app.store.data, f = featOf(id), out = [];
-      if (f) {
-        const n = progress(f, D2);
-        out.push(h("p", { class: "hint" }, h("b", {}, `Défi « ${f.name} » : `), f.what), h("div", { class: "gauge" }, h("i", { style: `width:${n / f.need * 100}%` })), h("p", { class: "dim" }, `${n} sur ${f.need}`));
-      } else if (e.boss) out.push(h("p", { class: "hint" }, h("b", {}, "Butin rarissime : "), `${BOSSES[e.boss].name}, dans son antre, au fond d’une faille ou à l’Arbre aux Épreuves.`));
-      else if (e.zone) out.push(h("p", { class: "hint" }, h("b", {}, "Trouvaille rarissime : "), `${dungeon2(e.zone)}, dans les coffres, sur les champions ou sur le maître des lieux.`));
-      else {
-        const z = HAUNTS[e.theme].filter((q2) => q2 !== "faille").map((q2) => ZONES[q2].name);
-        out.push(h("p", { class: "hint" }, h("b", {}, "Butin : "), `à partir du niveau ${e.min}${z.length ? `, plus souvent ici : ${z.join(", ")}` : ", partout"}.`));
-      }
-      return out;
-    }
-    card() {
-      const id = this.info;
-      if (!id) return h("p", { class: "dim" }, "Touchez une apparence pour l’essayer. Celles qui restent dans l’ombre peuvent être essayées, pas encore portées.");
-      const e = lookEntry(id), K3 = this.app.store.knows(id), p2 = parsePiece(id);
-      return h("div", { class: "look-card", style: `--r:${tint(id)}` }, h("h3", {}, e.name), h("p", {}, `${e.secret ? "Apparence secrète" : RARITY[e.rarity].label}${p2 ? `, ${SETS[p2.set].name}` : isArm(id) ? `, ${WEAPONS[ARM_LOOKS[id].type].name}` : ", bouclier"}`), h("p", { class: "lore" }, e.lore), isArm(id) ? h("p", { class: "charm" }, `Effet : ${charmText(id)}.`) : null, ...K3 ? [h("p", { class: "known" }, "Dans votre garde-robe.")] : this.source(id));
-    }
-    pieces() {
-      const k = this.slot, kin = this.kin ?? kindOf(this.draft.arm ?? worn(this.save, "arm")) ?? "sword", whole2 = this.looks(k), l = k === "arm" ? whole2.filter((i) => kindOf(i) === kin) : whole2, n = l.filter((i) => this.app.store.knows(i)).length, S4 = this.save, it = S4.equip[k === "arm" ? "weapon" : k], set = (m5) => {
-        if (m5) this.draft[k] = m5;
-        else delete this.draft[k];
-        this.peek = [];
-        this.info = null;
-        this.msg = "";
-        this.draw();
-      };
-      return h(
-        "section",
-        { class: "closet" },
-        h("div", { class: "head" }, h("h3", {}, `${k === "arm" ? cap(WEAPONS[kin].name) : slotName(k)}, ${n} sur ${l.length}`), h("label", { class: "tick" }, h("input", { type: "checkbox", checked: !this.all, change: (e) => {
-          this.all = !e.target.checked;
-          this.draw();
-        } }), "Trouvées seulement")),
-        h("div", { class: "row" }, h("button", { class: `mini${this.draft[k] ? "" : " on"}`, "aria-pressed": !this.draft[k], click: () => set(void 0) }, it ? itemPic(this.app.assets, it, this.dye) : null, "Équipement porté"), k === "arm" ? null : h("button", { class: `mini${this.draft[k] === "none" ? " on" : ""}`, "aria-pressed": this.draft[k] === "none", click: () => set("none") }, "Masquer")),
-        ...k === "arm" ? [h("div", { class: "row kins", role: "group", "aria-label": "Familles d’armes" }, ...WEAPON_IDS.map((w2) => h("button", { class: `mini${w2 === kin ? " on" : ""}`, "aria-pressed": w2 === kin, click: () => {
-          this.kin = w2;
-          this.info = null;
-          this.draw();
-        } }, cap(WEAPONS[w2].name)))), h("p", { class: "dim" }, it?.weapon && this.draft.arm && kindOf(this.draft.arm) !== it.weapon ? `Votre ${WEAPONS[it.weapon].name} se tient et se manie comme une arme de la famille « ${WEAPONS[kindOf(this.draft.arm)].name} ». Ses coups et ses statistiques ne changent pas.` : "N’importe quelle arme peut prendre l’apparence et les gestes d’une autre. Ses coups et ses statistiques ne changent pas.")] : [],
-        h("div", { class: "grid" }, ...l.filter((i) => this.all || this.app.store.knows(i)).map((i) => this.tile(i))),
-        this.card()
-      );
-    }
-    // ---- whole outfits -----------------------------------------------------------------------------
-    dress(s2) {
-      const ids = PIECES.map((p2) => pieceLook(s2, p2)), K3 = ids.filter((i) => this.app.store.knows(i));
-      this.set = s2;
-      this.info = null;
-      this.msg = "";
-      for (const i of K3) this.draft[mogSlotOf(i)] = i;
-      this.peek = K3.length === 4 ? [] : ids;
-      this.app.audio.play("equip", 0.4);
-      this.draw();
-    }
-    suitsTab() {
-      const l = SETS_IDS.filter((s3) => suits(this.save, pieceLook(s3, "armor"))).sort((a, b) => this.order(pieceLook(a, "armor"), pieceLook(b, "armor"))), s2 = this.set, d = s2 && SETS[s2];
-      return h("section", { class: "closet" }, h("div", { class: "figures" }, ...l.map((x) => {
-        const n = PIECES.filter((p2) => this.app.store.knows(pieceLook(x, p2))).length, id = pieceLook(x, "armor"), c3 = this.face(`fig:${x}`, x);
-        return h("button", { class: `figure${n ? "" : " unknown"}${s2 === x ? " on" : ""}${SETS[x].secret ? " secret" : ""}`, "aria-pressed": s2 === x, click: () => this.dress(x) }, c3, h("b", { style: `color:${tint(id)}` }, SETS[x].name), h("i", {}, `${n} sur 4`));
-      })), s2 && d ? h("div", { class: "look-card", style: `--r:${tint(pieceLook(s2, "armor"))}` }, h("h3", {}, d.name), h("p", { class: "lore" }, d.lore), h("ul", { class: "parts" }, ...PIECES.map((p2, i) => {
-        const id = pieceLook(s2, p2), K3 = this.app.store.knows(id);
-        return h("li", { class: K3 ? "known" : "dim" }, `${SLOT_NAME[p2]} : ${d.parts[i]}${K3 ? "" : ", à trouver"}`);
-      })), ...PIECES.every((p2) => this.app.store.knows(pieceLook(s2, p2))) ? [] : this.source(pieceLook(s2, "armor"))) : h("p", { class: "dim" }, "Touchez une tenue pour l’enfiler d’un coup. Les pièces qui vous manquent sont seulement essayées."));
-    }
-    // ---- wings -------------------------------------------------------------------------------------
-    /** Take these wings if they have come out, otherwise only show them in the mirror. */
-    grow(o) {
-      const S4 = this.save, top = wingRight(S4), need = o.age === void 0 ? WING_FROM : WING_FROM + o.age * 10;
-      this.plume = o;
-      this.msg = "";
-      if (top >= need || top && o.off) this.app.game.plume(o);
-      else this.app.audio.play("equip", 0.4);
-      this.draw();
-    }
-    wings() {
-      const S4 = this.save, o = this.plume, top = wingRight(S4), form = o.form ?? WING_OF[S4.look.cls], own = WING_OF[S4.look.cls], L4 = S4.level, l = dressed(S4, this.draft, this.dye), need = o.age === void 0 ? WING_FROM : WING_FROM + o.age * 10, show = o.age === void 0 ? Math.max(WING_FROM, L4) : need, without = (k) => {
-        const c3 = { ...o };
-        delete c3[k];
-        return c3;
-      };
-      return h(
-        "section",
-        { class: "closet" },
-        h("h3", {}, "Ailes"),
-        h("p", { class: "dim" }, top >= WING_FULL ? "Toutes les formes et toutes les tailles vous sont ouvertes." : top ? `Elles grandissent à chaque niveau et changent tous les dix niveaux, jusqu’au ${WING_FULL}. Vous êtes au niveau ${L4}.` : `Elles s’ouvriront au niveau ${WING_FROM} et grandiront jusqu’au ${WING_FULL}. Vous êtes au niveau ${L4} : essayez-les en attendant.`),
-        h("div", { class: "gauge" }, h("i", { style: `width:${Math.min(100, top >= WING_FULL ? 100 : L4 < WING_FROM ? L4 / WING_FROM * 100 : (L4 - WING_FROM) / (WING_FULL - WING_FROM) * 100)}%` })),
-        h("div", { class: "figures" }, ...WING_FORMS.map((f) => h("button", { class: `figure${form === f && !o.off ? " on" : ""}`, "aria-pressed": form === f && !o.off, click: () => {
-          const c3 = without("off");
-          c3.form = f;
-          this.grow(c3);
-        } }, this.easel.pic(`wing:${f}`, `${f}:${show}:${lookKey(l)}`, 176, () => this.app.assets.shoot(this.app.assets.hero(l, { weapon: null, shield: null, mount: null, wings: { form: f, level: show } }), { w: 88, h: 88, angle: Math.PI * 1.22, height: 2.5 + (show - WING_FROM) * 0.02, at: 1.2 })), h("b", { style: `color:${WINGS[f].color}` }, WINGS[f].name), h("i", {}, f === own ? "De votre vocation" : "Au choix")))),
-        h("h3", {}, "Taille"),
-        h("div", { class: "row" }, h("button", { class: `mini${o.age === void 0 && !o.off ? " on" : ""}`, "aria-pressed": o.age === void 0 && !o.off, click: () => {
-          const c3 = without("age");
-          delete c3.off;
-          this.grow(c3);
-        } }, "Au fil des niveaux"), ...WING_AGES.map((a, i) => h("button", { class: `mini${o.age === i && !o.off ? " on" : ""}${top >= WING_FROM + i * 10 ? "" : " later"}`, "aria-pressed": o.age === i && !o.off, click: () => {
-          const c3 = without("off");
-          c3.age = i;
-          this.grow(c3);
-        } }, `${cap(a)}, ${WING_FROM + i * 10}`)), h("button", { class: `mini${o.off ? " on" : ""}`, "aria-pressed": !!o.off, click: () => this.grow(need > top ? { ...S4.wings, off: true } : { ...o, off: true }) }, "Masquer")),
-        h("div", { class: "look-card", style: `--r:${WINGS[form].color}` }, h("h3", {}, WINGS[form].name), h("p", { class: "lore" }, WINGS[form].blurb), h("p", { class: top >= need ? "known" : "hint" }, o.off ? "Repliées et invisibles." : top >= need ? "Portées. Changer d’ailes est gratuit, en ville comme ailleurs." : `Simple essayage : il faut le niveau ${need}.`))
-      );
-    }
-    // ---- feats and treasures -----------------------------------------------------------------------
-    reward(ids, done) {
-      const id = ids.find((i) => i.endsWith("/armor")) ?? ids[0], p2 = parsePiece(id), c3 = p2 ? this.face(`deed:${ids[0]}`, p2.set, SETS[p2.set].cls ?? void 0) : this.art("deed", id);
-      return h("span", { class: `cell ${lookEntry(id).secret ? "secret" : "r-mythic"}${done ? "" : " unknown"}` }, c3);
-    }
-    show(ids) {
-      const fit2 = ids.filter((i) => suits(this.save, i));
-      this.peek = fit2;
-      this.msg = fit2.length ? "" : "Cette apparence est taillée pour une autre vocation.";
-      this.draw();
-    }
-    secrets() {
-      const D2 = this.app.store.data, K3 = (l) => l.every((i) => this.app.store.knows(i)), row = (ids, name, gives, body3, done) => h("button", { class: `deed${done ? " done" : ""}`, click: () => this.show(ids) }, this.reward(ids, done || K3(ids)), h("span", {}, h("b", {}, name), h("i", {}, gives), ...body3));
-      const feat = (f) => {
-        const n = progress(f, D2), p2 = parsePiece(f.gives[0]), done = !!D2.feats[f.id];
-        return row(f.gives, f.name, `${p2 ? `Tenue entière « ${SETS[p2.set].name} »` : lookEntry(f.gives[0]).name}`, [h("span", {}, f.what), done ? h("span", { class: "known" }, "Accompli.") : h("span", { class: "tally" }, h("span", { class: "gauge" }, h("i", { style: `width:${n / f.need * 100}%` })), `${n} sur ${f.need}`)], done);
-      };
-      const luck = (k) => D2.luck[k] ?? 0, tries = (n) => n ? ` ${n} essai${n > 1 ? "s" : ""} manqué${n > 1 ? "s" : ""} : vos chances sont multipliées par ${boost(n).toFixed(2).replace(/\.?0+$/, "").replace(".", ",")}.` : "";
-      const boss2 = (b) => {
-        const H2 = HOARDS[b], ids = PIECES.map((p2) => pieceLook(H2.set, p2)), q2 = luck(`tenue:${b}`), done = K3(ids), w2 = luck(`arme:${b}`), all = K3(H2.arms);
-        return [
-          row(ids, SETS[H2.set].name, `Tenue entière sur ${BOSSES[b].name}`, [done ? h("span", { class: "known" }, "Trouvée.") : h("span", {}, `${chance(Math.min(0.5, RARE.lair * boost(q2)))} dans son antre, ${chance(Math.min(0.5, RARE.tree[4] * boost(q2)))} à l’arbre en Abîme.${tries(q2)}`)], done),
-          row(H2.arms, H2.arms.map((a) => lookEntry(a).name).join(" et "), `${H2.arms.length > 1 ? "Objets mythiques" : "Objet mythique"} sur ${BOSSES[b].name}`, [all ? h("span", { class: "known" }, H2.arms.length > 1 ? "Trouvés." : "Trouvé.") : h("span", {}, `Aux mêmes chances que sa tenue, tirées à part.${tries(w2)}`)], all)
-        ];
-      };
-      const relics = Object.entries(RELICS).map(([z, id]) => {
-        const n = luck(`lieu:${z}`), done = K3([id]);
-        return row([id], lookEntry(id).name, dungeon2(z), [done ? h("span", { class: "known" }, "Trouvé.") : h("span", {}, `Par coffre, ${chance(Math.min(0.5, RARE.chest * boost(n)))} ; par champion, ${chance(Math.min(0.5, RARE.champion * boost(n)))} ; sur le maître des lieux, ${chance(Math.min(0.5, RARE.boss * boost(n)))}.${tries(n)}`)], done);
-      });
-      return h("section", { class: "closet deeds" }, h("h3", {}, `Défis, ${FEATS.filter((f) => D2.feats[f.id]).length} sur ${FEATS.length}`), ...FEATS.map(feat), h("h3", {}, "Trésors des boss"), h("p", { class: "dim" }, "Chaque essai manqué augmente vos chances au suivant."), ...BOSS_IDS.flatMap(boss2), h("h3", {}, "Curiosités des donjons"), ...relics);
-    }
-    // ---- frame -------------------------------------------------------------------------------------
-    apply() {
-      const g5 = this.app.game, e = g5.restyle(this.draft, this.dye);
-      this.msg = e ?? "C’est fait. Vous voilà quelqu’un d’autre.";
-      this.draw();
-    }
-    outfits() {
-      const S4 = this.save, name = h("input", { type: "text", maxlength: 18, placeholder: "Nom de la tenue", "aria-label": "Nom de la tenue", spellcheck: "false", autocomplete: "off" });
-      return h(
-        "div",
-        { class: "kept" },
-        ...S4.outfits.map((o, i) => h("span", { class: "keep" }, h("button", { class: "mini", click: () => {
-          this.draft = { ...o.mog };
-          this.dye = o.dye;
-          this.peek = [];
-          this.msg = "";
-          this.draw();
-        } }, o.name), sure("×", "Effacer ?", () => {
-          S4.outfits.splice(i, 1);
-          this.app.store.write();
-          this.draw();
-        }, "mini drop"))),
-        S4.outfits.length < KEEP ? h("form", { class: "keep", submit: (e) => {
-          e.preventDefault();
-          S4.outfits.push({ name: name.value.trim() || `Tenue ${S4.outfits.length + 1}`, mog: { ...this.draft }, dye: this.dye });
-          this.app.store.write();
-          this.draw();
-        } }, name, h("button", { type: "submit", class: "mini" }, "Garder")) : null
-      );
-    }
-    draw() {
-      const g5 = this.app.game, S4 = this.save, N5 = this.N, top = N5.right.querySelector(".closet")?.scrollTop ?? 0, was = this.el.dataset.tab, cost = g5.mogCost(this.draft, this.dye), same = this.dye === S4.look.dye && JSON.stringify(Object.entries(this.draft).sort()) === JSON.stringify(Object.entries(S4.mog).sort()), V15 = NPCS.tailor, tried = this.peek.some((i) => !this.app.store.knows(i));
-      const go = (t, s2) => h("button", { class: `tab${this.tab === t ? " on" : ""}`, "aria-pressed": this.tab === t, click: () => {
-        this.tab = t;
-        this.peek = [];
-        this.msg = "";
-        this.draw();
-      } }, s2);
-      this.el.dataset.tab = this.tab;
-      const word = this.msg || (tried ? "Simple essayage : ce qui vous manque ne sera pas appliqué." : g5.town ? "" : `Pour appliquer, voyez ${V15.name}, ${V15.job.toLowerCase()} à Haute-Cloche.`);
-      N5.left.replaceChildren(h("h3", {}, "Emplacements"), this.rail(), h("h3", {}, "Tenues gardées"), this.outfits(), h("p", { class: "dim" }, `${this.app.store.looks.length} apparences trouvées sur ${ALL_LOOKS.length}.`));
-      N5.foot.replaceChildren(
-        h("p", { class: this.msg.startsWith("C’est") ? "known" : "warn", role: "status" }, word),
-        h("div", { class: "swatches" }, ...DYES.map((d, i) => h("button", { class: `sw${i === this.dye ? " on" : ""}`, style: `--c:${d[0]}`, title: DYE_NAMES[i], "aria-label": `Teinture : ${DYE_NAMES[i]}`, "aria-pressed": i === this.dye, click: () => {
-          this.dye = i;
-          this.msg = "";
-          this.draw();
-        } }))),
-        h("div", { class: "row" }, h("button", { class: "btn gold", disabled: same || !g5.town, click: () => this.apply() }, cost ? `Appliquer pour ${coins(cost)} or` : "Appliquer"), h("button", { class: "btn", disabled: same && !this.peek.length, click: () => {
-          this.draft = { ...S4.mog };
-          this.dye = S4.look.dye;
-          this.peek = [];
-          this.msg = "";
-          this.draw();
-        } }, "Annuler"), h("button", { class: "btn", disabled: !Object.keys(this.draft).length, click: () => {
-          this.draft = {};
-          this.peek = [];
-          this.msg = "";
-          this.draw();
-        } }, "Tout ôter"))
-      );
-      const page = this.tab === "pieces" ? this.pieces() : this.tab === "suits" ? this.suitsTab() : this.tab === "wings" ? this.wings() : this.secrets(), card2 = page.querySelector(":scope > .look-card");
-      N5.right.replaceChildren(h("div", { class: "tabs" }, go("pieces", "Pièces"), go("suits", "Tenues"), go("wings", "Ailes"), go("secrets", "Défis et trésors")), page, card2 ?? "");
-      if (was === this.tab) page.scrollTop = top;
-      this.mirror();
-    }
-  };
-  function galaCard(id, how) {
-    const M4 = MOUNTS[id], R10 = GRADES[gradeOf(id)];
-    return h("div", { class: "gala", style: `--k:${R10.color};--g:${R10.glow}`, role: "status" }, h("div", { class: "veil" }), h("div", { class: "title" }, h("i", {}, `Monture ${R10.name.toLowerCase()}`), h("b", {}, M4.name), h("span", {}, M4.blurb), h("small", {}, `${how}. Elle répondra désormais au sifflet, touche V.`)));
-  }
-  function unlockCard(app, u) {
-    if (u.mount) {
-      const M4 = MOUNTS[u.mount], R10 = GRADES[gradeOf(u.mount)], p3 = app.assets.mount(u.mount, app.game.hero.save.look.dye);
-      return h("div", { class: "unlock thing", style: `--k:${R10.color}`, role: "status" }, arch3(copy(app.assets.shoot(p3, { w: 160, h: 200, angle: 0.42, height: p3.art.height * 1.15, at: p3.art.height * 0.46, dpr: 1.5 }))), h("div", {}, h("i", {}, gradeOf(u.mount) === "commune" ? u.title : `Monture ${R10.name.toLowerCase()}`), h("b", {}, M4.name), h("span", {}, M4.blurb), h("small", {}, "À choisir dans les écuries, touche G.")));
-    }
-    const S4 = app.game.hero.save, p2 = parsePiece(u.looks[0]), A4 = app.assets, name = p2 ? SETS[p2.set].name : lookEntry(u.looks[0]).name, col = tint(u.looks[0]);
-    let pic;
-    if (p2) {
-      const mog = Object.fromEntries(u.looks.map((l2) => [mogSlotOf(l2), l2])), l = { ...dressed(S4, mog), cls: SETS[p2.set].cls ?? S4.look.cls };
-      pic = A4.shoot(A4.hero(l, { weapon: null, shield: null, mount: null }), { w: 190, h: 210, angle: 0.5, height: 2.3, at: 1.02, dpr: 1.5 });
-    } else pic = lookPic(A4, u.looks[0], S4.look.dye, 160);
-    return h("div", { class: `unlock${p2 ? "" : " thing"}`, style: `--k:${col}`, role: "status" }, arch3(copy(pic)), h("div", {}, h("i", {}, u.title), h("b", {}, name), h("span", {}, u.how === name ? p2 ? SETS[p2.set].lore : lookEntry(u.looks[0]).lore : `Pour « ${u.how} ».`), h("small", {}, "À porter depuis la garde-robe, touche H.")));
-  }
-
   // src/ui/Interface.ts
-  var PAGES = [["inventory", "Sac", "I", UI_GLYPHS.bag], ["wardrobe", "Garde-robe", "H", UI_GLYPHS.robe], ["stables", "Montures", "G", UI_GLYPHS.mount], ["talents", "Talents", "K", UI_GLYPHS.star], ["journal", "Journal", "J", UI_GLYPHS.book], ["beasts", "Bestiaire", "B", UI_GLYPHS.horns], ["map", "Carte", "M", UI_GLYPHS.chart]];
+  var PAGES = [["inventory", "Sac", "I", UI_GLYPHS.bag], ["wardrobe", "Garde-robe", "H", UI_GLYPHS.robe], ["stables", "Montures", "G", UI_GLYPHS.mount], ["talents", "Talents", "K", UI_GLYPHS.star], ["journal", "Journal", "J", UI_GLYPHS.book], ["codex", "Codex", "C", UI_GLYPHS.codex], ["beasts", "Bestiaire", "B", UI_GLYPHS.horns], ["map", "Carte", "M", UI_GLYPHS.chart]];
   var PANELS2 = PAGES.map((p2) => p2[0]);
   var Interface = class {
     constructor(app) {
@@ -48751,6 +49152,9 @@ void main(){
         case "journal":
           this.show("Journal", journal(A4, this), "page");
           break;
+        case "codex":
+          this.show("Codex", new Codex(A4, this).el, "page");
+          break;
         case "talents":
           this.show("Talents", talents(A4, this), "page");
           break;
@@ -48799,13 +49203,13 @@ void main(){
       const A4 = this.app, S4 = A4.store.data.settings, apply2 = () => {
         A4.store.write();
         A4.settings();
-      }, tick = (label, k, hint) => h("label", { class: "tick" }, h("input", { type: "checkbox", checked: S4[k], change: (e) => {
+      }, tick = (label2, k, hint) => h("label", { class: "tick" }, h("input", { type: "checkbox", checked: S4[k], change: (e) => {
         S4[k] = e.target.checked;
         apply2();
-      } }), h("span", {}, label, h("small", {}, hint)));
-      const slide = (label, k) => {
+      } }), h("span", {}, label2, h("small", {}, hint)));
+      const slide = (label2, k) => {
         const out = h("output", {}, `${Math.round(S4[k] * 100)} %`);
-        return h("label", { class: "opt fader" }, h("span", {}, label), h("input", { type: "range", min: 0, max: 100, step: 5, value: Math.round(S4[k] * 100), input: (e) => {
+        return h("label", { class: "opt fader" }, h("span", {}, label2), h("input", { type: "range", min: 0, max: 100, step: 5, value: Math.round(S4[k] * 100), input: (e) => {
           const e2 = e.target;
           S4[k] = +e2.value / 100;
           out.textContent = `${e2.value} %`;
@@ -48822,7 +49226,7 @@ void main(){
         dist2.textContent = times((+e2.value).toFixed(2));
         e2.style.setProperty("--v", part(e2.value));
       }, change: apply2, style: `--v:${part(back)}` }), dist2);
-      const q2 = [["auto", "Automatique"], ["haute", "Haute"], ["basse", "Basse"]], keys = [["ZQSD ou WASD", "Se déplacer"], ["Clic gauche", "Attaquer, parler"], ["Clic droit, E, R, T", "Compétences"], ["Espace", "Esquiver"], ["A ou 6", "Boire une fiole"], ["F", "Interagir, ramasser"], ["V", "Monture"], ["P", "Portail vers la capitale"], ["I, K, J", "Sac, talents, journal"], ["H", "Garde-robe, défis et trésors"], ["G", "Choisir sa monture"], ["X", "Gestes : danser, saluer, s’asseoir"], ["Molette, Page haut et bas", "Rapprocher ou éloigner la vue"], ["M", "Carte"], ["B", "Bestiaire"], ["O", "Jouer à plusieurs"], ["Entrée", "Écrire aux autres joueurs"], ["N", "Couper le son"], ...shut2() ? [["F11", "Plein écran"]] : []];
+      const q2 = [["auto", "Automatique"], ["haute", "Haute"], ["basse", "Basse"]], keys = [["ZQSD ou WASD", "Se déplacer"], ["Clic gauche", "Attaquer, parler"], ["Clic droit, E, R, T", "Compétences"], ["Espace", "Esquiver"], ["A ou 6", "Boire une fiole"], ["F", "Interagir, ramasser"], ["V", "Monture"], ["P", "Portail vers la capitale"], ["I, K, J", "Sac, talents, journal"], ["H", "Garde-robe, défis et trésors"], ["G", "Choisir sa monture"], ["X", "Gestes : danser, saluer, s’asseoir"], ["Molette, Page haut et bas", "Rapprocher ou éloigner la vue"], ["M", "Carte"], ["B", "Bestiaire"], ["C", "Codex : tous les objets et où les trouver"], ["O", "Jouer à plusieurs"], ["Entrée", "Écrire aux autres joueurs"], ["N", "Couper le son"], ...shut2() ? [["F11", "Plein écran"]] : []];
       return h(
         "div",
         { class: "talk-body" },
@@ -49041,13 +49445,13 @@ void main(){
       this.scene.show(s2 ? dressed(s2) : { ...this.look, wear: outfit("croise") }, g5);
       this.scene.frameFor(g5, true);
       this.scene.shade = false;
-      const list = all.map((x) => h("button", { class: `hero-row${x.id === this.chosen ? " on" : ""}`, "aria-pressed": x.id === this.chosen, click: () => {
+      const list2 = all.map((x) => h("button", { class: `hero-row${x.id === this.chosen ? " on" : ""}`, "aria-pressed": x.id === this.chosen, click: () => {
         this.chosen = x.id;
         A4.audio.play("equip", 0.5);
         this.title();
         this.scene.play("slash", 0.6);
       } }, this.portrait(x), h("span", { class: "who" }, h("b", {}, x.name), h("i", {}, `${CLASSES[x.look.cls].name}, niveau ${x.level}`), h("i", { class: "act" }, STORY[x.story.at] ? `Acte ${ROMAN[STORY[x.story.at].act]}, ${ACTS[STORY[x.story.at].act - 1].name}` : `${TALE}, achevé`))));
-      N5.left.replaceChildren(h("header", { class: "logo" }, h("h1", {}, "Arkenfall")), h("section", { class: "heroes", "aria-label": "Vos personnages" }, h("h3", {}, all.length ? "Vos personnages" : "Personne encore"), all.length ? h("div", { class: "hero-list" }, ...list) : h("p", {}, "Créez un premier personnage pour entrer à Haute-Cloche."), h("button", { class: `btn${all.length ? "" : " gold big"}`, click: () => this.create() }, "Créer un personnage")));
+      N5.left.replaceChildren(h("header", { class: "logo" }, h("h1", {}, "Arkenfall")), h("section", { class: "heroes", "aria-label": "Vos personnages" }, h("h3", {}, all.length ? "Vos personnages" : "Personne encore"), all.length ? h("div", { class: "hero-list" }, ...list2) : h("p", {}, "Créez un premier personnage pour entrer à Haute-Cloche."), h("button", { class: `btn${all.length ? "" : " gold big"}`, click: () => this.create() }, "Créer un personnage")));
       N5.foot.replaceChildren(...s2 ? [h("button", { class: "btn gold big", click: () => A4.play(s2.id) }, `Jouer ${s2.name}`), h("button", { class: "btn", click: () => A4.game.ui.open("party", s2.id) }, "Jouer à plusieurs"), h("p", { class: "resume" }, `Reprend ici : ${ZONES[s2.here?.zone ?? "capitale"]?.name ?? ZONES.capitale.name}`)] : []);
       N5.right.replaceChildren(h("div", { class: "answers" }, h("button", { class: "btn", click: () => A4.game.ui.open("pause", "settings") }, "Réglages"), s2 ? sure(`Supprimer ${s2.name}`, "Effacer pour de bon ?", () => {
         A4.store.remove(s2.id);
@@ -49083,14 +49487,14 @@ void main(){
       const kept = [...this.el.querySelectorAll(".opts")].map((e) => e.scrollTop)[0] ?? 0;
       this.el.dataset.view = "create";
       this.stage(false);
-      const step = (label, names, v12, set) => h("div", { class: "opt" }, h("span", {}, label), h("div", { class: "stepper" }, h("button", { class: "mini", "aria-label": `${label} : précédent`, click: () => {
+      const step = (label2, names, v12, set) => h("div", { class: "opt" }, h("span", {}, label2), h("div", { class: "stepper" }, h("button", { class: "mini", "aria-label": `${label2} : précédent`, click: () => {
         set((v12 + names.length - 1) % names.length);
         again();
-      } }, "‹"), h("output", {}, names[v12]), h("button", { class: "mini", "aria-label": `${label} : suivant`, click: () => {
+      } }, "‹"), h("output", {}, names[v12]), h("button", { class: "mini", "aria-label": `${label2} : suivant`, click: () => {
         set((v12 + 1) % names.length);
         again();
       } }, "›")));
-      const swatch = (label, cols, v12, set) => h("div", { class: "opt" }, h("span", {}, label), h("div", { class: "swatches" }, ...cols.map((c3, i) => h("button", { class: `sw${i === v12 ? " on" : ""}`, style: `--c:${c3}`, "aria-label": `${label} ${i + 1}`, "aria-pressed": i === v12, click: () => {
+      const swatch = (label2, cols, v12, set) => h("div", { class: "opt" }, h("span", {}, label2), h("div", { class: "swatches" }, ...cols.map((c3, i) => h("button", { class: `sw${i === v12 ? " on" : ""}`, style: `--c:${c3}`, "aria-label": `${label2} ${i + 1}`, "aria-pressed": i === v12, click: () => {
         set(i);
         again();
       } }))));
@@ -49250,9 +49654,11 @@ void main(){
       this.tall = 2.62 + Math.max(long, full ? span3 * 0.95 : span3 * 0.35);
       this.wide = full && span3 ? 0.86 + span3 * 0.35 : 0.78;
     }
-    /** Anybody else. */
+    /** Anybody else, on their own feet: whatever the last page had the hero do, riding above all, is over. */
     cast(art, meshes, size = 1) {
       this.hero = null;
+      this.shade = false;
+      this.play("idle");
       this.charm.wear(null, null);
       this.guest = new Puppet(art, meshes);
       this.size = size;

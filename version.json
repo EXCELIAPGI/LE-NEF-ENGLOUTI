@@ -1,17 +1,16 @@
 {
- "version": "0.19.0",
+ "version": "0.19.1",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Codex (touche C) : tous les objets et où les trouver",
-  "Ailes des dragons : battements graves et espacés",
-  "Journal : les personnages ont les pieds sur terre"
+  "Codex : plus d’aperçu au centre, la liste en grand",
+  "Montures : images entières, plus rien de coupé"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3046147,
-   "sha256": "920ff16b098be9da9c0231902c0697c34937d2771fa76ee4807c477219fcf244"
+   "size": 3050033,
+   "sha256": "09ce5d1d95db0e5ffc3f1e66563eb4d59054d2d9b08892d4903954c0f9b54343"
   },
   {
    "path": "lanceur.css",
