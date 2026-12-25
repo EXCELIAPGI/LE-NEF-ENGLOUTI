@@ -1,17 +1,17 @@
 {
- "version": "0.21.1",
+ "version": "0.22.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Écrans de chargement refaits, en scènes vivantes",
-  "Cinématiques : régions, réveil et chute des géants",
-  "Chargements bien plus courts sur un petit PC"
+  "Nouvelle histoire : 78 quêtes, un géant sous la ville",
+  "Zones de quête sur la carte, flèche et losanges",
+  "Niveau maximum 60, ailes dès le niveau 30"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3111881,
-   "sha256": "36b78a784f9a59744d4597de2f220cad2daa599f5a85fcbb912388ed795f2187"
+   "size": 3188811,
+   "sha256": "990c2a5d7b7e763f771aa8a736136da1a4d6852ba1c86d350a968d51ed689c21"
   },
   {
    "path": "lanceur.css",
@@ -20,13 +20,13 @@
   },
   {
    "path": "lanceur.html",
-   "size": 1047,
-   "sha256": "b0f7953314ea1b89cdfb660eb030066a00f0fb5ce7277e376a3ad322d7cc4a7d"
+   "size": 1049,
+   "sha256": "d19ec6c520d6ef0c4df490063f541c3cb7fbab86becf53ef76ab54baa86b74a5"
   },
   {
    "path": "lanceur.js",
-   "size": 3994,
-   "sha256": "a2b46ebfbed2d17fbe6a3c3c811237be59a1ecea48a8d0249924da5db525bcf7"
+   "size": 3998,
+   "sha256": "baf952f61bbc6b63bc06944298c7e0e63d5e3791f09fe9b4f6bb9b205f90944c"
   },
   {
    "path": "art/alegreya-sans-latin-400-normal.woff2",
@@ -75,8 +75,8 @@
   },
   {
    "path": "art/place.jpg",
-   "size": 474587,
-   "sha256": "501b4f161fe01bec6f90e89195b00088c994d871a0dee6ba0252c566de96b2a4"
+   "size": 632231,
+   "sha256": "b5e0e776c8e5f99b5d9b04aaab45acf8a8166de5e1ee202f8453f1bca508d0c9"
   }
  ]
 }
