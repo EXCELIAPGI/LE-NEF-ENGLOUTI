@@ -1,11 +1,9 @@
 {
- "version": "0.15.0",
+ "version": "0.15.1",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Le jeu s’appelle maintenant Arkenfall",
-  "28 armes démesurées, 3 boucliers, 3 défis secrets",
-  "Montures : les textures ne scintillent plus"
+  "Nouvelle icône : réinstallez le jeu pour l’avoir"
  ],
  "files": [
   {
@@ -65,8 +63,8 @@
   },
   {
    "path": "art/icone.png",
-   "size": 29565,
-   "sha256": "745a5bcb26a523f1936f085dc12d684434fcf81f87b69b07c6a85166592821bf"
+   "size": 48563,
+   "sha256": "475f889091a8dc6c21873438ca991555696c920b13b737f59311788a90b3dffe"
   },
   {
    "path": "art/nues.jpg",
