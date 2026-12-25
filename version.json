@@ -1,17 +1,17 @@
 {
- "version": "0.16.1",
+ "version": "0.17.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Le jeu reprend à l’endroit exact où vous l’avez quitté",
-  "Monstres toujours présents, visibles de loin",
-  "Difficulté un peu adoucie, surtout au début"
+  "Jouez à plusieurs sur le même réseau (touche O)",
+  "Dragon du néant : noir et violet, avec son aura",
+  "Le nom des joueurs au-dessus de leur tête"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 2821528,
-   "sha256": "24a704ef54027e1bc9154fd30412d9009644065bb7610e7d6ec3eb280ea5e628"
+   "size": 2924447,
+   "sha256": "51feec7c1ff3129b161efa8fe1a5f3573cef4a97c350376a4c909cb7174444b1"
   },
   {
    "path": "lanceur.css",

@@ -5,6 +5,14 @@ Action-RPG gothique en voxels, pour Windows 10 et 11 (64 bits).
 **[Le site du jeu](https://exceliapgi.github.io/LE-NEF-ENGLOUTI/)** : les armes, les montures, les régions, et le téléchargement.
 **[Télécharger l'installateur](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe)** : une fois installé, le jeu se met à jour tout seul à chaque ouverture.
 
+## Jouer à plusieurs
+
+Depuis la version 0.17, jusqu'à quatre joueurs sur le même réseau (même box, en Wi-Fi ou par câble), chacun sur son PC avec son personnage.
+
+1. Chaque joueur installe le jeu avec l'installateur ci-dessus. Si vous l'aviez déjà avant la 0.17, réinstallez par-dessus : les personnages sont gardés.
+2. L'un ouvre la partie : touche O en jeu, puis « Ouvrir ». Windows demande alors si Arkenfall peut utiliser le réseau privé : sans cet accord, les autres ne trouvent pas la partie.
+3. Les autres choisissent « Jouer à plusieurs » sous leur personnage, ou la touche O en jeu : la partie apparaît, il reste à la rejoindre.
+
 Le jeu s'est appelé La Nef Engloutie jusqu'à la version 0.14. L'installateur d'Arkenfall remplace l'ancienne version et reprend ses personnages.
 
 L'installateur n'a pas encore de signature d'éditeur : Windows prévient donc au premier lancement, comme devant tout programme peu connu et non signé.
