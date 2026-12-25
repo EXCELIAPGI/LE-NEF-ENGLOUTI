@@ -1,17 +1,16 @@
 {
- "version": "0.20.0",
+ "version": "0.20.1",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Réglages : tous les raccourcis de sorts à votre goût",
-  "Touches, clic droit, clic molette, boutons latéraux",
-  "Clic droit pris en compte pendant que le gauche tient"
+  "Un tiers de monstres en moins dans les régions",
+  "Groupes plus espacés : on respire entre deux combats"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3065045,
-   "sha256": "e006386e9eafe749abdff27112afbc9032eb8823799376c5bd5a531965dc52ec"
+   "size": 3065103,
+   "sha256": "d3549a1a21122e277bf6ffe353733487fda144b6b44aeab7a183e1f1844128a7"
   },
   {
    "path": "lanceur.css",
