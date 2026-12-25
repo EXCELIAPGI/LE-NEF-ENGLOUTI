@@ -14,6 +14,7 @@ Pour ne pas voir cette alerte, installez le jeu depuis le site avec Edge ou Chro
 
 - `Arkenfall-Installation.exe` : l'installateur ; `La-Nef-Engloutie-Installation.exe` est le même fichier, pour les liens déjà partagés
 - `docs/` : le site, servi par GitHub Pages (Settings, Pages, branche `main`, dossier `/docs`)
+- `Arkenfall-site.zip` : le même site, à déposer chez un autre hébergeur
 - `version.json` : la version en ligne, ses nouveautés et l'empreinte de chaque fichier
 - `f/` : les fichiers du jeu, rangés par empreinte
 - `licences/` : les licences des polices
