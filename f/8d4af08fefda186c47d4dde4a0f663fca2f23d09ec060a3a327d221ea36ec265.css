@@ -1,0 +1,30 @@
+:root { color-scheme: dark; --ink: #06161a; --deep: #0b1d22; --slate: #13282d; --pane: #1a343a; --pane-lit: #25474e; --lead: #3c5a5c; --lead-lit: #7d9c99; --pearl: #eef0e4; --mist: #a5bcb6; --gold: #d9a441; --gold-lit: #ffd98a; --gold-low: #8a5f1e; --ruby: #c2313a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: linear-gradient(100deg, var(--slate), var(--deep) 45%, var(--ink)); color: var(--pearl); font: 400 18px/1.35 "Alegreya Sans", "Segoe UI", sans-serif; user-select: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold-lit); outline-offset: 3px; }
+/* Les tableaux du jeu, l'un après l'autre, vus par le grand vitrail. */
+#scenes { position: absolute; right: 34px; top: 26px; bottom: 0; width: 560px; --a: 560px; background: linear-gradient(var(--lead-lit), var(--lead) 60%); clip-path: polygon(0 100%,  0% calc(var(--a)*0.343), 7.143% calc(var(--a)*0.343), 7.143% calc(var(--a)*0.236), 14.29% calc(var(--a)*0.236), 14.29% calc(var(--a)*0.164), 21.43% calc(var(--a)*0.164), 21.43% calc(var(--a)*0.109), 28.57% calc(var(--a)*0.109), 28.57% calc(var(--a)*0.066), 35.71% calc(var(--a)*0.066), 35.71% calc(var(--a)*0.032), 42.86% calc(var(--a)*0.032), 42.86% 0, 50% 0, 50% 0, 57.14% 0, 57.14% calc(var(--a)*0.032), 64.29% calc(var(--a)*0.032), 64.29% calc(var(--a)*0.066), 71.43% calc(var(--a)*0.066), 71.43% calc(var(--a)*0.109), 78.57% calc(var(--a)*0.109), 78.57% calc(var(--a)*0.164), 85.71% calc(var(--a)*0.164), 85.71% calc(var(--a)*0.236), 92.86% calc(var(--a)*0.236), 92.86% calc(var(--a)*0.343), 100% calc(var(--a)*0.343), 100% 100%); }
+#scenes img { position: absolute; left: 7px; top: 7px; width: 546px; height: calc(100% - 7px); --a: 546px; clip-path: polygon(0 100%,  0% calc(var(--a)*0.343), 7.143% calc(var(--a)*0.343), 7.143% calc(var(--a)*0.236), 14.29% calc(var(--a)*0.236), 14.29% calc(var(--a)*0.164), 21.43% calc(var(--a)*0.164), 21.43% calc(var(--a)*0.109), 28.57% calc(var(--a)*0.109), 28.57% calc(var(--a)*0.066), 35.71% calc(var(--a)*0.066), 35.71% calc(var(--a)*0.032), 42.86% calc(var(--a)*0.032), 42.86% 0, 50% 0, 50% 0, 57.14% 0, 57.14% calc(var(--a)*0.032), 64.29% calc(var(--a)*0.032), 64.29% calc(var(--a)*0.066), 71.43% calc(var(--a)*0.066), 71.43% calc(var(--a)*0.109), 78.57% calc(var(--a)*0.109), 78.57% calc(var(--a)*0.164), 85.71% calc(var(--a)*0.164), 85.71% calc(var(--a)*0.236), 92.86% calc(var(--a)*0.236), 92.86% calc(var(--a)*0.343), 100% calc(var(--a)*0.343), 100% 100%); object-fit: cover; object-position: 78% 50%; opacity: 0; transition: opacity 1.6s; -webkit-user-drag: none; } #scenes img.on { opacity: 1; }
+#scenes::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 0; height: 150px; background: linear-gradient(transparent, rgba(6,22,26,.92)); }
+.grip { position: absolute; inset: 0 0 auto; height: 56px; -webkit-app-region: drag; }
+nav { position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; -webkit-app-region: no-drag; }
+nav button { width: 38px; height: 34px; position: relative; background: var(--pane); } nav button:hover { background: var(--pane-lit); } nav #shut:hover { background: var(--ruby); }
+nav i { position: absolute; left: 11px; top: 16px; width: 16px; height: 3px; background: var(--pearl); } #shut i { transform: rotate(45deg); } #shut i + i { transform: rotate(-45deg); }
+main { position: absolute; left: 52px; top: 74px; bottom: 44px; width: 446px; display: flex; flex-direction: column; align-items: flex-start; }
+h1 { font: 600 108px/.82 "Grenze Gotisch", serif; width: 420px; text-shadow: 0 5px 0 var(--ink); }
+.line { font-size: 21px; margin-top: 26px; max-width: 390px; text-wrap: balance; color: var(--mist); }
+.start { margin-top: auto; display: flex; align-items: center; gap: 22px; }
+#play { width: 214px; height: 76px; flex: none; font: 700 32px/1 Grenze, serif; color: #1c1303; padding-bottom: 5px; background: var(--gold); box-shadow: inset 0 4px 0 var(--gold-lit), inset 0 -6px 0 var(--gold-low); }
+#play:hover { background-color: #e9b755; } #play:active:not(:disabled) { transform: translateY(3px); } #play:disabled { cursor: default; }
+/* La mise à jour remplit le bouton, de gauche à droite. */
+#play.fill { color: var(--pearl); font-size: 27px; background: linear-gradient(90deg, #2f7d70 var(--pct, 0%), var(--pane) 0); box-shadow: inset 0 0 0 3px var(--lead); padding: 0; }
+#play:focus-visible { outline: 0; background-color: #e9b755; }
+#who { max-width: 200px; color: var(--mist); } #who b { display: block; font: 700 23px/1.15 Grenze, serif; color: var(--pearl); }
+label { margin-top: 22px; display: flex; align-items: center; gap: 11px; cursor: pointer; } small { font-size: 16px; color: var(--mist); }
+label input { position: absolute; opacity: 0; width: 24px; height: 24px; } .box { width: 24px; height: 24px; background: var(--ink); border: 2px solid var(--lead-lit); } input:checked + .box { background: var(--gold); box-shadow: inset 0 0 0 3px var(--ink); } input:focus-visible + .box { outline: 3px solid var(--gold-lit); outline-offset: 2px; }
+footer { position: absolute; right: 34px; width: 560px; bottom: 20px; text-align: center; text-shadow: 0 1px 5px var(--ink); } #place { font: 700 21px/1.25 Grenze, serif; } #version { font-size: 16px; color: var(--mist); }
+@media (prefers-reduced-motion: reduce) { #scenes img { transition: none; } }
+main, footer { opacity: 0; transition: opacity .25s; } .lu main, .lu footer { opacity: 1; }
+#news { margin-top: 26px; max-width: 420px; padding-left: 16px; box-shadow: inset 3px 0 0 var(--gold); } #news h2 { font: 700 23px/1.15 Grenze, serif; margin-bottom: 5px; } #news ul { list-style: none; } #news li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--mist); }
+main:has(#news:not([hidden])) { top: 46px; } main:has(#news:not([hidden])) .line { margin-top: 20px; } main:has(#news:not([hidden])) #news { margin-top: 18px; }

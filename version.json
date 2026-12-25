@@ -1,21 +1,22 @@
 {
- "version": "0.12.1",
+ "version": "0.13.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Le lanceur se met à jour tout seul",
-  "Quitter le jeu depuis l’écran titre ou la pause"
+  "Toutes les interfaces refaites, façon vitrail",
+  "Plus de montures plantées devant les marchands",
+  "Un lanceur aux mêmes couleurs que le jeu"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 2653121,
-   "sha256": "b55e88827686e57c6c69ae7db872f23d687ecb2c8a7346698602b607e885aae6"
+   "size": 2719682,
+   "sha256": "67723dae76fc629a94c7f0c0d71b9bd31eac6a8c97286fd7fc3810292cdfb8ef"
   },
   {
    "path": "lanceur.css",
-   "size": 4921,
-   "sha256": "4de991cd061b9264c0d8df7be4d489000af1cc65389e147212b76438d03976ab"
+   "size": 6000,
+   "sha256": "8d4af08fefda186c47d4dde4a0f663fca2f23d09ec060a3a327d221ea36ec265"
   },
   {
    "path": "lanceur.html",
@@ -24,8 +25,13 @@
   },
   {
    "path": "lanceur.js",
-   "size": 3980,
-   "sha256": "8188c51b0b185d6935df11e2410153f2c0de1c25d7aa491bd224cf6f46b710fd"
+   "size": 3994,
+   "sha256": "a2b46ebfbed2d17fbe6a3c3c811237be59a1ecea48a8d0249924da5db525bcf7"
+  },
+  {
+   "path": "art/alegreya-sans-latin-400-normal.woff2",
+   "size": 23708,
+   "sha256": "b2a5a35a2563a2f9bf9fb91939fc6ea6c115e9811cda5c4a37d02f623c7c4dbe"
   },
   {
    "path": "art/aude.jpg",
@@ -53,14 +59,9 @@
    "sha256": "6820b1812cd41eab5eef70f7433f95127d99c72afe76d097f00486f840a9930a"
   },
   {
-   "path": "art/grenze-latin-400-normal.woff2",
-   "size": 14884,
-   "sha256": "6879e715e87a50b3248f33160498b4765ea01d19d70ea4ccedb5af8140fabd57"
-  },
-  {
-   "path": "art/grenze-latin-600-normal.woff2",
-   "size": 15356,
-   "sha256": "41597f15dbc04b9fb9ce8afdc20ddfdb2e443eb943afcb2a453530b15ea92be3"
+   "path": "art/grenze-latin-700-normal.woff2",
+   "size": 15420,
+   "sha256": "389cf92f25e05980e29b5d4c2496299ad8a5b843dd28294219a15bb1dbd06339"
   },
   {
    "path": "art/icone.png",
