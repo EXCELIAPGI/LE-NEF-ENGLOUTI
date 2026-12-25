@@ -1,0 +1,81 @@
+{
+ "version": "0.12.1",
+ "socle": 1,
+ "date": "2026-12-25",
+ "notes": [
+  "Le lanceur se met à jour tout seul",
+  "Quitter le jeu depuis l’écran titre ou la pause"
+ ],
+ "files": [
+  {
+   "path": "jeu.html",
+   "size": 2653121,
+   "sha256": "b55e88827686e57c6c69ae7db872f23d687ecb2c8a7346698602b607e885aae6"
+  },
+  {
+   "path": "lanceur.css",
+   "size": 4921,
+   "sha256": "4de991cd061b9264c0d8df7be4d489000af1cc65389e147212b76438d03976ab"
+  },
+  {
+   "path": "lanceur.html",
+   "size": 1061,
+   "sha256": "be316a620ca5b717b2a4f0ddd301b5e296ad0a0d747112c860f848b52e7cf3d0"
+  },
+  {
+   "path": "lanceur.js",
+   "size": 3980,
+   "sha256": "8188c51b0b185d6935df11e2410153f2c0de1c25d7aa491bd224cf6f46b710fd"
+  },
+  {
+   "path": "art/aude.jpg",
+   "size": 400976,
+   "sha256": "7b54af922a0a980361b29517c6c477be2c1f5e93af1548b2d3c099db765d0176"
+  },
+  {
+   "path": "art/comtesse.jpg",
+   "size": 372834,
+   "sha256": "6d19029bfbe569c7cae924b6c9ec8405fb3cf64bd36edf67afd464dd8ac548f7"
+  },
+  {
+   "path": "art/corail.jpg",
+   "size": 446138,
+   "sha256": "75590a6908478244a89f7274700087edc97e1133d948cc0b7c787b3bfc116611"
+  },
+  {
+   "path": "art/dragon.jpg",
+   "size": 426673,
+   "sha256": "e8555fc5bd83527fe98afcbfb6c0d61d5b357eb0f4af33c0c6707b2d1ab30af6"
+  },
+  {
+   "path": "art/grenze-gotisch-latin-wght-normal.woff2",
+   "size": 42328,
+   "sha256": "6820b1812cd41eab5eef70f7433f95127d99c72afe76d097f00486f840a9930a"
+  },
+  {
+   "path": "art/grenze-latin-400-normal.woff2",
+   "size": 14884,
+   "sha256": "6879e715e87a50b3248f33160498b4765ea01d19d70ea4ccedb5af8140fabd57"
+  },
+  {
+   "path": "art/grenze-latin-600-normal.woff2",
+   "size": 15356,
+   "sha256": "41597f15dbc04b9fb9ce8afdc20ddfdb2e443eb943afcb2a453530b15ea92be3"
+  },
+  {
+   "path": "art/icone.png",
+   "size": 29565,
+   "sha256": "745a5bcb26a523f1936f085dc12d684434fcf81f87b69b07c6a85166592821bf"
+  },
+  {
+   "path": "art/nues.jpg",
+   "size": 411568,
+   "sha256": "f2a1a92fb30970bdfa11de9388aa8408cf999846a2a9a88088db4c45f339e816"
+  },
+  {
+   "path": "art/place.jpg",
+   "size": 474587,
+   "sha256": "501b4f161fe01bec6f90e89195b00088c994d871a0dee6ba0252c566de96b2a4"
+  }
+ ]
+}
