@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La Nef Engloutie, action-RPG gothique en voxels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Téléchargez La Nef Engloutie pour Windows ou jouez dans le navigateur : cinq vocations, douze régions, huit gardiens, 193 armes et 68 montures, bâties cube par cube.">
+<meta name="theme-color" content="#06161a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="La Nef Engloutie"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:description" content="Un action-RPG gothique bâti cube par cube. Pour Windows, ou dans le navigateur.">
+<meta property="og:image" content="https://exceliapgi.github.io/LE-NEF-ENGLOUTI/img/partage.jpg">
+<link rel="icon" href="img/icone-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="img/place.webp"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#installer">Aller au téléchargement</a>
+<header class="surface">
+  <img class="ville" src="img/place.webp" width="2400" height="1350" alt="La grande place de Haute-Cloche au crépuscule : la cloche fendue au-dessus de sa fontaine, la cathédrale à gauche, les halles à droite.">
+  <nav aria-label="Dans la page"><a href="#armes">Armes</a><a href="#montures">Montures</a><a href="#regions">Régions</a><a href="#gardiens">Gardiens</a><a href="#installer">Installer</a></nav>
+  <div class="titre">
+    <h1>La Nef Engloutie</h1>
+    <p class="chapeau">Un action-RPG gothique bâti cube par cube. La mer s’est retirée de Haute-Cloche. En dessous, les cloches sonnent encore.</p>
+    <div class="gestes"><a class="or" href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/La-Nef-Engloutie-Installation.exe">Télécharger pour Windows</a><a class="plomb" href="jouer/">Jouer dans le navigateur</a></div>
+    <p class="menu">Version 0.14.0, 96 Mo, Windows 10 et 11. Gratuit, sans compte.</p>
+  </div>
+  <canvas id="eau" aria-hidden="true"></canvas>
+</header>
+
+<main>
+<section class="recit">
+  <h2>Huit actes pour refaire une cloche</h2>
+  <p>On l’a fendue pour ne plus l’entendre. Depuis, chaque région paie sa part : un marais qui appelle les gens par leur prénom, un comté où il est midi depuis trop longtemps, un prieur resté dans son église quand l’eau est montée.</p>
+  <p>Vous partez de Haute-Cloche, dernière ville debout, avec une arme ordinaire et une mauvaise raison de descendre.</p>
+</section>
+
+<section class="vocations" aria-labelledby="t-voc">
+  <h2 id="t-voc">Cinq vocations</h2>
+  <ul>
+    <li class="necromancien"><img src="img/heros-necromancien.webp" loading="lazy" alt=""><div><h3>Nécromancien</h3><p class="role">Invocateur</p><p>Les morts ne discutent pas les ordres. C’est reposant.</p></div></li>
+    <li class="demoniste"><img src="img/heros-demoniste.webp" loading="lazy" alt=""><div><h3>Démoniste</h3><p class="role">Distance, feu</p><p>Il a signé sans lire les petites lignes. Elles brûlent très bien.</p></div></li>
+    <li class="guerrier"><img src="img/heros-guerrier.webp" loading="lazy" alt=""><div><h3>Guerrier</h3><p class="role">Mêlée, bouclier</p><p>Acier, foi et mauvaise humeur. Il entre le premier et ressort le dernier.</p></div></li>
+    <li class="alchimiste"><img src="img/heros-alchimiste.webp" loading="lazy" alt=""><div><h3>Alchimiste</h3><p class="role">Zone, poison</p><p>Tout est poison. Il a vérifié.</p></div></li>
+    <li class="voleur"><img src="img/heros-voleur.webp" loading="lazy" alt=""><div><h3>Voleur</h3><p class="role">Mêlée, vitesse</p><p>Vous ne l’avez pas vu entrer. Vous ne verrez pas non plus votre bourse sortir.</p></div></li>
+  </ul>
+</section>
+
+<section class="armes" id="armes" aria-labelledby="t-arm">
+  <div class="montre" aria-live="polite">
+    <img id="arme" src="img/arme-constellation-rouge.webp" width="720" height="720" alt="">
+    <div class="cartel"><h3 id="arme-nom">La Nef dans les étoiles</h3><p class="role" id="arme-ou">Faux mythique, sur la Comtesse écarlate</p><p id="arme-mot">La Comtesse a fait broder sa flotte au fil rouge. Elle attend encore qu’elle rentre.</p></div>
+  </div>
+  <div class="ratelier">
+    <h2 id="t-arm">Des armes plus grandes que leur porteur</h2>
+    <p>193 armes, 15 boucliers, 83 tenues. À la garde-robe, un bâton peut prendre l’allure d’une épée à deux mains, et ses gestes avec.</p>
+    <ul><li><button type="button" data-id="constellation-rouge" data-ou="Faux mythique, sur la Comtesse écarlate" data-mot="La Comtesse a fait broder sa flotte au fil rouge. Elle attend encore qu’elle rentre." aria-pressed="true" aria-label="La Nef dans les étoiles"><img src="img/arme-constellation-rouge.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="eventail-paon" data-ou="Hache secrète, défi « La grande parade »" data-mot="Neuf plumes, neuf yeux, et pas une seule fois l’air surpris." aria-pressed="false" aria-label="Éventail du paon"><img src="img/arme-eventail-paon.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="crepuscule-rois" data-ou="Grande épée légendaire" data-mot="Trois couronnes ont fondu dans la garde. Aucune ne voulait passer la première." aria-pressed="false" aria-label="Le Crépuscule des rois"><img src="img/arme-crepuscule-rois.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="nid-phenix" data-ou="Bâton légendaire" data-mot="Trois œufs. Ils éclosent chaque fois que vous mourez." aria-pressed="false" aria-label="Nid du phénix"><img src="img/arme-nid-phenix.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="midi-pile" data-ou="Faux mythique, sur Aude la Première" data-mot="Aude avait arrêté toutes les horloges. Elle gardait celle-ci dans son dos." aria-pressed="false" aria-label="Midi pile"><img src="img/arme-midi-pile.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="fend-les-astres" data-ou="Grande épée secrète, défi « Au fond, un ciel »" data-mot="Au fond de la dernière faille, il y avait un ciel. Elle y était plantée." aria-pressed="false" aria-label="Fend-les-Astres"><img src="img/arme-fend-les-astres.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="gueule-ossuaire" data-ou="Faux légendaire" data-mot="On a retiré le crâne du feu. Personne n’a pensé à retirer le feu du crâne." aria-pressed="false" aria-label="Gueule de l’ossuaire"><img src="img/arme-gueule-ossuaire.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="totem-tonnerre" data-ou="Marteau rare" data-mot="Trois visages. Celui du milieu a toujours raison, il est en colère." aria-pressed="false" aria-label="Totem du tonnerre"><img src="img/arme-totem-tonnerre.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="deferlante" data-ou="Faux légendaire" data-mot="Elle recule toujours un peu avant." aria-pressed="false" aria-label="La Déferlante"><img src="img/arme-deferlante.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="stryge" data-ou="Hache légendaire" data-mot="Elle s’est décrochée de la cathédrale une nuit d’orage. Par ennui." aria-pressed="false" aria-label="La Stryge"><img src="img/arme-stryge.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="chaudiere" data-ou="Marteau mythique, sur Vorgrim" data-mot="Le Colosse s’est éteint. Pas elle." aria-pressed="false" aria-label="La Chaudière"><img src="img/arme-chaudiere.webp" width="720" height="720" loading="lazy" alt=""></button></li><li><button type="button" data-id="dent-leviathan" data-ou="Grande épée légendaire" data-mot="Une dent de lait. L’autre a repoussé." aria-pressed="false" aria-label="Dent de léviathan"><img src="img/arme-dent-leviathan.webp" width="720" height="720" loading="lazy" alt=""></button></li></ul>
+  </div>
+</section>
+
+<section class="montures" id="montures" aria-labelledby="t-mon">
+  <h2 id="t-mon">Soixante-huit montures, de la poule au dragon</h2>
+  <p>Toutes à la même échelle. Les chevaux s’achètent aux écuries, le reste se mérite : marchands, quêtes, défis.</p>
+  <ul class="defile" tabindex="0" aria-label="Quelques montures"><li><img src="img/monture-hen.webp" width="272" height="271" style="width:169px" loading="lazy" alt=""><span>Poule de combat</span></li><li><img src="img/monture-warhorse.webp" width="363" height="320" style="width:225px" loading="lazy" alt=""><span>Destrier bardé</span></li><li><img src="img/monture-ballon.webp" width="362" height="788" style="width:224px" loading="lazy" alt=""><span>Ballon des hauteurs</span></li><li><img src="img/monture-bonedragon.webp" width="1142" height="642" style="width:708px" loading="lazy" alt=""><span>Dragon squelette</span></li><li><img src="img/monture-snail.webp" width="407" height="437" style="width:252px" loading="lazy" alt=""><span>Escargot de siège</span></li><li><img src="img/monture-griffon.webp" width="383" height="290" style="width:237px" loading="lazy" alt=""><span>Griffon du Col</span></li><li><img src="img/monture-carrosse.webp" width="574" height="458" style="width:356px" loading="lazy" alt=""><span>Carrosse sans chevaux</span></li><li><img src="img/monture-chameau.webp" width="460" height="411" style="width:285px" loading="lazy" alt=""><span>Chameau des caravanes</span></li><li><img src="img/monture-hibou.webp" width="401" height="469" style="width:249px" loading="lazy" alt=""><span>Hibou grand-duc</span></li><li><img src="img/monture-loco.webp" width="596" height="526" style="width:370px" loading="lazy" alt=""><span>La Petite Vapeur</span></li><li><img src="img/monture-lion.webp" width="480" height="343" style="width:298px" loading="lazy" alt=""><span>Lion de cristal</span></li><li><img src="img/monture-rhino.webp" width="571" height="345" style="width:354px" loading="lazy" alt=""><span>Rhinocéros de basalte</span></li><li><img src="img/monture-raie.webp" width="779" height="433" style="width:483px" loading="lazy" alt=""><span>Raie manta</span></li><li><img src="img/monture-hydra.webp" width="764" height="429" style="width:474px" loading="lazy" alt=""><span>Hydre des marais</span></li><li><img src="img/monture-serpent.webp" width="459" height="407" style="width:285px" loading="lazy" alt=""><span>Serpent-nuage</span></li><li><img src="img/monture-cygne.webp" width="494" height="579" style="width:306px" loading="lazy" alt=""><span>Cygne géant</span></li><li><img src="img/monture-whale.webp" width="920" height="522" style="width:570px" loading="lazy" alt=""><span>Baleine des brumes</span></li></ul>
+</section>
+
+<section class="regions" id="regions" aria-labelledby="t-reg">
+  <h2 id="t-reg">Douze régions</h2>
+  <p>Chacune a son bourg, ses habitants et sa façon de vous en vouloir.</p>
+  <ul class="verriere">
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-landes.webp" loading="lazy" alt="" style="object-position:60% 50%"></span><span class="nom"><b>Les Landes de Saumure</b><i>La mer s’est retirée. Pas ce qu’elle avait pris.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-bois.webp" loading="lazy" alt="" style="object-position:55% 50%"></span><span class="nom"><b>Le Bois aux Pendus</b><i>Les branches portent des fruits qui ont eu un nom.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-marais.webp" loading="lazy" alt="" style="object-position:58% 50%"></span><span class="nom"><b>Le Marais aux Lanternes</b><i>Les lumières vous appellent par votre nom. N’y allez pas.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-cendres.webp" loading="lazy" alt="" style="object-position:56% 50%"></span><span class="nom"><b>Les Cendres de Vorgrim</b><i>La montagne a brûlé un hiver entier.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-salines.webp" loading="lazy" alt="" style="object-position:58% 50%"></span><span class="nom"><b>Les Salines d’Os</b><i>Une mer est morte ici. On marche sur ce qu’elle a laissé.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-col.webp" loading="lazy" alt="" style="object-position:57% 50%"></span><span class="nom"><b>Le Col des Gisants</b><i>Une armée entière s’est couchée ici pour la nuit.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-verger.webp" loading="lazy" alt="" style="object-position:56% 50%"></span><span class="nom"><b>Le Verger Pâle</b><i>Il y fleurit toute l’année. Demandez-vous sur quoi.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-prismes.webp" loading="lazy" alt="" style="object-position:58% 50%"></span><span class="nom"><b>Les Champs de Prisme</b><i>Une étoile est tombée. La terre essaie encore de la copier.</i></span></button></li>
+    <li class="ouvert"><button type="button" aria-expanded="true"><span class="verre"><img src="img/r-corail.webp" loading="lazy" alt="" style="object-position:58% 50%"></span><span class="nom"><b>Les Jardins de Corail</b><i>La mer est partie sans prévenir ses fleurs.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-vespre.webp" loading="lazy" alt="" style="object-position:57% 50%"></span><span class="nom"><b>La Lande Écarlate</b><i>La lune s’est levée rouge, et depuis, elle refuse de se coucher.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-rouages.webp" loading="lazy" alt="" style="object-position:58% 50%"></span><span class="nom"><b>Le Val des Rouages</b><i>Midi sonne. Il n’a pas fini de sonner.</i></span></button></li>
+    <li class=""><button type="button" aria-expanded="false"><span class="verre"><img src="img/r-nues.webp" loading="lazy" alt="" style="object-position:56% 50%"></span><span class="nom"><b>L’Archipel des Nues</b><i>Le ciel a gardé les meilleurs morceaux.</i></span></button></li>
+  </ul>
+</section>
+
+<section class="gardiens" id="gardiens" aria-labelledby="t-gar">
+  <img id="gardien" src="img/prieur.webp" loading="lazy" width="1920" height="1080" alt="">
+  <div class="fiche" aria-live="polite"><h2 id="t-gar">Au fond, huit gardiens</h2><p class="nom" id="g-nom">Anselme</p><p class="role" id="g-titre">le Prieur englouti</p><p id="g-mot">Il a refusé d’abandonner son église. Elle non plus ne l’a pas lâché.</p></div>
+  <ul><li><button type="button" data-id="prieur" data-titre="le Prieur englouti" data-mot="Il a refusé d’abandonner son église. Elle non plus ne l’a pas lâché." aria-pressed="true">Anselme</button></li><li><button type="button" data-id="roirat" data-titre="le Roi-Rat" data-mot="Les rats l’ont élu. Puis nourri. Puis ils n’ont plus osé arrêter." aria-pressed="false">Rognard</button></li><li><button type="button" data-id="mere" data-titre="la Mère des Racines" data-mot="La forêt avait une mère. On lui a pendu ses enfants." aria-pressed="false">Ysmère</button></li><li><button type="button" data-id="colosse" data-titre="le Colosse de Forge" data-mot="Le dernier ouvrage de la forge. Il a fini le travail, puis les ouvriers." aria-pressed="false">Vorgrim</button></li><li><button type="button" data-id="dragon" data-titre="le Dragon d’Os" data-mot="Mort depuis mille ans. Personne n’a osé le lui dire." aria-pressed="false">Kharn-Aza</button></li><li><button type="button" data-id="comtesse" data-titre="la Comtesse écarlate" data-mot="Elle n’a jamais tué personne. Elle leur prend leur avenir, et il se trouve qu’ils en avaient besoin." aria-pressed="false">Vespre</button></li><li><button type="button" data-id="aude" data-titre="l’Heure arrêtée" data-mot="Elle a signé la sentence des enfants, puis elle a arrêté l’horloge pour ne pas entendre la cloche." aria-pressed="false">Aude la Première</button></li><li><button type="button" data-id="oeil" data-titre="le dernier trou du monde" data-mot="Il n’est pas entré dans le monde. C’est le monde qui est dedans." aria-pressed="false">L’Œil sans Fond</button></li></ul>
+</section>
+
+<section class="installer" id="installer" aria-labelledby="t-ins">
+  <h2 id="t-ins">Installer le jeu</h2>
+  <div class="voies">
+    <article>
+      <h3>Le lanceur pour Windows</h3>
+      <p>Il pose une icône sur le Bureau, ne demande pas de mot de passe d’administrateur et se met à jour tout seul à chaque ouverture. Une fois installé, il se passe d’Internet.</p>
+      <a class="or" href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/La-Nef-Engloutie-Installation.exe">Télécharger pour Windows</a>
+      <dl><div><dt>Version</dt><dd>0.14.0, du 25 décembre 2026</dd></div><div><dt>Taille</dt><dd>96 Mo</dd></div><div><dt>Système</dt><dd>Windows 10 ou 11, 64 bits</dd></div><div><dt>Empreinte</dt><dd><code id="empreinte">4ce7df61d0431dec189dfab56e266b6e00f090031826db3ef1fcd705e67a297c</code><button type="button" id="copier">Copier</button></dd></div></dl>
+    </article>
+    <article>
+      <h3>L’application du navigateur</h3>
+      <p>Edge et Chrome savent ajouter le jeu au Bureau, avec sa fenêtre et son icône. Aucun programme à télécharger, donc aucune alerte de Windows. Après la première ouverture, elle marche aussi hors connexion.</p>
+      <button type="button" class="or" id="poser" hidden>Installer l’application</button><a class="or" id="ouvrir" href="jouer/">Jouer dans le navigateur</a>
+      <p class="aide" id="aide">Pour l’ajouter au Bureau : dans Edge, menu …, puis Applications, puis « Installer ce site en tant qu’application ». Dans Chrome, l’icône d’écran à droite de l’adresse.</p>
+      <p class="aide">Les deux versions ne partagent pas leurs personnages. Choisissez-en une et restez-y.</p>
+    </article>
+  </div>
+  <div class="alerte">
+    <h3>Pourquoi Windows prévient au premier lancement</h3>
+    <p>Le lanceur n’a pas encore de signature d’éditeur. Windows affiche « Windows a protégé votre ordinateur » devant tout programme peu connu et non signé : c’est un avertissement, pas un virus trouvé. Pour ne pas le voir, prenez l’application du navigateur.</p>
+    <p>Pour vérifier que votre fichier est bien le nôtre, ouvrez PowerShell dans le dossier du téléchargement et comparez avec l’empreinte ci-dessus :</p>
+    <pre><code>Get-FileHash .\La-Nef-Engloutie-Installation.exe</code></pre>
+    <p>Si elle diffère, supprimez le fichier et téléchargez-le à nouveau depuis cette page.</p>
+  </div>
+  <div class="nouveau"><h3>Nouveau en 0.14.0</h3><ul><li>28 armes démesurées, 3 boucliers, 3 défis secrets</li><li>Montures : les textures ne scintillent plus</li><li>Un site pour installer le jeu ou y jouer</li></ul></div>
+</section>
+</main>
+<footer><p>La Nef Engloutie. Images tirées du jeu, sans retouche.</p><p><a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI">Fichiers sur GitHub</a> <a href="https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/tree/main/licences">Licences des polices</a></p></footer>
+<script src="site.js"></script>
+</body>
+</html>

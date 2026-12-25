@@ -1,17 +1,17 @@
 {
- "version": "0.13.0",
+ "version": "0.14.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Toutes les interfaces refaites, façon vitrail",
-  "Plus de montures plantées devant les marchands",
-  "Un lanceur aux mêmes couleurs que le jeu"
+  "28 armes démesurées, 3 boucliers, 3 défis secrets",
+  "Montures : les textures ne scintillent plus",
+  "Un site pour installer le jeu ou y jouer"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 2719682,
-   "sha256": "67723dae76fc629a94c7f0c0d71b9bd31eac6a8c97286fd7fc3810292cdfb8ef"
+   "size": 2795525,
+   "sha256": "0a14c6f0a8e84cf3969f2339611e465e407553bd0ff555e201461c73bcfc1020"
   },
   {
    "path": "lanceur.css",
