@@ -38,6 +38,6 @@ $('#copier').addEventListener('click', async (e) => { const b = e.currentTarget;
   let ask = null; const put = $('#poser'), play = $('#ouvrir'), help = $('#aide');
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; put.hidden = false; play.className = 'plomb'; help.hidden = true; });
   put.addEventListener('click', async () => { if (!ask) return; const a = ask; ask = null; await a.prompt(); if ((await a.userChoice).outcome !== 'accepted') { ask = a; help.hidden = false; } });
-  addEventListener('appinstalled', () => { put.hidden = true; play.className = 'or'; help.hidden = false; help.textContent = 'C’est installé. La Nef Engloutie est dans le menu Démarrer.'; });
+  addEventListener('appinstalled', () => { put.hidden = true; play.className = 'or'; help.hidden = false; help.textContent = 'C’est installé. Arkenfall est dans le menu Démarrer.'; });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

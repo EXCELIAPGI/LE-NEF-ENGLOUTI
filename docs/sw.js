@@ -1,5 +1,5 @@
 // Garde le jeu sur l'ordinateur : la dernière version si le réseau répond, sinon celle qu'on a déjà.
-const VERSION = '0.14.0', CACHE = `nef-${VERSION}`, JEU = new URL('jouer/', self.registration.scope).href, SOCLE = [JEU, 'manifest.webmanifest', 'img/icone-192.png', 'img/icone-512.png'].map((u) => new URL(u, self.registration.scope).href);
+const VERSION = '0.15.0', CACHE = `nef-${VERSION}`, JEU = new URL('jouer/', self.registration.scope).href, SOCLE = [JEU, 'manifest.webmanifest', 'img/icone-192.png', 'img/icone-512.png'].map((u) => new URL(u, self.registration.scope).href);
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SOCLE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('nef-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

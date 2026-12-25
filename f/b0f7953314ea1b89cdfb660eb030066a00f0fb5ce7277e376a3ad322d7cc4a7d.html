@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Arkenfall</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'">
+<link rel="stylesheet" href="lanceur.css">
+</head>
+<body>
+<div id="scenes" aria-hidden="true"></div>
+<div class="grip"></div>
+<nav aria-label="Fenêtre"><button id="mini" aria-label="Réduire"><i></i></button><button id="shut" aria-label="Fermer"><i></i><i></i></button></nav>
+<main>
+  <h1>Arkenfall</h1>
+  <p class="line">Cinq vocations, douze régions, sept donjons, une cloche à refaire.</p>
+  <section id="news" hidden><h2></h2><ul></ul></section>
+  <div class="start">
+    <button id="play"><span>Jouer</span></button>
+    <p id="who" aria-live="polite"></p>
+  </div>
+  <label><input type="checkbox" id="full"><span class="box"></span>Plein écran <small>F11 en jeu pour changer</small></label>
+</main>
+<footer><p id="place"></p><p id="version"></p></footer>
+<script src="lanceur.js"></script>
+</body>
+</html>
