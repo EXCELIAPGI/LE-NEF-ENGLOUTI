@@ -1,17 +1,17 @@
 {
- "version": "0.17.0",
+ "version": "0.18.0",
  "socle": 1,
  "date": "2026-12-25",
  "notes": [
-  "Jouez à plusieurs sur le même réseau (touche O)",
-  "Dragon du néant : noir et violet, avec son aura",
-  "Le nom des joueurs au-dessus de leur tête"
+  "Montures rares : exploits durs, arrivée spectaculaire",
+  "Combats : plus de sons, cris, éclats et explosions",
+  "Moins de butin, mais des trouvailles utiles"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 2924447,
-   "sha256": "51feec7c1ff3129b161efa8fe1a5f3573cef4a97c350376a4c909cb7174444b1"
+   "size": 3014355,
+   "sha256": "03ce391d031edae09da97f3b5e5f9382e549f76d05ff9de6ac26870b5d9881cc"
   },
   {
    "path": "lanceur.css",
