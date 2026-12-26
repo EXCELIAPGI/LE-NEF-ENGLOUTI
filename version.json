@@ -1,17 +1,17 @@
 {
- "version": "0.22.1",
+ "version": "0.23.0",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "Un vrai dessin pour chaque lieu sur les cartes",
-  "Un « ! » pour chaque quête à prendre, légende retirée",
-  "Une grosse étoile jaune pour la campagne, partout"
+  "La ville vit pendant qu’on parle, trois allures",
+  "La carte s’ouvre en passant les portes de la ville",
+  "Garde-robe : on ne paie plus rien pour rien"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3216905,
-   "sha256": "5d4b0491f05248336d4c925ba5e5733dd41477ed458abc0e27bf5d69eda9cedb"
+   "size": 3236550,
+   "sha256": "b08503675517e6e0ed8b43a205eab21a31b9f7bbd07f867047654bc6df8ccf30"
   },
   {
    "path": "lanceur.css",
