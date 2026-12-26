@@ -1,17 +1,17 @@
 {
- "version": "0.28.1",
+ "version": "0.29.0",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "Fini les blocages sur la grande place",
-  "Un tiers de moins à dessiner pour la carte graphique",
-  "Le stand de Corvin est enfin posé à plat"
+  "Dix nouveaux styles de maisons dans la ville",
+  "Chaque quartier a les siens, sans jumelles voisines",
+  "La façade ressemble enfin à qui habite dedans"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4458257,
-   "sha256": "5f5415d2b17811f88b02bc53ed2af8622860f740aca80b064275039b8eb8b4b7"
+   "size": 4525384,
+   "sha256": "30e53267ebdb8634ba2cb8524e55d7ba01799aff06b5a2c98de56469665a4518"
   },
   {
    "path": "lanceur.css",
