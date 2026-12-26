@@ -1,17 +1,17 @@
 {
- "version": "0.26.0",
+ "version": "0.27.0",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "Une ville plus grande, tordue et bien plus vivante",
-  "Un vrai port : pontons, grands voiliers, phare",
-  "Gamins plongeurs, foire, moulins, 220 habitants"
+  "La ville et les 12 régions reliées, sans chargement",
+  "Port arrondi, quais dégagés, un pilote par bateau",
+  "Ponts en arche : les barques passent dessous"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3578514,
-   "sha256": "c9c180f56a13944516cf6ed7aaaf56112c8b5c32235201bc1a503fa2905886b3"
+   "size": 4404426,
+   "sha256": "4078a12559829cb0bd07b0f015fbac4f035a3ace531cff77cdd3894c34ae0e58"
   },
   {
    "path": "lanceur.css",
