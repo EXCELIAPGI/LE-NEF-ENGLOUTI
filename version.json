@@ -1,17 +1,17 @@
 {
- "version": "0.25.1",
+ "version": "0.26.0",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "Plus d’arrêts sur image en traversant la ville",
-  "Le tabard du guerrier suit enfin ses jambes",
-  "Mémoire de la carte graphique allégée"
+  "Une ville plus grande, tordue et bien plus vivante",
+  "Un vrai port : pontons, grands voiliers, phare",
+  "Gamins plongeurs, foire, moulins, 220 habitants"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3446703,
-   "sha256": "bb7efa7266a0811b0fa3fbae9b05bfd6333bc674714bfb37bf351a30a568088d"
+   "size": 3578514,
+   "sha256": "c9c180f56a13944516cf6ed7aaaf56112c8b5c32235201bc1a503fa2905886b3"
   },
   {
    "path": "lanceur.css",
