@@ -1,17 +1,17 @@
 {
- "version": "0.22.0",
+ "version": "0.22.1",
  "socle": 1,
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "notes": [
-  "Nouvelle histoire : 78 quêtes, un géant sous la ville",
-  "Zones de quête sur la carte, flèche et losanges",
-  "Niveau maximum 60, ailes dès le niveau 30"
+  "Un vrai dessin pour chaque lieu sur les cartes",
+  "Un « ! » pour chaque quête à prendre, légende retirée",
+  "Une grosse étoile jaune pour la campagne, partout"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3188811,
-   "sha256": "990c2a5d7b7e763f771aa8a736136da1a4d6852ba1c86d350a968d51ed689c21"
+   "size": 3216905,
+   "sha256": "5d4b0491f05248336d4c925ba5e5733dd41477ed458abc0e27bf5d69eda9cedb"
   },
   {
    "path": "lanceur.css",

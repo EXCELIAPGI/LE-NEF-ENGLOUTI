@@ -12,7 +12,7 @@ Action-RPG gothique en voxels, pour Windows 10 et 11 (64 bits).
 
 - « La Chute d'Arken » : le roi des géants, cloué au sol sous la ville, qui recommence à respirer. 78 quêtes en huit actes, cinq ou six au moins avant chaque gardien, et 75 quêtes annexes
 - Cinq vocations, soixante niveaux
-- Les zones de quête peintes sur la carte et la mini-carte, un losange au-dessus de chaque monstre demandé, une flèche qui suit la quête choisie
+- Les zones de quête peintes sur la carte et la mini-carte, un vrai dessin pour chaque lieu (coffre, borne, marchand, donjon), « ! » pour chaque quête et une grosse étoile jaune pour la campagne, une flèche qui suit la quête choisie
 - Une capitale, douze régions avec chacune son bourg, sept donjons, des failles sans fin
 - Huit gardiens géants à cinq niveaux de difficulté, 26 créatures, un bestiaire à remplir
 - 193 armes, 15 boucliers, 83 tenues, 69 montures, des ailes à partir du niveau 30 : le codex dit comment tout obtenir
