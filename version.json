@@ -1,17 +1,17 @@
 {
- "version": "0.29.0",
+ "version": "0.30.0",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "Dix nouveaux styles de maisons dans la ville",
-  "Chaque quartier a les siens, sans jumelles voisines",
-  "La façade ressemble enfin à qui habite dedans"
+  "Banque, guilde, hôtel des ventes et auberge sur la place",
+  "Ruelles, terrasses, maisons sur le pont, criée au port",
+  "Un sol par quartier, vraies boutiques, grande flèche"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4525384,
-   "sha256": "30e53267ebdb8634ba2cb8524e55d7ba01799aff06b5a2c98de56469665a4518"
+   "size": 4693911,
+   "sha256": "24e2471baa27c00214a5e29f741fb809fa24cb6fae9c5ff44a7ff0079d1e7eae"
   },
   {
    "path": "lanceur.css",
