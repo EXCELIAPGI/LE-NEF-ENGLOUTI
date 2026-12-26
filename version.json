@@ -1,17 +1,17 @@
 {
- "version": "0.24.0",
+ "version": "0.25.0",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "Une ville vivante : chacun a sa journée et son métier",
-  "On vous salue, on bavarde, on danse mieux",
-  "Deux grands ponts, et la boutique de Violaine"
+  "Jour et nuit : le soleil tourne, la ville s’endort",
+  "Douze maisons à visiter, avec leurs habitants",
+  "On entre partout en ville sans chargement"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3321846,
-   "sha256": "2588226c622fcbfdc95a30de229671fb224def531458dd7b1d7751990b0c5905"
+   "size": 3440111,
+   "sha256": "fe39b8f8d5c228b48310930fa56913dd6d39726ac730981f1b1918d5b1564406"
   },
   {
    "path": "lanceur.css",
