@@ -1,17 +1,17 @@
 {
- "version": "0.28.0",
+ "version": "0.28.1",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "Pavés, herbe et chemins aux bords tout en courbes",
-  "Tous les ponts refaits, droits et sur une vraie arche",
-  "Grande place dégagée, lampadaires remis à leur place"
+  "Fini les blocages sur la grande place",
+  "Un tiers de moins à dessiner pour la carte graphique",
+  "Le stand de Corvin est enfin posé à plat"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4422570,
-   "sha256": "829110363fd8d9a41b1150dba355ed798f9b9633f71e4253065ee9f46e91946b"
+   "size": 4458257,
+   "sha256": "5f5415d2b17811f88b02bc53ed2af8622860f740aca80b064275039b8eb8b4b7"
   },
   {
    "path": "lanceur.css",
