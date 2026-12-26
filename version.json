@@ -1,17 +1,17 @@
 {
- "version": "0.23.0",
+ "version": "0.24.0",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "La ville vit pendant qu’on parle, trois allures",
-  "La carte s’ouvre en passant les portes de la ville",
-  "Garde-robe : on ne paie plus rien pour rien"
+  "Une ville vivante : chacun a sa journée et son métier",
+  "On vous salue, on bavarde, on danse mieux",
+  "Deux grands ponts, et la boutique de Violaine"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3236550,
-   "sha256": "b08503675517e6e0ed8b43a205eab21a31b9f7bbd07f867047654bc6df8ccf30"
+   "size": 3321846,
+   "sha256": "2588226c622fcbfdc95a30de229671fb224def531458dd7b1d7751990b0c5905"
   },
   {
    "path": "lanceur.css",
