@@ -1,17 +1,17 @@
 {
- "version": "0.25.0",
+ "version": "0.25.1",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "Jour et nuit : le soleil tourne, la ville s’endort",
-  "Douze maisons à visiter, avec leurs habitants",
-  "On entre partout en ville sans chargement"
+  "Plus d’arrêts sur image en traversant la ville",
+  "Le tabard du guerrier suit enfin ses jambes",
+  "Mémoire de la carte graphique allégée"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 3440111,
-   "sha256": "fe39b8f8d5c228b48310930fa56913dd6d39726ac730981f1b1918d5b1564406"
+   "size": 3446703,
+   "sha256": "bb7efa7266a0811b0fa3fbae9b05bfd6333bc674714bfb37bf351a30a568088d"
   },
   {
    "path": "lanceur.css",
