@@ -1,17 +1,17 @@
 {
- "version": "0.27.0",
+ "version": "0.28.0",
  "socle": 1,
  "date": "2026-12-26",
  "notes": [
-  "La ville et les 12 régions reliées, sans chargement",
-  "Port arrondi, quais dégagés, un pilote par bateau",
-  "Ponts en arche : les barques passent dessous"
+  "Pavés, herbe et chemins aux bords tout en courbes",
+  "Tous les ponts refaits, droits et sur une vraie arche",
+  "Grande place dégagée, lampadaires remis à leur place"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4404426,
-   "sha256": "4078a12559829cb0bd07b0f015fbac4f035a3ace531cff77cdd3894c34ae0e58"
+   "size": 4422570,
+   "sha256": "829110363fd8d9a41b1150dba355ed798f9b9633f71e4253065ee9f46e91946b"
   },
   {
    "path": "lanceur.css",
