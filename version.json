@@ -1,17 +1,16 @@
 {
- "version": "0.33.0",
+ "version": "0.33.1",
  "socle": 1,
  "date": "2026-12-27",
  "notes": [
-  "Les écuries s’installent hors les murs, près des moulins",
-  "Une nouvelle porte et sa rue, au nord-est de la ville",
-  "Un quartier de maisons à leur ancienne place"
+  "Les écuries s’éloignent de la porte, près des moulins",
+  "Tournesols et blés entre la porte et les chevaux"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4868969,
-   "sha256": "336cea3ed838f6ee48a955dcb595d9edda9365ee5e0b3d9371ff9ba51a057ccf"
+   "size": 4869263,
+   "sha256": "ff1aba0b8743b8b380db6bc5dd108be00727218f0913d53938cac6f60343191e"
   },
   {
    "path": "lanceur.css",
