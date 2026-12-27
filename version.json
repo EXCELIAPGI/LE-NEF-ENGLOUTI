@@ -1,16 +1,17 @@
 {
- "version": "0.30.2",
+ "version": "0.31.0",
  "socle": 1,
  "date": "2026-12-27",
  "notes": [
-  "Plus de blocage en ville avec les routes ouvertes",
-  "Le jeu repart seul si une image se passe mal"
+  "Une île de départ pour apprendre à se battre",
+  "Un premier cheval, puis la traversée en bateau",
+  "Débarquement au port et première quête"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4698021,
-   "sha256": "63bcbb5e1f48d063d35b72ea7b84921fba637426ef40032b447b8ed5b0a155ce"
+   "size": 4795438,
+   "sha256": "fd1fa0ac4472dd79af21ef79e8b0b7042514fa2ab855d21dc7c809a92f2d6d7c"
   },
   {
    "path": "lanceur.css",
