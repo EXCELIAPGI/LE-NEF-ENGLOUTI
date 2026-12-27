@@ -1,16 +1,17 @@
 {
- "version": "0.31.1",
+ "version": "0.31.2",
  "socle": 1,
  "date": "2026-12-27",
  "notes": [
-  "La traversée passe entre des îles vertes",
-  "Montagnes, forêts, cascades et ciel du matin"
+  "Un continent entier à l’horizon de la traversée",
+  "Montagnes géantes, neige, forêts et nuages",
+  "Film en mer plus léger pour la carte graphique"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4798165,
-   "sha256": "25f90e0542c41e1af06fafebc4db94d6a8b462c4ab7c58089d10e5b1c9f5faea"
+   "size": 4817761,
+   "sha256": "a5a38578bba589ce95885b0c839ce31e59aa0d7e9f966af8eebd49e2ebe6ce4e"
   },
   {
    "path": "lanceur.css",
