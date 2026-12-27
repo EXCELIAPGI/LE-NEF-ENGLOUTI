@@ -1,5 +1,5 @@
 {
- "version": "0.32.0",
+ "version": "0.32.1",
  "socle": 1,
  "date": "2026-12-27",
  "notes": [
@@ -10,8 +10,8 @@
  "files": [
   {
    "path": "jeu.html",
-   "size": 4866382,
-   "sha256": "d9d097bf148841cbbf053f9775b8d0429e29791d84671d31ea7d3e33ed6aa99c"
+   "size": 4866557,
+   "sha256": "36d584cee1b0ecb0fabe1f8aec5faa548430a2196f988cf799051086a97856b6"
   },
   {
    "path": "lanceur.css",
