@@ -1,17 +1,17 @@
 {
- "version": "0.32.1",
+ "version": "0.33.0",
  "socle": 1,
  "date": "2026-12-27",
  "notes": [
-  "Tous les bâtiments importants autour de la place",
-  "Un jardin et son cimetière à droite de la cathédrale",
-  "Les ombres ne grésillent plus"
+  "Les écuries s’installent hors les murs, près des moulins",
+  "Une nouvelle porte et sa rue, au nord-est de la ville",
+  "Un quartier de maisons à leur ancienne place"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4866557,
-   "sha256": "36d584cee1b0ecb0fabe1f8aec5faa548430a2196f988cf799051086a97856b6"
+   "size": 4868969,
+   "sha256": "336cea3ed838f6ee48a955dcb595d9edda9365ee5e0b3d9371ff9ba51a057ccf"
   },
   {
    "path": "lanceur.css",
