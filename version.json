@@ -1,17 +1,16 @@
 {
- "version": "0.31.0",
+ "version": "0.31.1",
  "socle": 1,
  "date": "2026-12-27",
  "notes": [
-  "Une île de départ pour apprendre à se battre",
-  "Un premier cheval, puis la traversée en bateau",
-  "Débarquement au port et première quête"
+  "La traversée passe entre des îles vertes",
+  "Montagnes, forêts, cascades et ciel du matin"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4795438,
-   "sha256": "fd1fa0ac4472dd79af21ef79e8b0b7042514fa2ab855d21dc7c809a92f2d6d7c"
+   "size": 4798165,
+   "sha256": "25f90e0542c41e1af06fafebc4db94d6a8b462c4ab7c58089d10e5b1c9f5faea"
   },
   {
    "path": "lanceur.css",
