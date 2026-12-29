@@ -1,18 +1,18 @@
 {
- "version": "0.42.0",
+ "version": "0.43.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "La carte : toutes les zones réunies en une seule île",
-  "Montagnes, rivières et vraie côte entre les régions",
-  "Les zones inexplorées gardent un reste de couleur"
+  "Le Seuil : une île au-dessus du néant pour les failles",
+  "L'Autel profané renforce les objets corrompus",
+  "Quinze nouveaux ensembles d'armures"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5482591,
-   "sha256": "3df48e6908ddaa9c7c7fefdca312ee33aa53646f097a4f6efebdffbdac2d6307"
+   "size": 5590192,
+   "sha256": "9deab9afadad824f2e1d1c41bef4d78be57edbb82f13b633a01ce58ac635532b"
   },
   {
    "path": "lanceur.css",
