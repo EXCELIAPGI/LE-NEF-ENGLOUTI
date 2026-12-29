@@ -1,18 +1,18 @@
 {
- "version": "0.44.0",
+ "version": "0.45.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Douze créatures refaites de la tête aux pieds",
-  "Une allure propre à chaque région",
-  "Les corrections de la 0.43.2 sont incluses"
+  "Un monument géant dans chaque région",
+  "La caméra recule au pied des monuments",
+  "Nouveaux écrans de chargement et films"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5625382,
-   "sha256": "f49353e91dc6d3c6fa8eb632d3264de4693e4aae18381c71b7f5e060456ad638"
+   "size": 5660044,
+   "sha256": "1486339c27c0bb3e547706140a2350ab1a3b83c36fb35709dd00b1b2339e67a4"
   },
   {
    "path": "lanceur.css",
