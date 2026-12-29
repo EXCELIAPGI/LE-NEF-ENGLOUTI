@@ -1,18 +1,18 @@
 {
- "version": "0.34.0",
+ "version": "0.35.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Le monde en ligne : 20 joueurs, un même monde",
-  "Amis : ajoutez, invitez, rejoignez d’un clic",
-  "Pour jouer en ligne : réinstallez une fois le jeu"
+  "Des titres sous le nom des joueurs",
+  "Dix-huit titres à gagner, choisis dans la garde-robe",
+  "Le nom Gontrand est réservé au fondateur"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4895621,
-   "sha256": "0ec08ace47c187d1290ab3753fcadf423f6378524ca969d98e7da11a95ac5d37"
+   "size": 4907932,
+   "sha256": "9649dfabe2b89827f48fa142cd10b2968ee512280861ccf39ca42d413ba9e589"
   },
   {
    "path": "lanceur.css",
