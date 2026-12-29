@@ -1,16 +1,18 @@
 {
- "version": "0.33.1",
+ "version": "0.34.0",
  "socle": 1,
- "date": "2026-12-27",
+ "serveur": "https://monde.arkenfall.workers.dev",
+ "date": "2026-12-29",
  "notes": [
-  "Les écuries s’éloignent de la porte, près des moulins",
-  "Tournesols et blés entre la porte et les chevaux"
+  "Le monde en ligne : 20 joueurs, un même monde",
+  "Amis : ajoutez, invitez, rejoignez d’un clic",
+  "Pour jouer en ligne : réinstallez une fois le jeu"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 4869263,
-   "sha256": "ff1aba0b8743b8b380db6bc5dd108be00727218f0913d53938cac6f60343191e"
+   "size": 4895621,
+   "sha256": "0ec08ace47c187d1290ab3753fcadf423f6378524ca969d98e7da11a95ac5d37"
   },
   {
    "path": "lanceur.css",
