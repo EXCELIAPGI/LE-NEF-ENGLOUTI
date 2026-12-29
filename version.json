@@ -1,18 +1,18 @@
 {
- "version": "0.37.0",
+ "version": "0.38.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Un seul hôtel des ventes pour tous, même en solo",
-  "Postures et animations de combat refaites",
-  "Les armes ne traversent plus les mains"
+  "Nouvelle rareté maximum : Corrompu, en violet",
+  "Armes et armures noircies, aux veines violettes",
+  "À gagner en Abîme, en failles profondes et en Traques"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5308493,
-   "sha256": "d5dfa75750ba9967b7054f22701f085b78011a67c77f5e6231f960bab13a900f"
+   "size": 5317621,
+   "sha256": "cd53c8c8ff98222b7e70eb1392b5ceac2571a8b5bde584f56efbdb0e169d2426"
   },
   {
    "path": "lanceur.css",
