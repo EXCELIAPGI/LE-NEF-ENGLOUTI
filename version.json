@@ -1,18 +1,18 @@
 {
- "version": "0.41.0",
+ "version": "0.42.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Une seule grande carte du Val, à zoomer à la molette",
-  "Toutes les fenêtres refaites en ébène et laiton",
-  "Portrait, vie, barre d’action et mini-carte refaits"
+  "La carte : toutes les zones réunies en une seule île",
+  "Montagnes, rivières et vraie côte entre les régions",
+  "Les zones inexplorées gardent un reste de couleur"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5477538,
-   "sha256": "2fa568f9e1d569451d6ffaf1522b512cc0e9dc521ef1e2e195798e92225de20e"
+   "size": 5482591,
+   "sha256": "3df48e6908ddaa9c7c7fefdca312ee33aa53646f097a4f6efebdffbdac2d6307"
   },
   {
    "path": "lanceur.css",
