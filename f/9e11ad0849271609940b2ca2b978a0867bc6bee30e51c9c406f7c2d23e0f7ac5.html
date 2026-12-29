@@ -283,7 +283,7 @@ button.quest:hover { background: linear-gradient(90deg, rgba(42, 30, 22, .7), rg
 .after { grid-column: 2; display: flex; justify-content: flex-end; gap: 26px; align-items: center; font-weight: 700; } .after .more { opacity: 0; color: var(--brass-lit); padding: 7px 2px; } .all .after .more { opacity: 1; } .after .skip { color: var(--mist); padding: 7px 2px; } .after .skip:hover { color: var(--pearl); } .parley:not(.soul):not(.giant) { grid-template-columns: minmax(0, 1fr); } .parley:not(.soul):not(.giant) .after { grid-column: 1; } .parley.stele, .parley.canif { background: #2c2410; box-shadow: inset 0 4px 0 #c89a4a; } .parley.stele .said, .parley.canif .said { font: 600 30px/1.16 var(--gothic); color: #ffdf9a; }
 .parley.arret, .parley.carnet, .parley.livre, .parley.acte { background: #dfe0cc; box-shadow: inset 0 4px 0 #fbfbef; color: #291f18; } .parley.arret h3, .parley.carnet h3, .parley.livre h3, .parley.acte h3 { color: #8d1c27; } .parley.arret .after *, .parley.carnet .after *, .parley.livre .after *, .parley.acte .after * { color: #53463b; } .parley.giant { box-shadow: inset 0 4px 0 var(--ruby); }
 .tale-text { position: absolute; left: 50%; transform: translateX(-50%); bottom: 78px; width: min(940px, calc(100vw - 36px)); text-shadow: var(--halo); display: grid; gap: 14px; } .tale-text h2 { font-size: clamp(50px, 7vw, 104px); line-height: .86; } .tale-text h2 small { display: block; font: 700 25px/1.4 var(--name); color: var(--brass-lit); } .tale .said { font-size: clamp(21px, 1.75vw, 26px); line-height: 1.38; min-height: 4.14em; } .tale .after { position: absolute; left: 50%; transform: translateX(-50%); bottom: 24px; width: min(940px, calc(100vw - 36px)); } .tale > .after { z-index: 1; }
-.fatal { position: absolute; inset: 0; margin: auto; width: min(460px, 90vw); height: fit-content; display: grid; gap: 12px; pointer-events: auto; justify-items: start; }
+.fatal { position: absolute; inset: 0; margin: auto; width: min(460px, 90vw); height: fit-content; display: grid; gap: 12px; pointer-events: auto; justify-items: start; } .fatal pre { margin: 0; width: 100%; max-height: 190px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.4 var(--name, inherit); opacity: .75; user-select: text; }
 
 /* ---- narrower windows ---------------------------------------------------------------------------- */
 @media (max-width: 1500px), (max-height: 800px) { .lesson { gap: 18px; padding: 10px 20px 12px 16px; } .lesson kbd { min-width: 48px; height: 48px; font-size: 23px; } .lesson .what b { font-size: 24px; } .lesson .what span { font-size: 18px; } .summon .star { width: 92px; height: 92px; } .summon .rays { top: -134px; } } @media (max-width: 1500px), (max-height: 800px) { .voyage-text p { font-size: 20px; } .sights b { font-size: 22px; } .sights span { font-size: 16.5px; } .voyage .advice { font-size: 17px; } .journey { font-size: 18px; } .voyage-text h2 { font-size: clamp(56px, 7.4vw, 118px); } }
@@ -4063,7 +4063,7 @@ void main(){
     const arm = () => V26(16, 24, 21, 8, 12, 9, "limb"), fore = () => V26(14, 14, 14, 7, 7, 12, "limb"), th = () => V26(10, 10, 11, 5, 5, 9, "limb"), sh2 = () => V26(12, 10, 13, 5, 5, 10, "limb");
     return { head: V26(26, 28, 30, 14, 14, 5, "head"), torso: V26(26, 34, 28, 15, 17, 4), pelvis: V26(18, 18, 14, 9, 9, 10), skirt: V26(22, 22, 18, 11, 11, 16, "hang"), tail: V26(22, 14, 22, 18, 7, 17, "head"), upL: arm(), upR: arm(), loL: fore(), loR: fore(), thL: th(), thR: th(), shL: sh2(), shR: sh2(), cape1: V26(8, 20, 14, 4, 10, 12, "hang"), cape2: V26(8, 22, 14, 4, 11, 12, "hang") };
   };
-  function fisted(v12, sure2) {
+  function fisted(v12, sure3) {
     const k = v12.k, arm = new Vox(v12.nx, v12.ny, v12.nz, v12.ox, v12.oy, v12.oz, k), hand2 = new Vox(12 * k, 10 * k, 10 * k, 3 * k, 5 * k, 5 * k, k);
     let n = 0, wide4 = 0;
     const own2 = (x, y, z) => z < -4 && (z < -7 || Math.max(Math.abs(x), Math.abs(y)) < 3.5);
@@ -4083,7 +4083,7 @@ void main(){
         if (z < -5) wide4++;
       }
     }
-    if (!n || !sure2 && wide4 > n * 0.5) return null;
+    if (!n || !sure3 && wide4 > n * 0.5) return null;
     for (let Z = 0; Z < hand2.nz; Z++) for (let Y2 = 0; Y2 < hand2.ny; Y2++) for (let X = 0; X < hand2.nx; X++) {
       const x = (X - hand2.ox + 0.5) / k, y = (Y2 - hand2.oy + 0.5) / k, z = (Z - hand2.oz + 0.5) / k, far = Math.abs(z), sx = Math.sign(z) * (far < 1.75 ? far * (2 / 1.75) : far + 0.25), sz = x < -1.9 ? 9 : x < 2 ? -5.5 - x * 0.76 : -5.02 - x;
       if (!own2(sx, y, sz)) continue;
@@ -12107,10 +12107,10 @@ void main(){
       else clearInterval(calm2);
     }, 160);
   }
-  function soon(a, id, px, tell) {
+  function soon(a, id, px, tell2) {
     const key2 = `${id}:${px}`, c3 = done.get(key2);
     if (c3) {
-      tell?.(c3);
+      tell2?.(c3);
       return c3;
     }
     const q2 = queue.get(key2) ?? { a, roll: newRoll(), make: () => {
@@ -12118,7 +12118,7 @@ void main(){
       done.set(key2, m5);
       return m5;
     }, tell: [] };
-    if (tell) q2.tell.push(tell);
+    if (tell2) q2.tell.push(tell2);
     queue.set(key2, q2);
     if (!busy) {
       busy = true;
@@ -12140,13 +12140,13 @@ void main(){
     }
   }
   var SIZE2 = { stone: 44, asleep: 38, road: 38, exit: 48, chest: 30, folk: 32, trade: 38, tree: 60, mate: 38 };
-  function picture(a, id, size, tell) {
+  function picture(a, id, size, tell2) {
     const c3 = document.createElement("canvas");
     c3.width = c3.height = size * 2;
     c3.style.width = c3.style.height = `${size}px`;
     soon(a, id, size * 2, (s2) => {
       c3.getContext("2d").drawImage(s2, 0, 0);
-      tell(tallness(s2) * size);
+      tell2(tallness(s2) * size);
     });
     return c3;
   }
@@ -38577,6 +38577,11 @@ void main(){
   }
 
   // src/game/save.ts
+  var doorstep = (t) => {
+    const z = t && ZONES[t.zone];
+    if (!t || !z || t.zone === "ile") return void 0;
+    return z.kind === "town" || z.kind === "hall" ? { zone: t.zone, x: t.x, y: t.y, ang: t.ang, n: t.n } : { zone: z.kind === "wild" ? t.zone : z.above ?? (z.kind === "rift" ? "seuil" : "capitale") };
+  };
   function pack2(bits) {
     const b = new Uint8Array(Math.ceil(bits.length / 8));
     for (let i = 0; i < bits.length; i++) if (bits[i]) b[i >> 3] = b[i >> 3] | 1 << (i & 7);
@@ -56459,6 +56464,51 @@ void main(){
   };
   var PAGES = ISLE2.length;
 
+  // src/engine/note.ts
+  var KEY2 = "arkenfall/incidents";
+  var KEPT = 6;
+  var VERSION = true ? "0.43.2" : "essai";
+  var met11 = /* @__PURE__ */ new Map();
+  var scene = { say: () => "" };
+  function incidents() {
+    try {
+      const l = JSON.parse(localStorage.getItem(KEY2) ?? "[]");
+      return Array.isArray(l) ? l : [];
+    } catch {
+      return [];
+    }
+  }
+  function note(e, where) {
+    const raw2 = e instanceof Error ? e.stack ?? `${e.name}: ${e.message}` : String(e), text = raw2.replace(/(?:file|https?|app|blob|nef):\/\/[^\s)]*?([^/\s)]*:\d+:\d+)/g, "$1").split("\n").slice(0, 9).join("\n").slice(0, 1400), key2 = `${where}|${text}`, old = met11.get(key2);
+    if (old) {
+      old.n++;
+      return old;
+    }
+    let at6 = "";
+    try {
+      at6 = scene.say();
+    } catch {
+    }
+    const I = { t: Date.now(), v: VERSION, where: at6 ? `${where}, ${at6}` : where, text, n: 1 };
+    if (met11.size < 60) met11.set(key2, I);
+    console.error(where, e);
+    try {
+      localStorage.setItem(KEY2, JSON.stringify([I, ...incidents()].slice(0, KEPT)));
+    } catch {
+    }
+    return I;
+  }
+  function sure(where, f) {
+    try {
+      f();
+    } catch (e) {
+      note(e, where);
+    }
+  }
+  var tell = (I) => `Arkenfall ${I.v}, ${new Date(I.t).toLocaleString("fr-FR")}
+${I.where}
+${I.text}`;
+
   // src/game/Forge.ts
   var Forge = class {
     hand = null;
@@ -59861,6 +59911,22 @@ void main(){
       this.towards = avec ? [...this.peers.values()].find((p3) => p3.code === avec && p3.at) : void 0;
       return avec && !this.towards ? "away" : null;
     }
+    /** The way in that is taken without asking: alone, for now, when nobody answers. Says why. */
+    async come(name) {
+      const w2 = this.sky;
+      if (!w2 || this.on || this.g.store.data.loner) return null;
+      let t = 0;
+      const late = new Promise((done2) => {
+        t = window.setTimeout(() => {
+          if (this.on) this.leave();
+          else w2.quitter();
+          done2("Le monde en ligne ne répond pas.");
+        }, 9e3);
+      }), bad = await Promise.race([this.enter("", name).catch(() => "Le monde en ligne ne répond pas."), late]);
+      clearTimeout(t);
+      if (!bad) void this.g.circle.open();
+      return bad;
+    }
     land(r) {
       this.lag = r.heure - Date.now();
       this.realm = r.monde;
@@ -62219,6 +62285,20 @@ void main(){
         if (d < far && this.chunks.get(cy * this.cols + cx) === void 0) list2.push([d, cx, cy]);
       }
       list2.sort((a, b) => a[0] - b[0]);
+      yield* this.cutting(list2);
+    }
+    /** Lay all the ground the first picture will show, a piece at a time: left to that picture, it would all be cut at once and the game would stop for it. */
+    *lay(cam) {
+      const L6 = this.level, hw = cam.w / 2 / cam.zoom, hh = cam.h / 2 / cam.zoom, list2 = [];
+      for (let cy = 0; cy * CHUNK < L6.h; cy++) for (let cx = 0; cx * CHUNK < L6.w; cx++) {
+        const k = cy * this.cols + cx, x = cx * CHUNK + CHUNK / 2, y = cy * CHUNK + CHUNK / 2, dx = Math.abs(isoX(x, y) - cam.x), top = isoY(x, y, this.span[k * 2 + 1]) - cam.y, foot2 = isoY(x, y, this.span[k * 2]) - cam.y;
+        if (this.chunks.get(k) !== void 0 || dx > hw + CHUNK * 48 + 60 || foot2 < -hh - CHUNK * 24 - 60 || top > hh + CHUNK * 24 + 220) continue;
+        list2.push([dx + Math.abs(top), cx, cy]);
+      }
+      list2.sort((a, b) => a[0] - b[0]);
+      yield* this.cutting(list2);
+    }
+    *cutting(list2) {
       const all = list2.length || 1;
       for (let from = 0; from < list2.length; ) {
         const at6 = from / all;
@@ -62665,7 +62745,7 @@ void main(){
   var WISP = rgb("#ffffff");
 
   // src/game/Game.ts
-  var KEPT = /* @__PURE__ */ new Set(["mythic", "corrupt"]);
+  var KEPT2 = /* @__PURE__ */ new Set(["mythic", "corrupt"]);
   var CALLS = { poule: "cri-poule", oie: "cri-canard", canard: "cri-canard", mouton: "cri-mouton", chevre: "cri-mouton", vache: "cri-vache", cochon: "cri-cochon", chien: "cri-chien", mouette: "cri-mouette" };
   var HURT = "#ff3a2a";
   var EARTH2 = [5916208, 8020032, 4075554];
@@ -63145,10 +63225,11 @@ void main(){
         if (this.ui.voyage) this.ui.voyage({ from: save.name, ...this.headed(to2) });
         return;
       }
-      const common = this.party.common, was = common ? save.common : save.here, T4 = was && ZONES[was.zone] ? was : null, far = T4 ?? { zone: save.isle ? "ile" : "capitale" }, town2 = far.zone === "capitale";
+      const common = this.party.common, last5 = doorstep(save.here), was = common ? save.common?.zone === last5?.zone ? save.common : last5 : save.here, T4 = was && ZONES[was.zone] ? was : null, far = T4 ?? { zone: save.isle ? "ile" : "capitale" }, town2 = far.zone === "capitale";
       this.settled = false;
       this.job = null;
       this.then = null;
+      this.broken = null;
       this.kept.clear();
       this.met.clear();
       this.back = null;
@@ -63192,6 +63273,8 @@ void main(){
         if (k === "wild" || k === "town" || k === "hall") {
           const t = this.trace(p3, h2.dead ? this.refuge(p3) : h2, h2.ang);
           h2.save.common = { zone: t.zone, x: t.x, y: t.y, ang: t.ang, ...t.zone === "capitale" ? { n: S } : {} };
+          h2.save.here = doorstep(h2.save.common);
+          delete h2.save.away;
         }
         this.locked(p3);
         return;
@@ -63843,7 +63926,7 @@ void main(){
     ahead() {
       const h2 = this.hero, out = [], near3 = this.roads();
       for (const e of this.level.exits) {
-        if (e.to === "carte") continue;
+        if (e.to === "carte" || performance.now() - (this.spoilt.get(e.to) ?? -1e9) < 6e4) continue;
         const d = dist(e.x, e.y, h2.x, h2.y);
         if (e.walk) {
           if (near3.includes(e.to) && this.standby(e.to)?.side !== this.place.zone) out.push([d - 60, e.to]);
@@ -63851,6 +63934,8 @@ void main(){
       }
       return out.sort((a, b) => a[0] - b[0])[0]?.[1];
     }
+    /** Neighbours that could not be built, and when: they are left alone for a while instead of being tried again at every picture. */
+    spoilt = /* @__PURE__ */ new Map();
     prepare(ms) {
       if (!this.country(ZONES[this.place.zone].kind)) return;
       const end = performance.now() + ms;
@@ -63860,7 +63945,15 @@ void main(){
           if (!id) return;
           this.errand = { id, run: this.furnish(id) };
         }
-        const r = this.errand.run.next();
+        let r;
+        try {
+          r = this.errand.run.next();
+        } catch (e) {
+          note(e, `préparation (${this.errand.id})`);
+          this.spoilt.set(this.errand.id, performance.now());
+          this.cancel();
+          return;
+        }
         if (r.done) this.errand = null;
         else if (r.value < 0) return;
       }
@@ -64121,7 +64214,8 @@ void main(){
       }
       const f = opening(this, this.place), b = this.foes.find((q2) => q2.boss), first = f && this.unseen(f.key) ? f : null, ahead3 = first ?? (b && this.unseen(`eveil:${b.id}`) ? waking(this, b) : null);
       if (first) this.next = first;
-      if (ahead3) for (const k of this.stage.prime(ahead3.eyes(), this.cam.w / this.cam.h, ahead3.air.haze[5])) yield 0.94 + 0.05 * k;
+      if (ahead3) for (const k of this.stage.prime(ahead3.eyes(), this.cam.w / this.cam.h, ahead3.air.haze[5])) yield 0.94 + 0.03 * k;
+      yield* share(this.stage.lay(this.cam), 0.97, 0.99);
     }
     /** Whether a film is still to be shown to this hero. */
     unseen(key2) {
@@ -64155,7 +64249,13 @@ void main(){
     toil(ms) {
       const end = performance.now() + ms;
       while (this.job) {
-        const r = this.job.next();
+        let r;
+        try {
+          r = this.job.next();
+        } catch (e) {
+          this.astray(e, "voyage", true);
+          break;
+        }
         if (r.done) {
           this.job = null;
           this.done = 1;
@@ -64168,9 +64268,13 @@ void main(){
     }
     /** Open the veil on a place that is ready. */
     land() {
-      if (this.job) {
-        drain(this.job);
-        this.job = null;
+      while (this.job) {
+        try {
+          drain(this.job);
+          this.job = null;
+        } catch (e) {
+          this.astray(e, "voyage", true);
+        }
       }
       this.veilTo = 0;
       if (this.next) {
@@ -64178,6 +64282,53 @@ void main(){
         this.next = null;
         this.roll(f);
       }
+    }
+    /**
+     * A journey that cannot be finished never ends in the dark: whatever is half built is dropped, and the hero comes out in town (or on their
+     * island), on ground made anew. Three times in a row and it is given up: something else is wrong.
+     */
+    falls = 0;
+    fallAt = 0;
+    broken = null;
+    astray(e, where, under3 = false) {
+      note(e, where);
+      const now = performance.now();
+      if (now - this.fallAt > 6e4) this.falls = 0;
+      this.fallAt = now;
+      if (++this.falls > 3) {
+        this.job = null;
+        this.falls = 0;
+        this.broken = e;
+        throw e;
+      }
+      const g5 = this, to = this.hero.save.isle ? "ile" : "capitale";
+      this.then = null;
+      this.next = this.film = this.gala = null;
+      this.boss = null;
+      this.veil = this.veilTo = 1;
+      this.done = 0;
+      this.timers.length = 0;
+      this.job = (function* () {
+        g5.kept.clear();
+        g5.cancel();
+        for (const b of g5.block.values()) if (b.stage !== g5.stage) b.stage.drop();
+        g5.block.clear();
+        g5.back = g5.past = null;
+        g5.faced = null;
+        yield 0.05;
+        const c3 = to === "capitale" ? yield* share(g5.cityward(), 0, 0.8) : yield* share(g5.build(to), 0, 0.8);
+        yield* g5.arrive(c3);
+        g5.later(1.5, () => g5.ui.toast("Le passage s’est mal refermé. Vous voici en lieu sûr.", "#ffb45e"));
+      })();
+      if (!under3) try {
+        this.ui.voyage?.({ from: ZONES[this.place.zone].name, ...this.bound(to) });
+      } catch (e2) {
+        note(e2, "image de chargement");
+      }
+    }
+    /** The place itself no longer holds together: start again from the last word written down. */
+    rescue(e) {
+      this.astray(e, "monde");
     }
     /** Name and picture of a place one is on the way to. */
     bound(id, more = {}) {
@@ -64255,12 +64406,30 @@ void main(){
         g5.trim((k) => k === g5.place.zone);
         g5.back = g5.past = null;
         g5.restock();
+        yield* g5.aboard();
         const c3 = yield* g5.cityward(), q2 = quayOf(c3.level);
         c3.at = { x: q2.x, y: q2.y };
         g5.faced = q2.ang;
         g5.landed = true;
         yield* g5.arrive(c3);
       });
+    }
+    /** The others are waiting at the quay, if the world they share can be reached. */
+    *aboard() {
+      const P2 = this.party;
+      let bad;
+      void P2.come(this.hero.save.name).then((b) => {
+        bad = b;
+      });
+      while (bad === void 0) {
+        if (rush.n) {
+          P2.leave();
+          P2.sky?.quitter();
+          return;
+        }
+        yield -1;
+      }
+      if (bad) this.later(6, () => this.ui.toast(`${bad} Vous jouez seul pour l’instant.`, "#ffb45e"));
     }
     /** Off the island for good. */
     graduate() {
@@ -64804,7 +64973,7 @@ void main(){
       const D2 = this.place.drops, S7 = this.hero.save;
       for (const d of [...D2]) {
         if (d.kind === "look") this.reveal(d);
-        else if (d.item && KEPT.has(d.item.rarity)) {
+        else if (d.item && KEPT2.has(d.item.rarity)) {
           if (S7.bag.length < BAG) S7.bag.push(d.item);
           else this.store.data.stash.push(d.item);
           this.study(d.item, true);
@@ -65534,7 +65703,7 @@ void main(){
       this.drops.push({ id: ++this.uid, x, y, z: 0.6, vx: Math.cos(a) * v12, vy: Math.sin(a) * v12, vz: 4 + Math.random() * 2, t: 0, ...o });
       if (o.item) {
         const q2 = o.item.rarity;
-        if (q2 === "legendary" || KEPT.has(q2)) this.fanfare(x, y, RARITY[q2].glow, q2 !== "legendary");
+        if (q2 === "legendary" || KEPT2.has(q2)) this.fanfare(x, y, RARITY[q2].glow, q2 !== "legendary");
         else this.audio.play("drop", q2 === "rare" ? 0.8 : 0.4);
       }
     }
@@ -65959,7 +66128,7 @@ void main(){
         const n = this.turns.get(p3) ?? Math.floor(Math.random() * l.length);
         this.turns.set(p3, n + 1);
         return l[n % l.length] ?? "";
-      }, tell = (t) => {
+      }, tell2 = (t) => {
         const S7 = this.bustle?.says;
         if (!S7 || !t) return;
         S7.length = 0;
@@ -65992,25 +66161,25 @@ void main(){
           face4();
           h2.pastime({ act: "tend", every: 2.4, left: 2.4 });
           for (let i = 0; i < 4; i++) this.later(0.3 + i * 0.4, () => this.fx.text(p3.x + (Math.random() - 0.5) * 0.6, p3.y + (Math.random() - 0.5) * 0.6, 0.8 + Math.random() * 0.4, "♥", i % 2 ? "#ff8aa0" : "#ff5a72", 18));
-          tell(next2(p3.text ?? []));
+          tell2(next2(p3.text ?? []));
           return true;
         case "read":
           face4();
           this.audio.play("pose", 0.3);
           h2.pastime({ act: "tally", every: 4, left: 5.5, hold: "livre" });
-          tell(next2(p3.text ?? []));
+          tell2(next2(p3.text ?? []));
           return true;
         case "look": {
           face4();
           if (p3.sky) {
             this.audio.play("pose", 0.3);
-            tell(isNight(this.hour) ? next2(SKY) : "En plein jour, on voit surtout le toit d’en face. Revenez après 19 heures.");
+            tell2(isNight(this.hour) ? next2(SKY) : "En plein jour, on voit surtout le toit d’en face. Revenez après 19 heures.");
             h2.pastime({ act: "browse", every: 4, left: 4 });
             return true;
           }
           this.audio.play("pose", 0.35);
           h2.pastime({ act: "browse", every: 3, left: 2.2 });
-          tell(next2(p3.text ?? []));
+          tell2(next2(p3.text ?? []));
           return true;
         }
         case "eat": {
@@ -66021,7 +66190,7 @@ void main(){
             h2.hp = Math.min(h2.maxHp, h2.hp + h2.maxHp * 0.35);
             this.fx.burst(h2.x, h2.y, 1.2, 10, ["#ff9a8a", "#ffd0a0"], { speed: 0.6, up: 1.6, glow: 0.7, size: 0.05 });
           });
-          tell(next2(p3.text ?? []));
+          tell2(next2(p3.text ?? []));
           return true;
         }
         case "drink": {
@@ -66030,7 +66199,7 @@ void main(){
           face4();
           h2.pastime({ act: "drink", every: 3.4, left: 3.4, hold: "chope" });
           this.later(1.2, () => this.audio.play("flask", 0.8));
-          tell("De la brune de nain. On la mâche un peu.");
+          tell2("De la brune de nain. On la mâche un peu.");
           return true;
         }
         case "play": {
@@ -66051,7 +66220,7 @@ void main(){
             }
             t += d * beat3;
           }
-          tell(A4.name);
+          tell2(A4.name);
           return true;
         }
       }
@@ -66184,7 +66353,7 @@ void main(){
       this.drops.splice(this.drops.indexOf(d), 1);
       S7.bag.push(d.item);
       this.audio.play("equip", 0.7);
-      if (!this.study(d.item, KEPT.has(d.item.rarity))) this.ui.toast(d.item.name, RARITY[d.item.rarity].text);
+      if (!this.study(d.item, KEPT2.has(d.item.rarity))) this.ui.toast(d.item.name, RARITY[d.item.rarity].text);
       this.ui.dirty();
       this.save();
     }
@@ -66265,6 +66434,7 @@ void main(){
     }
     // ---- frame -------------------------------------------------------------------------------------
     update(real) {
+      if (this.broken) throw this.broken;
       real = Math.min(real, 0.05);
       if (this.veil !== this.veilTo) {
         this.veil += Math.sign(this.veilTo - this.veil) * Math.min(Math.abs(this.veilTo - this.veil), real * (this.brisk ? 6 : this.veilTo ? 3.4 : 1.7));
@@ -66274,7 +66444,11 @@ void main(){
       if (this.veil >= 1 && this.then) {
         const f = this.then;
         this.then = null;
-        f();
+        try {
+          f();
+        } catch (e) {
+          this.astray(e, "porte");
+        }
         if (!this.job) this.veilTo = 0;
       }
       if (this.job && !this.ui.voyage) this.land();
@@ -66333,8 +66507,10 @@ void main(){
           for (const f of this.foes) if (f.awake && !f.dead && !f.boss) f.quit();
         }
       }
-      this.regrow(dt);
-      this.strolls(dt);
+      sure("décor vivant", () => {
+        this.regrow(dt);
+        this.strolls(dt);
+      });
       if (this.duel?.state === "run" && !h2.dead) this.duel.time += dt;
       this.glimmer(dt);
       if (this.company) {
@@ -66346,10 +66522,10 @@ void main(){
       this.gate(dt);
       if (P2.follows) {
         for (const f of this.near) if (!f.dead) f.drift(dt);
-      } else for (const f of this.herd) if (!f.dead) this.as(f, () => f.update(dt));
+      } else for (const f of this.herd) if (!f.dead) sure(`monstre (${f.kind})`, () => this.as(f, () => f.update(dt)));
       for (let i = this.allies.length - 1; i >= 0; i--) {
         const a = this.allies[i];
-        this.as(h2, () => a.update(dt));
+        sure("allié", () => this.as(h2, () => a.update(dt)));
         if (a.dead) this.allies.splice(i, 1);
       }
       if (h2.dead && this.deadT > 0 && (this.deadT -= real) <= 0) this.ui.open("death");
@@ -66373,20 +66549,20 @@ void main(){
       if (this.arrivals.length) this.as(null, () => {
         this.arrivals = this.arrivals.filter((a) => a.update(dt));
       });
-      this.hazards(dt);
-      this.flyers(dt);
-      this.looting(dt);
+      sure("attaques", () => this.hazards(dt));
+      sure("projectiles", () => this.flyers(dt));
+      sure("butin", () => this.looting(dt));
       if (this.landed) this.hail();
       if (this.school && !this.film) this.school.update(dt);
-      this.fx.update(dt);
-      this.guide.look();
-      this.hunting.tick(dt);
-      this.rendezvous.tick(dt);
+      sure("effets", () => this.fx.update(dt));
+      sure("guide", () => this.guide.look());
+      sure("traque", () => this.hunting.tick(dt));
+      sure("géant du jour", () => this.rendezvous.tick(dt));
       for (let i = this.timers.length - 1; i >= 0; i--) {
         const t = this.timers[i];
         if ((t.t -= dt) <= 0) {
           this.timers.splice(i, 1);
-          this.as(t.by, t.f);
+          sure("minuterie", () => this.as(t.by, t.f));
         }
       }
       if (this.place.foes.length > 40 && Math.random() < 0.01) this.place.foes = this.place.foes.filter((f) => !f.dead);
@@ -67747,7 +67923,7 @@ void main(){
     return h("span", { class: `arch frame ${cls}` }, pic);
   };
   var coins = (n) => Math.round(n).toLocaleString("fr-FR");
-  function sure(label2, ask, go2, cls = "btn") {
+  function sure2(label2, ask, go2, cls = "btn") {
     let t = 0;
     const b = h("button", { class: cls, click: () => {
       if (t) {
@@ -67856,7 +68032,7 @@ void main(){
   var shards = (n) => `${n} éclat${n > 1 ? "s" : ""}`;
   function altar2(A4) {
     const g5 = A4.game, S7 = g5.hero.save, D2 = A4.store.data, el = h("div", { class: "talk-body altar" }), gem4 = () => copy(A4.assets.modelIcon("eclat", paintShard, 48, 0.62, 0.5));
-    let sel = null, sure2 = false, word = "", bad = false;
+    let sel = null, sure3 = false, word = "", bad = false;
     const old = S7.level >= MAX_LEVEL;
     const mine = () => {
       const ill = (i) => i?.rarity === "corrupt";
@@ -67864,7 +68040,7 @@ void main(){
     };
     const row2 = (it) => h("button", { class: `offering${it === sel ? " on" : ""}`, "aria-pressed": it === sel, click: () => {
       sel = it;
-      sure2 = false;
+      sure3 = false;
       word = "";
       A4.audio.play("equip", 0.4);
       draw2();
@@ -67902,23 +68078,23 @@ void main(){
             { class: "row acts" },
             c3 ? h("button", { class: "btn gold", disabled: !!short || !old, click: () => {
               say(g5.worsen(it), `${it.name} passe au rang ${rankOf(it)}.`);
-              sure2 = false;
+              sure3 = false;
               draw2();
             } }, !old ? `Niveau ${MAX_LEVEL} requis` : short || "Renforcer") : null,
-            isWorn ? null : h("button", { class: `btn${sure2 ? " hot" : ""}`, click: () => {
-              if (!sure2) {
-                sure2 = true;
+            isWorn ? null : h("button", { class: `btn${sure3 ? " hot" : ""}`, click: () => {
+              if (!sure3) {
+                sure3 = true;
                 word = "";
                 draw2();
                 return;
               }
               const n = breakage(it);
               say(g5.shatter(it), `${it.name} n’est plus. L’autel rend ${shards(n)}.`);
-              sure2 = false;
+              sure3 = false;
               draw2();
-            } }, sure2 ? "Le briser pour toujours" : `Briser pour ${shards(breakage(it))}`),
-            sure2 ? h("button", { class: "btn", click: () => {
-              sure2 = false;
+            } }, sure3 ? "Le briser pour toujours" : `Briser pour ${shards(breakage(it))}`),
+            sure3 ? h("button", { class: "btn", click: () => {
+              sure3 = false;
               draw2();
             } }, "Garder") : null
           ),
@@ -67966,7 +68142,7 @@ void main(){
   function shortcuts(A4, inGame) {
     const hero = inGame ? A4.game.hero.def : null, places = [], skill = (a) => ["s1", "s2", "s3", "s4"].indexOf(a);
     const name = (a) => hero && skill(a) >= 0 ? hero.skills[skill(a)].name : NAME[a];
-    const note = h("p", { class: "keynote", role: "status" }), idle = "Cliquez sur une case, puis appuyez sur la touche ou le bouton de souris de votre choix.";
+    const note2 = h("p", { class: "keynote", role: "status" }), idle = "Cliquez sur une case, puis appuyez sur la touche ou le bouton de souris de votre choix.";
     let on = null, wait2 = "";
     const draw2 = () => {
       for (const p3 of places) {
@@ -67978,8 +68154,8 @@ void main(){
       back3.hidden = !keymap.changed;
     };
     const say = (s2, cls = "") => {
-      note.textContent = s2;
-      note.className = `keynote ${cls}`;
+      note2.textContent = s2;
+      note2.className = `keynote ${cls}`;
     };
     const keep = () => {
       A4.store.data.settings.keys = keymap.save;
@@ -68068,7 +68244,7 @@ void main(){
       window.setTimeout(() => removeEventListener("contextmenu", hush, { capture: true }), 700);
       take2({ code: `Mouse${m5.button}`, key: "" });
     };
-    const back3 = sure("Remettre les raccourcis d’origine", "Tout remettre ?", () => {
+    const back3 = sure2("Remettre les raccourcis d’origine", "Tout remettre ?", () => {
       stop();
       keymap.reset();
       keep();
@@ -68086,7 +68262,7 @@ void main(){
       };
       return h("div", { class: "bind" }, map3 ? h("span", { class: "pic" }, glyph(map3, color)) : i >= 0 ? h("span", { class: "pic" }, String(i + 1)) : null, h("b", {}, name(a)), box5(0), box5(1));
     };
-    const el = h("section", { class: "binds" }, h("h3", {}, "Raccourcis des sorts et du combat"), note, h("div", { class: "cols" }, ...FIGHT.map(row2)), h("p", { class: "dim" }, "Le clic gauche sert toujours à parler et à ramasser, même si l’attaque est ailleurs."), h("h3", {}, "Autres raccourcis"), h("div", { class: "cols" }, ...BOUND.filter((a) => !FIGHT.includes(a)).map(row2)), h("div", { class: "row" }, back3));
+    const el = h("section", { class: "binds" }, h("h3", {}, "Raccourcis des sorts et du combat"), note2, h("div", { class: "cols" }, ...FIGHT.map(row2)), h("p", { class: "dim" }, "Le clic gauche sert toujours à parler et à ramasser, même si l’attaque est ailleurs."), h("h3", {}, "Autres raccourcis"), h("div", { class: "cols" }, ...BOUND.filter((a) => !FIGHT.includes(a)).map(row2)), h("div", { class: "row" }, back3));
     say(idle);
     draw2();
     return el;
@@ -68775,9 +68951,9 @@ void main(){
     return [p3.cls === "you" ? 20 : Math.max(s2 * 0.46, (p3.aside ?? 0) + (p3.star === "big" ? 27 : p3.star ? 18 : p3.mark ? 12 : 0)), p3.cls === "you" ? 18 : Math.max(b + up2, art), b ? Math.max(0, up2 - 3) : 0];
   };
   var Table = class {
-    constructor(assets, scene, size, pins, start, tile = 0, patches2 = []) {
+    constructor(assets, scene2, size, pins, start, tile = 0, patches2 = []) {
       this.assets = assets;
-      this.scene = scene;
+      this.scene = scene2;
       this.size = size;
       this.start = start;
       this.tile = tile;
@@ -70223,7 +70399,7 @@ void main(){
           this.peek = [];
           this.msg = "";
           this.draw();
-        } }, o.name), sure("×", "Effacer ?", () => {
+        } }, o.name), sure2("×", "Effacer ?", () => {
           S7.outfits.splice(i, 1);
           this.app.store.write();
           this.draw();
@@ -70602,11 +70778,11 @@ void main(){
         } }, `${cap2(a)}, ${WING_FROM + i * WING_STEP}`))));
       }
       const acts = B3.at(-1)?.classList.contains("acts") ? B3.pop() : t.jewel ? null : h("div", { class: "row acts" }, h("button", { class: "btn", click: () => this.C.open("wardrobe") }, "Ouvrir la garde-robe"));
-      const met11 = this.met(t), first = met11 || B3[0]?.classList.contains("row") ? B3 : [];
+      const met12 = this.met(t), first = met12 || B3[0]?.classList.contains("row") ? B3 : [];
       return [
-        h("h2", {}, met11 ? t.name : "? ? ?"),
+        h("h2", {}, met12 ? t.name : "? ? ?"),
         h("p", { class: "grade", style: `--g:${t.color}` }, sub2),
-        h("p", { class: "lore" }, met11 ? lore : "Personne ne vous l’a encore décrit. Son nom, son allure et ses effets se dévoileront quand vous l’aurez."),
+        h("p", { class: "lore" }, met12 ? lore : "Personne ne vous l’a encore décrit. Son nom, son allure et ses effets se dévoileront quand vous l’aurez."),
         ...first.filter((x) => x !== null),
         h("h3", {}, "Comment l’obtenir"),
         ...got2 ? [h("p", { class: "known got-it" }, t.mount ? "Elle est dans vos écuries." : t.jewel ? "Vous en possédez." : t.wing ? "Vos ailes sont ouvertes." : "Dans votre garde-robe.")] : [],
@@ -70811,10 +70987,10 @@ void main(){
         "div",
         { class: `game l${f.tie === "ami" ? f.line : 0}${f.tie === "ami" && !f.line ? " off" : ""}`, style: `--k:${f.tie === "recue" ? "var(--brass)" : f.tie === "ami" && f.line ? "var(--patina)" : "var(--lead)"}` },
         h("span", { class: "who" }, h("b", {}, f.name, f.founder ? tag("fondateur", "m") : ""), h("i", {}, sub2), f.tie === "ami" && f.trade ? h("i", {}, `${f.trade}, niveau ${f.level}`) : ""),
-        ...f.tie === "recue" ? [slim2("Accepter", () => F2.accept(f.code), "gold"), sure("Refuser", "Refuser ?", () => F2.drop(f.code), "btn slim")] : f.tie === "envoyee" ? [sure("Annuler", "Annuler ?", () => F2.drop(f.code), "btn slim")] : f.tie === "bloque" ? [sure("Débloquer", "Débloquer ?", () => F2.drop(f.code), "btn slim")] : [f.line === 2 ? slim2("Rejoindre", (b) => void enter(b, f.code), "gold") : f.line === 1 && P2.common ? slim2("Inviter", () => F2.invite(f.code), "gold") : null, sure("Retirer", "Retirer ?", () => F2.drop(f.code), "btn slim")]
+        ...f.tie === "recue" ? [slim2("Accepter", () => F2.accept(f.code), "gold"), sure2("Refuser", "Refuser ?", () => F2.drop(f.code), "btn slim")] : f.tie === "envoyee" ? [sure2("Annuler", "Annuler ?", () => F2.drop(f.code), "btn slim")] : f.tie === "bloque" ? [sure2("Débloquer", "Débloquer ?", () => F2.drop(f.code), "btn slim")] : [f.line === 2 ? slim2("Rejoindre", (b) => void enter(b, f.code), "gold") : f.line === 1 && P2.common ? slim2("Inviter", () => F2.invite(f.code), "gold") : null, sure2("Retirer", "Retirer ?", () => F2.drop(f.code), "btn slim")]
       );
     }
-    over3.append(sure("Supprimer mon compte en ligne", "Supprimer code et amis ?", () => F2.erase(), "btn slim"), h("span", { class: "dim" }, "Vos personnages restent sur votre PC."));
+    over3.append(sure2("Supprimer mon compte en ligne", "Supprimer code et amis ?", () => F2.erase(), "btn slim"), h("span", { class: "dim" }, "Vos personnages restent sur votre PC."));
     let making = !F2.code && !!hero && !!P2.sky && !g5.store.data.loner, stuck = null;
     if (making) void F2.open(true).then((bad) => {
       making = false;
@@ -70876,7 +71052,7 @@ void main(){
         return;
       }
       const adr = h("input", { type: "text", maxlength: 60, placeholder: "192.168.1.20", "aria-label": "Adresse de la partie", spellcheck: "false", autocomplete: "off" }), go2 = h("button", { type: "submit", class: "btn" }, "Rejoindre");
-      const online = !P2.sky ? [h("p", { class: "gold" }, "Il vous faut le nouveau lanceur pour y entrer."), h("p", {}, FRESH)] : open22 === false ? [h("p", { class: "dim" }, "Le serveur n’est pas encore ouvert. Une mise à jour vous préviendra.")] : [h("button", { class: "btn gold big", click: (e) => void enter(e.currentTarget) }, `Entrer avec ${hero.name}`), h("p", { class: "dim" }, `${WORLD_MAX} joueurs par monde. Les autres voient votre personnage, son nom et ce que vous écrivez.`)];
+      const online = !P2.sky ? [h("p", { class: "gold" }, "Il vous faut le nouveau lanceur pour y entrer."), h("p", {}, FRESH)] : open22 === false ? [h("p", { class: "dim" }, "Le serveur n’est pas encore ouvert. Une mise à jour vous préviendra.")] : [playing || g5.store.data.loner ? h("button", { class: "btn gold big", click: (e) => void enter(e.currentTarget) }, playing ? "Rejoindre le monde en ligne" : `Entrer avec ${hero.name}`) : "", h("p", { class: "dim" }, `${WORLD_MAX} joueurs par monde. Les autres voient votre personnage, son nom et ce que vous écrivez.`)];
       const lan = h("details", { toggle: () => search() }, h("summary", {}, "Sur le même réseau, sans internet"), h(
         "div",
         {},
@@ -70890,7 +71066,7 @@ void main(){
           if (t) void join2(go2, m5 && !t.startsWith("[") && (m5[1].match(/:/g) ?? []).length === 0 ? m5[1] : t, m5?.[2] && !m5[1].includes(":") ? +m5[2] : void 0);
         } }, h("label", { class: "dim" }, "Ou l’adresse de la partie", adr), go2)
       ));
-      box5.replaceChildren(says, h("section", {}, h("h3", {}, "Le monde en ligne"), h("p", {}, "Un même monde pour tout le monde. Vous y gardez votre personnage, votre butin et vos quêtes, et les monstres s’y battent à votre niveau."), ...online), ...P2.sky && open22 !== false ? [appointment(A4, C3), circle] : [], lan);
+      box5.replaceChildren(says, h("section", {}, h("h3", {}, "Le monde en ligne"), h("p", {}, playing ? "Vous jouez seul pour l’instant. Votre personnage, votre butin et vos quêtes vous suivent dans le monde en ligne." : g5.store.data.loner ? "Un même monde pour tout le monde. Vous y gardez votre personnage, votre butin et vos quêtes." : "Vous y entrez directement en jouant. Rejoignez ici un ami pour arriver à ses côtés."), ...online), ...P2.sky && open22 !== false ? [appointment(A4, C3), circle] : [], lan);
       shown3 = -1;
       if (P2.sky && open22 !== false) friends();
       games();
@@ -70905,11 +71081,11 @@ void main(){
         row2(P2.alias, P2.title?.id ?? null, S7.look.sex, `Vous. ${CLASSES[g5.hero.cls].name}, niveau ${S7.level}. ${here}`, P2.color, g5.hero.hp / g5.hero.maxHp),
         ...all.map((p3) => {
           const near3 = p3.at && p3.at.key === P2.here?.key, t = F2.tie(p3.code);
-          const e = row2(p3.name, p3.title, p3.guise?.look.sex ?? "m", `${CLASSES[p3.cls].name}, niveau ${p3.level}. ${p3.at ? P2.nameOf(p3.at) : "En route"}`, p3.color, near3 ? p3.hp : 1, ...P2.common ? [t === "bloque" ? sure("Débloquer", "Débloquer ?", () => F2.drop(p3.code), "btn slim") : t === "recue" ? slim2("Accepter", () => F2.accept(p3.code), "gold") : slim2(t === "envoyee" ? "Demande envoyée" : "Ajouter en ami", () => F2.add(p3.code), "", t === "envoyee" || !p3.code || !F2.code), t === "bloque" ? null : sure("Bloquer", "Bloquer ?", () => F2.block(p3.code), "btn slim")] : [h("button", { class: "btn", disabled: !p3.at, click: () => {
+          const e = row2(p3.name, p3.title, p3.guise?.look.sex ?? "m", `${CLASSES[p3.cls].name}, niveau ${p3.level}. ${p3.at ? P2.nameOf(p3.at) : "En route"}`, p3.color, near3 ? p3.hp : 1, ...P2.common ? [t === "bloque" ? sure2("Débloquer", "Débloquer ?", () => F2.drop(p3.code), "btn slim") : t === "recue" ? slim2("Accepter", () => F2.accept(p3.code), "gold") : slim2(t === "envoyee" ? "Demande envoyée" : "Ajouter en ami", () => F2.add(p3.code), "", t === "envoyee" || !p3.code || !F2.code), t === "bloque" ? null : sure2("Bloquer", "Bloquer ?", () => F2.block(p3.code), "btn slim")] : [h("button", { class: "btn", disabled: !p3.at, click: () => {
             const bad = g5.joinPeer(p3);
             if (bad) says.textContent = bad;
             else C3.close();
-          } }, "Rejoindre")], P2.host ? sure("Renvoyer", "Vraiment ?", () => P2.kick(p3.id)) : null);
+          } }, "Rejoindre")], P2.host ? sure2("Renvoyer", "Vraiment ?", () => P2.kick(p3.id)) : null);
           e.dataset.id = String(p3.id);
           return e;
         })
@@ -70920,16 +71096,8 @@ void main(){
       talk4.scrollTop = 1e6;
     }
     const count = h("p", {}), leave = () => {
-      if (!P2.common) {
-        P2.leave();
-        draw2();
-        return;
-      }
-      const id = g5.hero.save.id;
-      g5.quit();
       P2.leave();
-      C3.close();
-      A4.play(id);
+      draw2();
     };
     const heads = () => {
       const n = P2.peers.size + 1;
@@ -70939,7 +71107,7 @@ void main(){
       const full = P2.peers.size + 1 >= SEATS_MAX, lead3 = P2.lead?.name, common = P2.common;
       count.textContent = heads();
       box5.replaceChildren(
-        common ? count : h("p", {}, P2.host ? full ? "Votre partie est complète." : "Votre partie est ouverte. Les autres la trouvent dans « Jouer à plusieurs », sur leur écran titre." : `Vous êtes dans la partie de ${lead3 ?? "votre hôte"}.`),
+        common ? count : h("p", {}, P2.host ? full ? "Votre partie est complète." : "Votre partie est ouverte. Les autres la trouvent dans « Amis et réseau local », sur leur écran titre." : `Vous êtes dans la partie de ${lead3 ?? "votre hôte"}.`),
         P2.host && !full && P2.doors.length ? h("p", { class: "doors" }, "Si elle n’apparaît pas chez eux, donnez votre adresse : ", ...P2.doors.slice(0, 3).flatMap((d, i) => [i ? " ou " : "", h("b", {}, d)])) : "",
         says,
         common ? appointment(A4, C3) : "",
@@ -70947,7 +71115,7 @@ void main(){
         h("section", {}, h("h3", {}, common ? "Dans ce monde" : "Joueurs"), crew),
         h("section", {}, h("h3", {}, "Discussion"), talk4),
         h("ul", { class: "rules" }, common ? h("li", {}, "Chacun se bat à son niveau contre les mêmes monstres : personne n’est trop fort ni trop faible pour les autres.") : "", h("li", {}, "Les monstres sont plus coriaces quand vous êtes plusieurs autour d’eux. Le butin et l’expérience tombent pour chacun."), common ? h("li", {}, "Un donjon, une faille ou une épreuve n’est qu’à vous et à ceux qui vous y rejoignent.") : "", h("li", {}, "Le jeu ne s’arrête plus derrière une fenêtre, mais rien ne vous attaque tant qu’elle est ouverte."), h("li", {}, "Quelqu’un est à terre ? Approchez-vous pour le relever" + byKey("interact") + ".")),
-        h("div", { class: "row" }, sure(common ? "Revenir dans mon monde" : P2.host ? "Fermer la partie" : "Quitter la partie", common ? "Quitter les autres ?" : P2.host ? "Renvoyer tout le monde ?" : "Quitter le groupe ?", leave))
+        common ? "" : h("div", { class: "row" }, sure2(P2.host ? "Fermer la partie" : "Quitter la partie", P2.host ? "Renvoyer tout le monde ?" : "Quitter le groupe ?", leave))
       );
       people();
       words();
@@ -71163,7 +71331,7 @@ void main(){
         let [X, Y2] = at6(x, y);
         const up2 = over3(x, y);
         if (up2) Y2 -= up2 + 24;
-        while (taken.some((p3) => Math.hypot(p3[0] - X, p3[1] - Y2) < 24)) X += 26;
+        for (let i = 0; i < 40 && taken.some((p3) => Math.hypot(p3[0] - X, p3[1] - Y2) < 24); i++) X += 26;
         taken.push([X, Y2]);
         write2(t, X, Y2, c3);
       }
@@ -71177,7 +71345,8 @@ void main(){
           }
         }
         if (best && far > 1.2) {
-          while (taken.some((p3) => Math.hypot(p3[0] - best[0], p3[1] - best[1]) < 30)) best = [best[0] + (best[0] > W4 / 2 ? -26 : 26), best[1]];
+          const way2 = best[0] > W4 / 2 ? -26 : 26;
+          for (let i = 0; i < 9 && taken.some((p3) => Math.hypot(p3[0] - best[0], p3[1] - best[1]) < 30); i++) best = [best[0] + way2, best[1]];
           write2("!", best[0], best[1], GOLD5);
         }
       }
@@ -71522,7 +71691,7 @@ void main(){
           o.fill();
         }
       });
-      this.map.draw(g5, dt, g5.hall ? 34 : g5.town ? 44 : 48);
+      sure("mini-carte", () => this.map.draw(g5, dt, g5.hall ? 34 : g5.town ? 44 : 48));
       const V26 = g5.boss ? null : g5.rendezvous.facing, B3 = g5.boss ?? V26;
       this.boss.hidden = !B3 || !!g5.boss && g5.boss.intro > 1.2;
       if (B3) {
@@ -71667,6 +71836,7 @@ void main(){
     }
     open(to) {
       this.on = true;
+      this.bare = false;
       this.to = to;
       this.t = this.k = this.n = this.real = this.open1 = 0;
       this.hurry = this.called = false;
@@ -71707,11 +71877,11 @@ void main(){
     }
     /** The name of the place, what is said of it, and what the hero has to do there. */
     words(kind2, to) {
-      const g5 = this.app.game, q2 = g5.tale, goal = q2 && kind2 !== "rift" && kind2 !== "trial" && (q2.zone === to.zone || ZONES[q2.zone].above === to.zone) ? q2 : null, boss2 = to.foe && isBoss(to.foe) ? BOSSES[to.foe] : null, met11 = kind2 === "lair" && boss2 && g5.hero.save.seen.includes(to.zone);
+      const g5 = this.app.game, q2 = g5.tale, goal = q2 && kind2 !== "rift" && kind2 !== "trial" && (q2.zone === to.zone || ZONES[q2.zone].above === to.zone) ? q2 : null, boss2 = to.foe && isBoss(to.foe) ? BOSSES[to.foe] : null, met12 = kind2 === "lair" && boss2 && g5.hero.save.seen.includes(to.zone);
       const task = goal ? h("p", { class: "goal" }, starMark(), `Quête principale : ${goal.zone === to.zone ? goal.todo : `${goal.todo}. ${ZONES[goal.zone].name}, tout au nord`}`) : null;
       if (kind2 === "rift" && to.tier) return [h("h2", {}, h("small", {}, "Faille de palier"), h("span", {}, String(to.tier)))];
       if (kind2 === "trial") return [h("h2", { class: "slam" }, to.title, boss2 ? h("small", {}, boss2.title) : null), h("p", { class: "where" }, to.sub)];
-      return [h("h2", {}, to.title), h("p", { class: "where" }, to.sub), met11 ? h("p", { class: "guard slam" }, h("b", {}, boss2.name), ` ${boss2.title}`) : null, task ?? (kind2 === "town" ? h("p", { class: "dim" }, this.tip(ZONES[to.zone].theme)) : null)];
+      return [h("h2", {}, to.title), h("p", { class: "where" }, to.sub), met12 ? h("p", { class: "guard slam" }, h("b", {}, boss2.name), ` ${boss2.title}`) : null, task ?? (kind2 === "town" ? h("p", { class: "dim" }, this.tip(ZONES[to.zone].theme)) : null)];
     }
     /** What to look for once there. */
     facts(kind2, to) {
@@ -71744,6 +71914,23 @@ void main(){
      * both come in lumps that would be seen. Then the window opens, and whatever is left is done behind the moving picture.
      */
     frame(dt) {
+      if (this.bare) {
+        this.app.renderer.iris(0);
+        this.show(Math.min(1, this.real));
+        if (this.toil(40)) this.close();
+        return;
+      }
+      try {
+        this.play(dt);
+      } catch (e) {
+        note(e, `image de chargement (${this.to?.zone ?? ""})`);
+        this.bare = true;
+        this.work = null;
+        this.app.gfx.desk(0);
+      }
+    }
+    bare = false;
+    play(dt) {
       const now = performance.now(), ms = Math.min(400, now - this.beat);
       this.beat = now;
       const real = Math.max(dt, ms / 1e3);
@@ -72048,19 +72235,19 @@ void main(){
     return N6.el;
   }
   function bestiary(A4, C3, hunter, first = "prieur") {
-    const g5 = A4.game, S7 = g5.hero.save, boss2 = (k) => BOSS_IDS.includes(k), kills = (k) => S7.kills[k] ?? 0, met11 = (k) => kills(k) > 0 || S7.known.includes(k), N6 = nave2(A4, "beasts", "La créature choisie. Glissez pour la tourner.", 0.16), easel2 = new Easel(N6.el);
+    const g5 = A4.game, S7 = g5.hero.save, boss2 = (k) => BOSS_IDS.includes(k), kills = (k) => S7.kills[k] ?? 0, met12 = (k) => kills(k) > 0 || S7.known.includes(k), N6 = nave2(A4, "beasts", "La créature choisie. Glissez pour la tourner.", 0.16), easel2 = new Easel(N6.el);
     let sel = first, up2 = null;
     const icon = (k) => {
       const c3 = easel2.pic(k, `c:${k}`, 72, () => A4.assets.creature(k, 72));
-      c3.classList.toggle("shade", !met11(k));
-      return h("button", { class: `cell${k === sel ? " on" : ""}`, "aria-label": met11(k) ? boss2(k) ? BOSSES[k].name : FOES[k].name : "Créature inconnue", "aria-pressed": k === sel, click: () => {
+      c3.classList.toggle("shade", !met12(k));
+      return h("button", { class: `cell${k === sel ? " on" : ""}`, "aria-label": met12(k) ? boss2(k) ? BOSSES[k].name : FOES[k].name : "Créature inconnue", "aria-pressed": k === sel, click: () => {
         sel = k;
         A4.audio.play("equip", 0.3);
         draw2();
       } }, c3);
     };
     const draw2 = () => {
-      const n = kills(sel), know = met11(sel), full = S7.known.includes(sel), D2 = boss2(sel) ? BOSSES[sel] : FOES[sel], top = N6.left.scrollTop;
+      const n = kills(sel), know = met12(sel), full = S7.known.includes(sel), D2 = boss2(sel) ? BOSSES[sel] : FOES[sel], top = N6.left.scrollTop;
       if (up2 !== sel) {
         up2 = sel;
         const m5 = boss2(sel) ? A4.assets.giant(sel) : A4.assets.beast(sel, 0), wide4 = GIRTH2[sel] ?? 1, H4 = m5.art.height;
@@ -72083,7 +72270,7 @@ void main(){
         g5.ui.dirty();
         draw2();
       } }, hunter ? `Acheter la page pour ${price} or` : "Corvin vend cette page à Arkenfall") : null;
-      N6.left.replaceChildren(h("h3", {}, "Géants"), h("div", { class: "grid" }, ...BOSS_IDS.map(icon)), h("h3", {}, "Créatures"), h("div", { class: "grid" }, ...BEAST_IDS.map(icon)), h("p", { class: "dim" }, `${[...BEAST_IDS, ...BOSS_IDS].filter(met11).length} sur ${BEAST_IDS.length + BOSS_IDS.length} pages ouvertes.`));
+      N6.left.replaceChildren(h("h3", {}, "Géants"), h("div", { class: "grid" }, ...BOSS_IDS.map(icon)), h("h3", {}, "Créatures"), h("div", { class: "grid" }, ...BEAST_IDS.map(icon)), h("p", { class: "dim" }, `${[...BEAST_IDS, ...BOSS_IDS].filter(met12).length} sur ${BEAST_IDS.length + BOSS_IDS.length} pages ouvertes.`));
       N6.left.scrollTop = top;
       N6.right.replaceChildren(h("article", { class: "leaf detail" }, ...facts2, buy));
       N6.foot.replaceChildren(know && n ? h("p", { class: "plaque" }, h("b", {}, `Tué ${n} fois`)) : "");
@@ -72117,7 +72304,7 @@ void main(){
     A4.scene.show(null, { weapon: null, shield: null, mount: null });
     A4.scene.drift = 0;
     A4.scene.fit(el);
-    const tell = (bad, ok = "") => {
+    const tell2 = (bad, ok = "") => {
       warn = bad ?? ok;
       good2 = !bad;
       H4.word = null;
@@ -72181,7 +72368,7 @@ void main(){
         shelf.replaceChildren(h("h3", {}, "Vos lots", h("small", {}, `${own2.length} sur ${MINE_MAX}`)), own2.length ? h("div", { class: "lots" }, ...own2.map(row2)) : h("p", { class: "dim" }, H4.online ? "Vous n’avez rien en vente." : "Vos lots s’affichent dès que la salle répond."), h("h3", {}, "Enchères que vous menez", h("small", {}, `${lead3.length}`)), lead3.length ? h("div", { class: "lots" }, ...lead3.map(row2)) : h("p", { class: "dim" }, "Aucune pour l’instant."));
       } else {
         const TXT = { vendu: (l) => `« ${l.title} » est vendu.`, gagne: (l) => `« ${l.title} » est à vous.`, depasse: (l) => `Quelqu’un a misé plus pour « ${l.title} ». Votre or revient.`, retour: (l) => `« ${l.title} » n’a pas été vendu.` };
-        shelf.replaceChildren(H4.mail.length ? h("div", { class: "lots" }, ...H4.mail.map((l) => h("div", { class: "lotline letter", style: `--r:${l.it ? RARITY[l.it.rarity].text : "var(--brass)"}` }, h("span", { class: `cell${l.it ? ` r-${l.it.rarity}` : " purse"}` }, l.it ? itemPic(A4.assets, l.it, S7.look.dye) : h("b", { class: "gold" }, "or")), h("span", { class: "what" }, h("b", {}, TXT[l.kind](l)), h("i", {}, l.gold ? `${coins(l.gold)} or` : l.it ? what(l.it) : "Cet objet n’existe plus.")), h("button", { class: "btn slim gold", click: () => tell(H4.take(l), "") }, "Prendre")))) : h("p", { class: "dim" }, H4.online ? "Aucun courrier. L’or de vos ventes et les objets gagnés arrivent ici." : "Votre courrier s’affiche dès que la salle répond."));
+        shelf.replaceChildren(H4.mail.length ? h("div", { class: "lots" }, ...H4.mail.map((l) => h("div", { class: "lotline letter", style: `--r:${l.it ? RARITY[l.it.rarity].text : "var(--brass)"}` }, h("span", { class: `cell${l.it ? ` r-${l.it.rarity}` : " purse"}` }, l.it ? itemPic(A4.assets, l.it, S7.look.dye) : h("b", { class: "gold" }, "or")), h("span", { class: "what" }, h("b", {}, TXT[l.kind](l)), h("i", {}, l.gold ? `${coins(l.gold)} or` : l.it ? what(l.it) : "Cet objet n’existe plus.")), h("button", { class: "btn slim gold", click: () => tell2(H4.take(l), "") }, "Prendre")))) : h("p", { class: "dim" }, H4.online ? "Aucun courrier. L’or de vos ventes et les objets gagnés arrivent ici." : "Votre courrier s’affiche dès que la salle répond."));
       }
       shelf.scrollTop = top2;
     }
@@ -72214,7 +72401,7 @@ void main(){
           e.preventDefault();
           const bad = H4.sell(it, typed(start.e), typed(buy.e), hours);
           if (!bad) ware = null;
-          tell(bad);
+          tell2(bad);
           purse();
           list2();
         } }, start.el, buy.el, h("div", { class: "ask" }, h("span", {}, "Durée"), seg2), h("button", { type: "submit", class: "btn gold", disabled: !H4.online }, H4.online ? "Mettre en vente" : "La salle est fermée"), h("small", { class: "dim" }, `La maison garde ${Math.round(FEE * 100)} % du prix de vente.`)), says);
@@ -72226,20 +72413,20 @@ void main(){
         return;
       }
       const acts = [], poor = S7.gold < l.buy;
-      if (l.mine) acts.push(l.bid ? h("p", { class: "dim" }, `Une enchère de ${coins(l.bid)} or est posée : la vente ira à son terme.`) : sure("Retirer de la vente", "Vraiment ?", () => {
-        tell(H4.withdraw(l));
+      if (l.mine) acts.push(l.bid ? h("p", { class: "dim" }, `Une enchère de ${coins(l.bid)} or est posée : la vente ira à son terme.`) : sure2("Retirer de la vente", "Vraiment ?", () => {
+        tell2(H4.withdraw(l));
       }, "btn"));
       else {
         if (l.house === void 0) {
           const n = nextBid(l), f = field("Votre enchère", coins(n), l.bid ? `Au moins ${coins(n)} or.` : "Personne n’a encore misé.");
           acts.push(l.lead ? h("p", { class: "good" }, `Vous menez à ${coins(l.bid)} or. L’objet arrivera par courrier si personne ne fait mieux.`) : h("form", { class: "deal", submit: (e) => {
             e.preventDefault();
-            tell(H4.bid(l, typed(f.e)));
+            tell2(H4.bid(l, typed(f.e)));
             purse();
           } }, f.el, h("button", { type: "submit", class: "btn", disabled: S7.gold < n }, S7.gold < n ? "Pas assez d’or pour miser" : "Miser")));
         }
         if (l.buy) {
-          const b = sure(`Acheter pour ${coins(l.buy)} or`, "Confirmer l’achat ?", () => {
+          const b = sure2(`Acheter pour ${coins(l.buy)} or`, "Confirmer l’achat ?", () => {
             const bad = H4.buy(l);
             if (!bad) pick4 = null;
             warn = bad ?? "";
@@ -72616,7 +72803,7 @@ void main(){
       this.clock = 0;
       this.quake = 0;
       this.fx.clear();
-      const T4 = s2.sea ? s2.sea === "sail" ? this.crossing() : this.storm() : s2.foe ? this.lair(s2.foe, s2.rank ?? 1, s2.crowd, s2.calm) : s2.zone === "capitale" ? this.city(s2) : s2.zone === "taverne" || s2.zone === "cathedrale" ? this.hall(s2.zone) : isHome(s2.zone) ? this.lodge(s2.zone) : this.country(s2.zone, s2);
+      const T4 = s2.sea ? s2.sea === "sail" ? this.crossing() : this.storm() : s2.foe ? this.lair(s2.foe, s2.rank ?? 1, s2.crowd, s2.calm) : s2.zone === "capitale" ? this.city(s2) : s2.zone === "taverne" || s2.zone === "cathedrale" ? this.hall(s2.zone) : isHome(s2.zone) ? this.lodge(s2.zone) : s2.zone === "seuil" ? this.brink() : vistaOf(s2.zone) ? this.country(s2.zone, s2) : this.home();
       yield 0.1;
       G12.desk(1);
       try {
@@ -73046,6 +73233,49 @@ void main(){
         },
         sky: DUSK.sky,
         lights: []
+      };
+    }
+    /** Back from the other side: the great gate turns, wide open, and the hero walks out of it with nothing under the isle. */
+    brink() {
+      const level3 = threshold(), air2 = airOf("seuil", level3.env), v12 = level3.veils.find((q2) => q2.grand), c3 = level3.w / 2, m5 = [c3, c3], to = (x, y) => ({ a: (x - c3 - (y - c3)) * Math.SQRT1_2, b: (-(x - c3) - (y - c3)) * Math.SQRT1_2 });
+      v12.lit = true;
+      v12.k = 1;
+      const G12 = to(v12.x, v12.y), O = to(v12.x + Math.cos(v12.ang), v12.y + Math.sin(v12.ang)), da = O.a - G12.a, db = O.b - G12.b, ang = Math.atan2(-da, db), cast2 = [];
+      for (const n of level3.npcs) {
+        const M6 = this.app.assets.npc(n.id);
+        cast2.push({ p: new Puppet(M6.art, [M6.mesh]), ...to(n.x, n.y), ang: n.ang - Math.PI / 4, size: 1, act: "idle", t: 0.3, go: (t, _, me) => {
+          me.t = (t * 0.35 + 0.3) % 1;
+        } });
+      }
+      for (const p3 of level3.props) if (p3.id === "obelisque") {
+        const q2 = to(p3.x, p3.y);
+        if (q2.b < G12.b && Math.abs(q2.a - G12.a) < 3.4) p3.alive = false;
+      }
+      let far = 0.7, step = 0;
+      return {
+        level: level3,
+        env: air2.env,
+        m: m5,
+        cast: cast2,
+        wide: 13,
+        haze: air2.haze,
+        sky: air2.sky,
+        vig: air2.vig,
+        far: 2.4,
+        hero: { a: G12.a + da * far, b: G12.b + db * far, ang, act: "walk", t: 0, go: (t, dt, me) => {
+          const w2 = 1.5 * (1 - glide(t, 1.9, 3.1));
+          far += w2 * dt;
+          step += w2 * dt * 0.46;
+          me.a = G12.a + da * far;
+          me.b = G12.b + db * far;
+          me.act = w2 > 0.3 ? "walk" : "idle";
+          me.t = w2 > 0.3 ? step % 1 : t * 0.35 % 1;
+        } },
+        eye: (t) => {
+          const k = drift(t, 3.6);
+          return { a: G12.a + da * 2.2 - 0.5 + k * 0.9, b: G12.b + db * 2.2, look: 2.9 - k * 0.25, pitch: 0.17 - k * 0.03, yaw: -0.14 + k * 0.22, eye: 19, tall: 9.6 + k * 1.2, lift: 0.03 };
+        },
+        lights: [{ a: G12.a + da * 1.4, b: G12.b + db * 1.4, z: 2.6, r: 8, color: [0.62, 0.3, 1], power: 1 }, { a: da * 1.4 + 0.8, b: db * 1.4, z: 1.9, r: 4.4, color: [1, 0.84, 0.62], power: 0.55, near: true }]
       };
     }
     /** Through the door: the whole room at the top of its voice, or the light of the windows on the nave. */
@@ -74260,7 +74490,7 @@ void main(){
       } }, "Passer l’île"))), "band");
       stay.focus();
     }
-    /** The common world is out of reach for good: back to one's own, where it was left. */
+    /** The common world is out of reach for good: back to one's own, at the same place. */
     stranded(why) {
       const A4 = this.app;
       if (!this.inGame) {
@@ -74269,8 +74499,8 @@ void main(){
       }
       this.close();
       A4.store.write();
-      A4.play(A4.game.hero.save.id);
-      setTimeout(() => this.toast(`${why} Vous voilà de retour dans votre monde.`, "#ffb45e"), 2500);
+      A4.play(A4.game.hero.save.id, true);
+      setTimeout(() => this.toast(`${why} Vous jouez seul pour l’instant.`, "#ffb45e"), 2500);
     }
     /** A friend calls: it stays in sight a while, over any window. */
     bell = null;
@@ -74415,10 +74645,16 @@ void main(){
       return this.app.scene;
     }
     close() {
-      this.on = false;
+      this.on = this.el.inert = false;
       this.scene.close();
       this.el.hidden = true;
       this.el.replaceChildren();
+    }
+    /** Until the world answers. */
+    wait() {
+      this.el.inert = true;
+      const b = this.el.querySelector(".btn.gold.big");
+      if (b) b.textContent = "Connexion…";
     }
     key(back3) {
       if (back3 && this.el.dataset.view === "create") this.title();
@@ -74447,8 +74683,8 @@ void main(){
         this.scene.play("slash", 0.6);
       } }, this.portrait(x), h("span", { class: "who" }, h("b", {}, x.name), h("i", {}, `${CLASSES[x.look.cls].name}, niveau ${x.level}`), h("i", { class: "act" }, x.isle ? ZONES.ile.name : STORY[x.story.at] ? `Acte ${ROMAN[STORY[x.story.at].act]}, ${ACTS[STORY[x.story.at].act - 1].name}` : `${TALE}, achevé`))));
       N6.left.replaceChildren(h("header", { class: "logo" }, h("h1", {}, "Arkenfall")), h("section", { class: "heroes", "aria-label": "Vos personnages" }, h("h3", {}, all.length ? "Vos personnages" : "Personne encore"), all.length ? h("div", { class: "hero-list" }, ...list2) : h("p", {}, "Créez un premier personnage pour entrer à Arkenfall."), h("button", { class: `btn${all.length ? "" : " gold big"}`, click: () => this.create() }, "Créer un personnage")));
-      N6.foot.replaceChildren(...s2 ? [h("button", { class: "btn gold big", click: () => A4.play(s2.id) }, `Jouer ${s2.name}`), h("button", { class: "btn", click: () => A4.game.ui.open("party", s2.id) }, "Jouer à plusieurs"), h("p", { class: "resume" }, `Reprend ici : ${ZONES[s2.isle ? "ile" : s2.here?.zone ?? "capitale"]?.name ?? ZONES.capitale.name}`)] : []);
-      N6.right.replaceChildren(h("div", { class: "answers" }, h("button", { class: "btn", click: () => A4.game.ui.open("pause", "settings") }, "Réglages"), s2 ? sure(`Supprimer ${s2.name}`, "Effacer pour de bon ?", () => {
+      N6.foot.replaceChildren(...s2 ? [h("button", { class: "btn gold big", click: () => A4.play(s2.id) }, `Jouer ${s2.name}`), h("button", { class: "btn", click: () => A4.game.ui.open("party", s2.id) }, "Amis et réseau local"), h("p", { class: "resume" }, `Reprend ici : ${ZONES[s2.isle ? "ile" : (A4.game.party.sky ? doorstep(s2.here) : s2.here)?.zone ?? "capitale"]?.name ?? ZONES.capitale.name}`)] : []);
+      N6.right.replaceChildren(h("div", { class: "answers" }, h("button", { class: "btn", click: () => A4.game.ui.open("pause", "settings") }, "Réglages"), s2 ? sure2(`Supprimer ${s2.name}`, "Effacer pour de bon ?", () => {
         A4.store.remove(s2.id);
         this.chosen = A4.store.data.last;
         this.title();
@@ -74914,6 +75150,7 @@ void main(){
       return;
     }
     const store = new Store(), assets = new AssetFactory(gfx), audio = new Audio(), input = new Input(view), game2 = new Game(gfx, assets, audio, input, store), renderer = new Renderer(gfx, assets, over2);
+    let boarding = false;
     const app = {
       gfx,
       assets,
@@ -74926,12 +75163,25 @@ void main(){
       scene: void 0,
       charts: void 0,
       ui: { busy: true },
-      play(id) {
+      play(id, alone) {
         const s2 = store.get(id);
-        if (!s2) return;
-        lobby.close();
-        game2.start(s2);
-        ui.enter(true);
+        if (!s2 || boarding) return;
+        const go2 = (bad) => {
+          lobby.close();
+          game2.start(s2);
+          ui.enter(true);
+          if (bad) setTimeout(() => ui.toast(`${bad} Vous jouez seul pour l’instant.`, "#ffb45e"), 3e3);
+        };
+        if (alone || game2.party.on || s2.isle || !game2.party.sky || store.data.loner) {
+          go2(null);
+          return;
+        }
+        boarding = true;
+        lobby.wait();
+        void game2.party.come(s2.name).then((bad) => {
+          boarding = false;
+          go2(bad);
+        });
       },
       lobby() {
         game2.quit();
@@ -74995,8 +75245,18 @@ void main(){
     });
     view.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
-      if (ui.inGame) game2.save();
-      root.append(h("div", { class: "plate fatal", role: "alert" }, h("h2", {}, "La carte graphique a décroché"), h("p", {}, "Votre partie est sauvegardée."), h("button", { class: "btn gold", click: () => location.reload() }, "Recharger la page")));
+      if (told) return;
+      told = true;
+      sure("sauvegarde", () => {
+        if (ui.inGame) game2.save();
+      });
+      root.append(h("div", { class: "plate fatal", role: "alert" }, h("h2", {}, "La carte graphique a décroché"), h("p", {}, "Votre partie est sauvegardée. Elle reprend toute seule dès que la carte répond."), h("button", { class: "btn gold", click: () => again() }, "Reprendre la partie")));
+    });
+    view.addEventListener("webglcontextrestored", () => {
+      const K4 = "arkenfall/carte", was = +(sessionStorage.getItem(K4) ?? 0);
+      if (Date.now() - was < 6e4) return;
+      sessionStorage.setItem(K4, String(Date.now()));
+      again();
     });
     let last5 = performance.now(), busy2 = false, held3 = 0, seen = 0;
     const frozen = () => {
@@ -75007,58 +75267,102 @@ void main(){
       }
       return ++held3 > 2;
     };
-    let wrong = 0, told = false;
-    const stumble = (e) => {
-      console.error(e);
-      busy2 = false;
-      gfx.desk(0);
-      if (++wrong < 90 || told) return;
-      told = true;
+    let wrong = 0, blind = 0, told = false, mended = 0;
+    const RESUME = "arkenfall/reprise";
+    const again = () => {
       try {
-        if (ui.inGame) game2.save();
+        if (ui.inGame) sessionStorage.setItem(RESUME, game2.hero.save.id);
       } catch {
       }
-      root.append(h("div", { class: "plate fatal", role: "alert" }, h("h2", {}, "Le jeu s’est arrêté"), h("p", {}, "Votre partie est sauvegardée. Rechargez pour reprendre au même endroit."), h("button", { class: "btn gold", click: () => location.reload() }, "Recharger")));
+      location.reload();
     };
+    const plate5 = (I) => {
+      if (told) return;
+      told = true;
+      sure("sauvegarde", () => {
+        if (ui.inGame) game2.save();
+      });
+      const said = h("pre", {}, tell(I));
+      root.append(h("div", { class: "plate fatal", role: "alert" }, h("h2", {}, "Le jeu s’est arrêté"), h("p", {}, "Votre partie est sauvegardée. Le bouton vous y ramène directement."), h("button", { class: "btn gold", click: again }, "Reprendre la partie"), h("p", { class: "dim" }, "Si cela se reproduit, une capture de ce texte suffit pour trouver la cause :"), said));
+    };
+    const stumble = (e, where) => {
+      const I = note(e, where);
+      gfx.desk(0);
+      if (where === "compagnie" || where === "musique" || ++wrong < 40 || told) return;
+      wrong = 0;
+      const now = performance.now();
+      if (now - mended > 3e5) blind = 0;
+      mended = now;
+      if (ui.inGame && !ui.loading.on && ++blind <= 2) {
+        try {
+          game2.rescue(e);
+          return;
+        } catch {
+        }
+      }
+      plate5(I);
+    };
+    scene.say = () => ui.inGame ? `${ZONES[game2.place.zone].name} (${game2.hero.x.toFixed(0)}, ${game2.hero.y.toFixed(0)})` : "au menu";
     const tick = (now) => {
       requestAnimationFrame(tick);
       if (busy2) return;
       busy2 = true;
+      let ok = true;
+      const part = (where, f) => {
+        try {
+          f();
+        } catch (e) {
+          ok = false;
+          stumble(e, where);
+        }
+      };
       try {
-        step(now);
-        wrong = 0;
-      } catch (e) {
-        stumble(e);
+        step(now, part);
+      } finally {
+        busy2 = false;
       }
+      if (ok) wrong = 0;
     };
-    const step = (now) => {
+    const step = (now, part) => {
       const ms = now - last5, dt = Math.min(0.05, ms / 1e3);
       last5 = now;
-      game2.party.frame(dt);
-      game2.circle.frame(dt);
-      game2.auction.frame(dt, ui.inGame);
-      const hidden = app.scene.on || ui.theatre.on || ui.story.full;
-      if (game2.party.on && ui.inGame && !ui.loading.on && hidden) {
-        game2.stage.covered = true;
-        game2.update(dt);
-      }
-      if (app.scene.on) app.scene.frame(dt);
-      else if (ui.theatre.on) ui.theatre.frame(dt);
-      else if (ui.inGame && !ui.loading.on && !ui.story.full) {
-        game2.update(dt);
-        if (game2.stage.level && !frozen()) {
-          renderer.world(game2);
-          renderer.overlay(game2);
+      let hidden = false;
+      part("compagnie", () => {
+        game2.party.frame(dt);
+        game2.circle.frame(dt);
+        game2.auction.frame(dt, ui.inGame);
+      });
+      part("monde caché", () => {
+        hidden = app.scene.on || ui.theatre.on || ui.story.full;
+        if (game2.party.on && ui.inGame && !ui.loading.on && hidden) {
+          game2.stage.covered = true;
+          game2.update(dt);
         }
-        if (!game2.paused && !game2.film) renderer.pace(ms, store.data.settings.quality === "auto");
+      });
+      if (app.scene.on) part("scène", () => app.scene.frame(dt));
+      else if (ui.theatre.on) part("théâtre", () => ui.theatre.frame(dt));
+      else if (ui.inGame && !ui.loading.on && !ui.story.full) {
+        part("monde", () => game2.update(dt));
+        part("image", () => {
+          if (game2.stage.level && !frozen()) {
+            renderer.world(game2);
+            renderer.overlay(game2);
+          }
+          if (!game2.paused && !game2.film) renderer.pace(ms, store.data.settings.quality === "auto");
+        });
       }
-      ui.frame(dt);
-      conductor.frame(dt, ms);
-      busy2 = false;
+      part("interface", () => ui.frame(dt));
+      part("musique", () => conductor.frame(dt, ms));
     };
     app.settings();
     lobby.open();
     requestAnimationFrame(tick);
+    try {
+      const id = sessionStorage.getItem(RESUME);
+      sessionStorage.removeItem(RESUME);
+      if (id && store.get(id)) app.play(id);
+    } catch {
+    }
     void game2.circle.open();
     if (location.search.includes("debug") || location.hash === "#debug") Object.assign(window, { nave: { zones: ZONES, app, game: game2, ui, lobby, renderer, gfx, newHero, painter: ui.painter, logo: (id, px) => logo(app.assets, id, px), roll: (level3, o) => rollItem(new Rng(Math.random() * 1e9 | 0), level3, o) } });
   }

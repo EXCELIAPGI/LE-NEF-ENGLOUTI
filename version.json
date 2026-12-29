@@ -1,17 +1,18 @@
 {
- "version": "0.43.1",
+ "version": "0.43.2",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Jouer mène droit au monde en ligne",
-  "Sans serveur, la partie continue seul au même endroit"
+  "Le jeu ne se fige plus en ville",
+  "Le retour d’une faille n’arrête plus la partie",
+  "En cas d’erreur, retour automatique en lieu sûr"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5592659,
-   "sha256": "9fdd7402ff26746cbf44dd3b293deb4c9c4a9e9b8c4ff8e50863d2fab882eb4d"
+   "size": 5602789,
+   "sha256": "9e11ad0849271609940b2ca2b978a0867bc6bee30e51c9c406f7c2d23e0f7ac5"
   },
   {
    "path": "lanceur.css",
