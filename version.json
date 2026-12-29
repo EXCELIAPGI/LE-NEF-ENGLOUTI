@@ -1,18 +1,18 @@
 {
- "version": "0.40.0",
+ "version": "0.41.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Nouveau : le guide de l’aventurier (touche L)",
-  "Un arbre qui montre tout ce qu’il y a à faire",
-  "Les boss de monde en grand sur la carte"
+  "Une seule grande carte du Val, à zoomer à la molette",
+  "Toutes les fenêtres refaites en ébène et laiton",
+  "Portrait, vie, barre d’action et mini-carte refaits"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5434857,
-   "sha256": "7f021bae305b8d480ef05d0355a9e0a427633068dc01f694ef6bc6b8c5744670"
+   "size": 5477538,
+   "sha256": "2fa568f9e1d569451d6ffaf1522b512cc0e9dc521ef1e2e195798e92225de20e"
   },
   {
    "path": "lanceur.css",
