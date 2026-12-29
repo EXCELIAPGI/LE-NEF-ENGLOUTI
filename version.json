@@ -1,18 +1,17 @@
 {
- "version": "0.43.0",
+ "version": "0.43.1",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Le Seuil : une île au-dessus du néant pour les failles",
-  "L'Autel profané renforce les objets corrompus",
-  "Quinze nouveaux ensembles d'armures"
+  "Jouer mène droit au monde en ligne",
+  "Sans serveur, la partie continue seul au même endroit"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5590192,
-   "sha256": "9deab9afadad824f2e1d1c41bef4d78be57edbb82f13b633a01ce58ac635532b"
+   "size": 5592659,
+   "sha256": "9fdd7402ff26746cbf44dd3b293deb4c9c4a9e9b8c4ff8e50863d2fab882eb4d"
   },
   {
    "path": "lanceur.css",
