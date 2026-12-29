@@ -1,18 +1,18 @@
 {
- "version": "0.43.2",
+ "version": "0.44.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Le jeu ne se fige plus en ville",
-  "Le retour d’une faille n’arrête plus la partie",
-  "En cas d’erreur, retour automatique en lieu sûr"
+  "Douze créatures refaites de la tête aux pieds",
+  "Une allure propre à chaque région",
+  "Les corrections de la 0.43.2 sont incluses"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5602789,
-   "sha256": "9e11ad0849271609940b2ca2b978a0867bc6bee30e51c9c406f7c2d23e0f7ac5"
+   "size": 5625382,
+   "sha256": "f49353e91dc6d3c6fa8eb632d3264de4693e4aae18381c71b7f5e060456ad638"
   },
   {
    "path": "lanceur.css",
