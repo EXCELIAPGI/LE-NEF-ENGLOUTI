@@ -1,18 +1,18 @@
 {
- "version": "0.39.0",
+ "version": "0.40.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Un géant à 18 h et 21 h, dans le monde en ligne",
-  "Deux boss de monde : Karnoth et Ulgoroth",
-  "Objets corrompus réservés au niveau 60"
+  "Nouveau : le guide de l’aventurier (touche L)",
+  "Un arbre qui montre tout ce qu’il y a à faire",
+  "Les boss de monde en grand sur la carte"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5389960,
-   "sha256": "d55c7c02e984ac3f1031c7fffbdc69fdbad21a4142bb656c12b8aca2045fecec"
+   "size": 5434857,
+   "sha256": "7f021bae305b8d480ef05d0355a9e0a427633068dc01f694ef6bc6b8c5744670"
   },
   {
    "path": "lanceur.css",
