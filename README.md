@@ -22,6 +22,10 @@ Action-RPG gothique en voxels, pour Windows 10 et 11 (64 bits).
 
 ## Jouer à plusieurs
 
+**En ligne**, depuis la version 0.34 : un même monde pour tout le monde, vingt joueurs à la fois. Touche O, puis « Entrer ». Un code d'ami permet de s'ajouter, de s'inviter et de se rejoindre d'un clic. Il faut avoir installé le jeu avec l'installateur de la 0.34 ou plus récent ; le relancer par-dessus garde les personnages. Les autres joueurs voient votre personnage, son nom et ce que vous écrivez.
+
+**Sur le même réseau**, sans internet :
+
 Depuis la version 0.17, jusqu'à quatre joueurs sur le même réseau (même box, en Wi-Fi ou par câble), chacun sur son PC avec son personnage.
 
 1. Chaque joueur installe le jeu avec l'installateur ci-dessus. Si vous l'aviez déjà avant la 0.17, réinstallez par-dessus : les personnages sont gardés.
