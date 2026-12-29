@@ -1,18 +1,18 @@
 {
- "version": "0.36.0",
+ "version": "0.37.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-29",
  "notes": [
-  "Hôtel des ventes entre joueurs et Traques légendaires",
-  "Tous les bâtiments de la place ont leur intérieur",
-  "Amis automatiques, rues larges, heure de Paris"
+  "Un seul hôtel des ventes pour tous, même en solo",
+  "Postures et animations de combat refaites",
+  "Les armes ne traversent plus les mains"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5269500,
-   "sha256": "3a0cad070bf4c777efb63707e077cf29025fbcb7168f88689bf45fc24c6e93d3"
+   "size": 5308493,
+   "sha256": "d5dfa75750ba9967b7054f22701f085b78011a67c77f5e6231f960bab13a900f"
   },
   {
    "path": "lanceur.css",
