@@ -1,18 +1,18 @@
 {
- "version": "0.46.0",
+ "version": "0.47.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-30",
  "notes": [
-  "Chaque région a sa météo : pluie, orage, blizzard",
-  "Eau, flaques et ombres de nuages",
-  "Réglage « Petit PC » pour les petites machines"
+  "20 nouvelles compétences, dont 5 ultimes",
+  "Barre au choix dans les Talents (K)",
+  "Niveaux 12, 20, 30 et 40"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5673823,
-   "sha256": "2402611efd50b01b721d3ab137a90355b39e8bba0bdd5aadeab8e53cd32eb963"
+   "size": 5719756,
+   "sha256": "7a549ce5e59fd5a284341100c6a91a8a854e9badd0af75f080d02b53ad73b32c"
   },
   {
    "path": "lanceur.css",
