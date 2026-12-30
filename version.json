@@ -1,18 +1,18 @@
 {
- "version": "0.47.0",
+ "version": "0.48.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-30",
  "notes": [
-  "20 nouvelles compétences, dont 5 ultimes",
-  "Barre au choix dans les Talents (K)",
-  "Niveaux 12, 20, 30 et 40"
+  "Convois, villages attaqués et géants dans les régions",
+  "Neuf bêtes rares qui viennent avec la tempête",
+  "À plusieurs ou en solo, chacun reçoit sa part"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5719756,
-   "sha256": "7a549ce5e59fd5a284341100c6a91a8a854e9badd0af75f080d02b53ad73b32c"
+   "size": 5771485,
+   "sha256": "8fff6d9a8dc3066e444f962ae004d374b6cec8e8dae83892535e0d8283ff9550"
   },
   {
    "path": "lanceur.css",
