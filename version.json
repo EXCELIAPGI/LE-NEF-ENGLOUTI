@@ -1,18 +1,18 @@
 {
- "version": "0.45.0",
+ "version": "0.46.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "notes": [
-  "Un monument géant dans chaque région",
-  "La caméra recule au pied des monuments",
-  "Nouveaux écrans de chargement et films"
+  "Chaque région a sa météo : pluie, orage, blizzard",
+  "Eau, flaques et ombres de nuages",
+  "Réglage « Petit PC » pour les petites machines"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5660044,
-   "sha256": "1486339c27c0bb3e547706140a2350ab1a3b83c36fb35709dd00b1b2339e67a4"
+   "size": 5673823,
+   "sha256": "2402611efd50b01b721d3ab137a90355b39e8bba0bdd5aadeab8e53cd32eb963"
   },
   {
    "path": "lanceur.css",
