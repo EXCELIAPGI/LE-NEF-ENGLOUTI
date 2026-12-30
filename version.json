@@ -1,18 +1,18 @@
 {
- "version": "0.49.0",
+ "version": "0.50.0",
  "socle": 1,
  "serveur": "https://monde.arkenfall.workers.dev",
  "date": "2026-12-30",
  "notes": [
-  "Quatre défis par semaine, un coffre à la clé",
-  "Trois montures pour les plus fidèles",
-  "Tout est dans le guide de l’aventurier, touche L"
+  "Coffres refaits, avec un couvercle qui se soulève",
+  "Coffres d’ébène et d’or sur les îles",
+  "Plus rien ne tourne autour des bêtes des traques"
  ],
  "files": [
   {
    "path": "jeu.html",
-   "size": 5785734,
-   "sha256": "40e53464c894794cded4ef82d3d0ade0d9023236da867cbe70c3a8fdaafaef0d"
+   "size": 5794331,
+   "sha256": "94ba0c0a51dc3ccccf3abd41218c3b2e5557291ce7d93c9d74a818324845aa72"
   },
   {
    "path": "lanceur.css",
