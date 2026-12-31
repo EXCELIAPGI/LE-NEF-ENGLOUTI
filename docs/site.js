@@ -1,23 +1,20 @@
 'use strict';
 const $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)], calme = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* La surface : des colonnes de blocs que la houle lève d'un cran à la fois. */
-{
-  const c = $('#eau'), x = c.getContext('2d'), B = 11, T = ['#e4fbf3', '#9fe3d6', '#5fbdb8', '#3c9aa0', '#2a828a', '#237880']; let W = 0, on = true, last = -1;
-  const draw = (t) => {
-    const n = Math.ceil(innerWidth / B), H = 12; if (n !== W) { W = n; c.width = n; c.height = H; } x.clearRect(0, 0, n, H);
-    for (let i = 0; i < n; i++) { const h = 6.2 + Math.sin(i * 0.085 + t * 0.7) * 1.9 + Math.sin(i * 0.21 - t * 1.1) * 1.1 + Math.sin(i * 0.034 + t * 0.32) * 1.4, top = Math.max(0, Math.round(H - h)); for (let y = top; y < H; y++) { const d = y - top; x.fillStyle = d < 5 ? T[Math.max(0, d - ((i * 7 + y * 3) % 5 === 0 && d > 1 ? 1 : 0))] : y === H - 1 ? '#1d6f78' : T[5]; x.fillRect(i, y, 1, 1); } }
-  };
-  const tick = (ms) => { if (!on || calme.matches) return; const k = Math.floor(ms / 70); if (k !== last) { last = k; draw(k * 0.07); } requestAnimationFrame(tick); };
-  draw(2); addEventListener('resize', () => draw(2)); new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(tick); }).observe(c); requestAnimationFrame(tick);
-}
-
 /** Change une image une fois la nouvelle prête, sans passer par un trou. */
 const swap = (img, src) => { const n = new Image(); img.dataset.veut = src; n.src = src; n.decode().catch(() => {}).then(() => { if (img.dataset.veut !== src) return; img.src = src; img.classList.remove('vient'); void img.offsetWidth; img.classList.add('vient'); }); };
 const press = (list, b) => { for (const o of list) o.setAttribute('aria-pressed', o === b); };
+const charge = (img) => { if (img?.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
+/** Une rangée d'onglets : un clic ou les flèches. */
+const onglets = (tabs, show) => { const pick = (b, focus) => { for (const o of tabs) { const on = o === b; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; } show(b); if (focus) b.focus(); }; tabs.forEach((b, i) => { b.addEventListener('click', () => pick(b)); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } }); }); };
 
-const arms = all('.ratelier button'); for (const b of arms) b.addEventListener('click', () => { press(arms, b); swap($('#arme'), `img/arme-${b.dataset.id}.webp`); $('#arme-nom').textContent = b.getAttribute('aria-label'); $('#arme-ou').textContent = b.dataset.ou; $('#arme-mot').textContent = b.dataset.mot; });
-const foes = all('.gardiens button'); for (const b of foes) b.addEventListener('click', () => { press(foes, b); swap($('#gardien'), `img/${b.dataset.id}.webp`); $('#g-nom').textContent = b.textContent; $('#g-titre').textContent = b.dataset.titre; $('#g-mot').textContent = b.dataset.mot; });
+/* Au défilement : la barre se remplit, le titre se couche derrière la forêt, les géants passent. */
+{
+  const une = $('.une'), h1 = $('.une h1'), barre = $('.barre'), G = $('.geants'), colle = $('.colle'), file = $('.file'), intro = $('.geants .intro'); let trajet = 0, attend = false;
+  const pose = () => { attend = false; const y = scrollY, h = une.offsetHeight; barre.classList.toggle('passe', y > h * 0.55); if (y < h && !calme.matches) h1.style.setProperty('--d', Math.round(y * 0.62)); if (trajet) { const k = Math.min(1, Math.max(0, (y - G.offsetTop) / (G.offsetHeight - colle.offsetHeight))); file.style.transform = `translateX(${-Math.round(k * trajet)}px)`; intro.classList.toggle('part', k > 0.66); } };
+  const mesure = () => { const libre = calme.matches || innerWidth < 900; intro.classList.remove('part'); file.classList.toggle('libre', libre); file.style.transform = ''; colle.style.position = libre ? '' : 'sticky'; colle.style.top = '0'; trajet = libre ? 0 : Math.max(0, file.offsetWidth - innerWidth); G.style.height = libre ? '' : `${colle.offsetHeight + trajet}px`; if (libre) file.tabIndex = 0; else file.removeAttribute('tabindex'); pose(); };
+  addEventListener('scroll', () => { if (!attend) { attend = true; requestAnimationFrame(pose); } }, { passive: true }); addEventListener('resize', mesure); calme.addEventListener('change', mesure); document.fonts.ready.then(mesure); mesure();
+}
 
 /* La bande-annonce part au clic, jamais toute seule. Sans script, la vidéo garde ses propres commandes. */
 {
@@ -26,22 +23,37 @@ const foes = all('.gardiens button'); for (const b of foes) b.addEventListener('
   $('#voir').addEventListener('click', go); new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused && !document.fullscreenElement) v.pause(); }).observe(v);
 }
 
-/* Les fenêtres du jeu : un onglet, une image. Les flèches passent de l'un à l'autre. */
+/* L'île : on entre dans un pays par son nom, on en sort par la carte ou Échap. */
 {
-  const tabs = all('.fenetres [role="tab"]'), show = (b, focus) => { for (const o of tabs) { const on = o === b; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; } const i = $('#f-img'); swap(i, `img/ui-${b.dataset.id}.webp`); i.alt = b.dataset.alt; $('#f-mot').textContent = b.dataset.mot; $('#fenetre').setAttribute('aria-labelledby', b.id); if (focus) b.focus(); };
-  tabs.forEach((b, i) => { b.addEventListener('click', () => show(b)); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
+  const noms = all('.carte button'), ids = noms.map((b) => b.dataset.pays), back = $('.retour'), carte = $('.carte'); let ici = null;
+  const va = (id) => {
+    const was = ici && $(`#p-${ici}`); ici = id; back.hidden = !id; carte.inert = !!id && innerWidth > 700; if (!id) { if (was) { was.hidden = true; was.classList.remove('entre'); const b = noms[ids.indexOf(was.id.slice(2))]; b.focus({ preventScroll: true }); } return; }
+    const p = $(`#p-${id}`), img = p.querySelector('img'); charge(img); img.decode().catch(() => {}).then(() => { if (ici !== id) return; p.hidden = false; if (!was) $('.val').scrollIntoView(); p.classList.add('entre'); p.focus({ preventScroll: true }); const fin = () => { if (was && was !== p) { was.hidden = true; } p.classList.remove('entre'); }; if (calme.matches || innerWidth <= 700) fin(); else p.addEventListener('animationend', fin, { once: true }); if (innerWidth <= 700) p.scrollIntoView({ block: 'nearest' }); });
+  };
+  for (const b of noms) { b.addEventListener('click', () => va(b.dataset.pays)); b.addEventListener('pointerenter', () => charge($(`#p-${b.dataset.pays} img`)), { once: true }); }
+  for (const b of back.querySelectorAll('button')) b.addEventListener('click', () => { const d = +b.dataset.va; va(d ? ids[(ids.indexOf(ici) + d + ids.length) % ids.length] : null); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && ici) va(null); });
 }
 
-/* Les vitraux s'ouvrent au clic, au clavier, ou quand la souris s'y arrête. */
-{
-  const items = all('.verriere li'), open = (li) => { for (const o of items) { const on = o === li; o.classList.toggle('ouvert', on); o.firstElementChild.setAttribute('aria-expanded', on); } }; let wait = 0;
-  for (const li of items) { li.addEventListener('click', () => open(li)); li.addEventListener('focusin', () => { if (li.firstElementChild.matches(':focus-visible')) open(li); }); li.addEventListener('pointerenter', (e) => { clearTimeout(wait); if (e.pointerType === 'mouse') wait = setTimeout(open, 180, li); }); li.addEventListener('pointerleave', () => clearTimeout(wait)); }
-}
+onglets(all('.vocations [role="tab"]'), (b) => { for (const p of all('.vocation')) { p.hidden = p.getAttribute('aria-labelledby') !== b.id; if (!p.hidden) charge(p.querySelector('.photo img')); } });
+for (const s of all('.sorts')) { const bs = [...s.querySelectorAll('button')], [n, l, m] = s.querySelectorAll('b, i, span'); for (const b of bs) { const show = () => { press(bs, b); n.textContent = b.dataset.nom; l.textContent = `niveau ${b.dataset.niv}`; m.textContent = b.dataset.mot; }; b.addEventListener('click', show); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); }); } }
 
-/* Le défilé se tire à la souris. */
+const arms = all('.ratelier button'); for (const b of arms) b.addEventListener('click', () => { press(arms, b); swap($('#arme'), `img/arme-${b.dataset.id}.webp`); $('#arme-nom').textContent = b.getAttribute('aria-label'); $('#arme-ou').textContent = b.dataset.ou; $('#arme-mot').textContent = b.dataset.mot; });
+onglets(all('.ecrans [role="tab"]'), (b) => { const i = $('#j-img'); swap(i, `img/ui-${b.dataset.id}.webp`); i.alt = b.dataset.alt; $('#j-mot').textContent = b.dataset.mot; $('#jeu').setAttribute('aria-labelledby', b.id); });
+
+/* Les montures se tirent à la souris. */
 {
-  const d = $('.defile'); let from = null; d.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || e.offsetY > d.clientHeight) return; from = [e.clientX, d.scrollLeft]; d.setPointerCapture(e.pointerId); d.classList.add('tire'); });
+  const d = $('.selle'); let from = null; d.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || e.offsetY > d.clientHeight) return; from = [e.clientX, d.scrollLeft]; d.setPointerCapture(e.pointerId); d.classList.add('tire'); }); d.addEventListener('dragstart', (e) => e.preventDefault());
   d.addEventListener('pointermove', (e) => { if (from) d.scrollLeft = from[1] - (e.clientX - from[0]); }); for (const k of ['pointerup', 'pointercancel']) d.addEventListener(k, () => { from = null; d.classList.remove('tire'); });
+}
+
+/* Le prochain boss de monde : le même calcul que dans le jeu (src/game/data/colosses.ts). */
+{
+  const LIEUX = ['dans les Landes de Saumure', 'au Bois aux Pendus', 'au Marais aux Lanternes', 'dans les Cendres de Vorgrim', 'aux Salines d’Os', 'au Col des Gisants', 'au Verger Pâle', 'dans les Champs de Prisme', 'dans les Jardins de Corail', 'sur la Lande Écarlate', 'au Val des Rouages', 'dans l’Archipel des Nues'], HEURES = [18, 21], f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const avance = (ms) => { const p = f.formatToParts(ms), n = (t) => Number(p.find((q) => q.type === t).value), u = new Date(ms); return Math.round((((n('hour') + n('minute') / 60 - u.getUTCHours() - u.getUTCMinutes() / 60) % 24) + 24) % 24); }, jour = (ms) => Math.floor((ms / 36e5 + avance(ms)) / 24);
+  const suivant = (ms) => { const a = avance(ms); for (let d = jour(ms); ; d++) for (const [k, h] of HEURES.entries()) { const from = (d * 24 + h - avance((d * 24 + h - a) * 36e5)) * 36e5; if (ms >= from + 40 * 6e4) continue; const n = d * 2 + k; return { qui: (d + k + Math.floor(d / 6)) % 2 ? 'Ulgoroth' : 'Karnoth', ou: LIEUX[(n * 5 + Math.floor(n / LIEUX.length)) % LIEUX.length], from, h, demain: d > jour(ms) }; } };
+  const e = $('#prochain'), dis = () => { const ms = Date.now(), s = suivant(ms), w = Math.ceil((s.from - ms) / 6e4), hh = Math.floor(w / 60), mm = w % 60; e.textContent = w <= 0 ? `${s.qui} est debout en ce moment même, ${s.ou}.` : `Prochain réveil : ${s.qui}, ${s.ou}, ${s.demain ? 'demain' : 'aujourd’hui'} à ${s.h}\u00a0h, dans ${hh ? `${hh}\u00a0h ` : ''}${mm}\u00a0min.`; e.hidden = false; };
+  globalThis.prochainBoss = suivant; dis(); setInterval(dis, 2e4);
 }
 
 /* Le site a un temps gardé le jeu dans le navigateur : on rend la place à qui l'avait ouvert. */

@@ -1,12 +1,12 @@
 # Arkenfall
 
-![Quatre héros sous le dragon du néant](promo/arkenfall-neant.jpg)
+![Cinq héros face à Karnoth, le Titan corrompu](promo/arkenfall-karnoth.jpg)
 
 Action-RPG gothique en voxels, pour Windows 10 et 11 (64 bits).
 
-**[Le site du jeu](https://exceliapgi.github.io/LE-NEF-ENGLOUTI/)** : la bande-annonce, les armes, les montures, les régions, les affiches et le téléchargement.
+**[Le site du jeu](https://exceliapgi.github.io/LE-NEF-ENGLOUTI/)** : la bande-annonce, l'île à explorer, les vocations, les géants et le téléchargement.
 **[Télécharger l'installateur](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe)** : une fois installé, le jeu se met à jour tout seul à chaque ouverture.
-**[La bande-annonce](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-bande-annonce.mp4)** : cinquante secondes tournées dans le jeu, avec sa musique (1080p, 48 Mo).
+**[La bande-annonce](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-bande-annonce.mp4)** : cinquante secondes tournées dans le jeu, avec sa musique (1080p, 42 Mo).
 
 ## Ce qu'on y trouve
 
@@ -15,7 +15,7 @@ Action-RPG gothique en voxels, pour Windows 10 et 11 (64 bits).
 - Les zones de quête peintes sur la carte et la mini-carte, un vrai dessin pour chaque lieu (coffre, borne, marchand, donjon), « ! » pour chaque quête et une grosse étoile jaune pour la campagne, une flèche qui suit la quête choisie
 - Une capitale, douze régions avec chacune son bourg, sept donjons, des failles sans fin
 - Huit gardiens géants à cinq niveaux de difficulté, 26 créatures, un bestiaire à remplir
-- 193 armes, 15 boucliers, 83 tenues, 69 montures, des ailes à partir du niveau 30 : le codex dit comment tout obtenir
+- 193 armes, 15 boucliers, 98 tenues, 84 montures, des ailes à partir du niveau 30 : le codex dit comment tout obtenir
 - Des cinématiques à la découverte des régions, au réveil et à la chute des gardiens
 - Quarante musiques composées pour le jeu
 - Tous les raccourcis se changent, au clavier comme à la souris
