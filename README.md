@@ -4,9 +4,9 @@
 
 Action-RPG gothique en voxels, pour Windows 10 et 11 (64 bits).
 
-**[Le site du jeu](https://exceliapgi.github.io/LE-NEF-ENGLOUTI/)** : la bande-annonce, l'île à explorer, les vocations, les géants et le téléchargement.
+**[Le site du jeu](https://exceliapgi.github.io/LE-NEF-ENGLOUTI/)** : la cinématique, l'île à explorer, les vocations, les géants et le téléchargement.
 **[Télécharger l'installateur](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/Arkenfall-Installation.exe)** : une fois installé, le jeu se met à jour tout seul à chaque ouverture.
-**[La bande-annonce](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-bande-annonce.mp4)** : cinquante secondes tournées dans le jeu, avec sa musique (1080p, 42 Mo).
+**[La cinématique](https://github.com/EXCELIAPGI/LE-NEF-ENGLOUTI/raw/main/promo/arkenfall-bande-annonce.mp4)** : un chevalier, sa poule de combat et un titan de mauvaise humeur. Une minute, mise en scène avec les personnages et les décors du jeu.
 
 ## Ce qu'on y trouve
 
@@ -52,7 +52,7 @@ Si les deux diffèrent, supprimez le fichier et téléchargez-le à nouveau.
 - `Arkenfall-Installation.exe` : l'installateur ; `La-Nef-Engloutie-Installation.exe` est le même fichier, pour les liens déjà partagés
 - `docs/` : le site, servi par GitHub Pages (Settings, Pages, branche `main`, dossier `/docs`)
 - `Arkenfall-site.zip` : le même site, à déposer chez un autre hébergeur
-- `promo/` : bande-annonce, affiches en 4K, bannière et logos ; `Arkenfall-promo.zip` contient toutes les images
+- `promo/` : cinématique, affiches en 4K, bannière et logos ; `Arkenfall-promo.zip` contient toutes les images
 - `version.json` : la version en ligne, ses nouveautés et l'empreinte de chaque fichier
 - `f/` : les fichiers du jeu, rangés par empreinte
 - `licences/` : les licences des polices

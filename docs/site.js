@@ -19,7 +19,7 @@ const onglets = (tabs, show) => { const pick = (b, focus) => { for (const o of t
 /* La bande-annonce part au clic, jamais toute seule. Sans script, la vidéo garde ses propres commandes. */
 {
   const v = $('#film'), b = $('#lancer'), go = () => { b.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); }; v.controls = false; b.hidden = false;
-  b.addEventListener('click', go); v.addEventListener('click', () => { if (!b.hidden) go(); }); v.addEventListener('ended', () => { b.textContent = 'Revoir la bande-annonce'; b.hidden = false; v.controls = false; v.load(); });
+  b.addEventListener('click', go); v.addEventListener('click', () => { if (!b.hidden) go(); }); v.addEventListener('ended', () => { b.textContent = 'Revoir la cinématique'; b.hidden = false; v.controls = false; v.load(); });
   $('#voir').addEventListener('click', go); new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused && !document.fullscreenElement) v.pause(); }).observe(v);
 }
 
@@ -36,24 +36,15 @@ const onglets = (tabs, show) => { const pick = (b, focus) => { for (const o of t
 }
 
 onglets(all('.vocations [role="tab"]'), (b) => { for (const p of all('.vocation')) { p.hidden = p.getAttribute('aria-labelledby') !== b.id; if (!p.hidden) charge(p.querySelector('.photo img')); } });
-for (const s of all('.sorts')) { const bs = [...s.querySelectorAll('button')], [n, l, m] = s.querySelectorAll('b, i, span'); for (const b of bs) { const show = () => { press(bs, b); n.textContent = b.dataset.nom; l.textContent = `niveau ${b.dataset.niv}`; m.textContent = b.dataset.mot; }; b.addEventListener('click', show); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); }); } }
+for (const s of all('.sorts')) { const bs = [...s.querySelectorAll('button')], [n, m] = s.querySelectorAll('b, p span'); for (const b of bs) { const show = () => { press(bs, b); n.textContent = b.dataset.nom; m.textContent = b.dataset.mot; }; b.addEventListener('click', show); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); }); } }
 
-const arms = all('.ratelier button'); for (const b of arms) b.addEventListener('click', () => { press(arms, b); swap($('#arme'), `img/arme-${b.dataset.id}.webp`); $('#arme-nom').textContent = b.getAttribute('aria-label'); $('#arme-ou').textContent = b.dataset.ou; $('#arme-mot').textContent = b.dataset.mot; });
-onglets(all('.ecrans [role="tab"]'), (b) => { const i = $('#j-img'); swap(i, `img/ui-${b.dataset.id}.webp`); i.alt = b.dataset.alt; $('#j-mot').textContent = b.dataset.mot; $('#jeu').setAttribute('aria-labelledby', b.id); });
+const arms = all('.ratelier button'); for (const b of arms) b.addEventListener('click', () => { press(arms, b); swap($('#arme'), `img/arme-${b.dataset.id}.webp`); $('#arme-nom').textContent = b.getAttribute('aria-label'); $('#arme-mot').textContent = b.dataset.mot; });
+onglets(all('.ecrans [role="tab"]'), (b) => { const i = $('#j-img'); swap(i, `img/ui-${b.dataset.id}.webp`); i.alt = b.dataset.alt; $('#jeu').setAttribute('aria-labelledby', b.id); });
 
 /* Les montures se tirent à la souris. */
 {
   const d = $('.selle'); let from = null; d.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || e.offsetY > d.clientHeight) return; from = [e.clientX, d.scrollLeft]; d.setPointerCapture(e.pointerId); d.classList.add('tire'); }); d.addEventListener('dragstart', (e) => e.preventDefault());
   d.addEventListener('pointermove', (e) => { if (from) d.scrollLeft = from[1] - (e.clientX - from[0]); }); for (const k of ['pointerup', 'pointercancel']) d.addEventListener(k, () => { from = null; d.classList.remove('tire'); });
-}
-
-/* Le prochain boss de monde : le même calcul que dans le jeu (src/game/data/colosses.ts). */
-{
-  const LIEUX = ['dans les Landes de Saumure', 'au Bois aux Pendus', 'au Marais aux Lanternes', 'dans les Cendres de Vorgrim', 'aux Salines d’Os', 'au Col des Gisants', 'au Verger Pâle', 'dans les Champs de Prisme', 'dans les Jardins de Corail', 'sur la Lande Écarlate', 'au Val des Rouages', 'dans l’Archipel des Nues'], HEURES = [18, 21], f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-  const avance = (ms) => { const p = f.formatToParts(ms), n = (t) => Number(p.find((q) => q.type === t).value), u = new Date(ms); return Math.round((((n('hour') + n('minute') / 60 - u.getUTCHours() - u.getUTCMinutes() / 60) % 24) + 24) % 24); }, jour = (ms) => Math.floor((ms / 36e5 + avance(ms)) / 24);
-  const suivant = (ms) => { const a = avance(ms); for (let d = jour(ms); ; d++) for (const [k, h] of HEURES.entries()) { const from = (d * 24 + h - avance((d * 24 + h - a) * 36e5)) * 36e5; if (ms >= from + 40 * 6e4) continue; const n = d * 2 + k; return { qui: (d + k + Math.floor(d / 6)) % 2 ? 'Ulgoroth' : 'Karnoth', ou: LIEUX[(n * 5 + Math.floor(n / LIEUX.length)) % LIEUX.length], from, h, demain: d > jour(ms) }; } };
-  const e = $('#prochain'), dis = () => { const ms = Date.now(), s = suivant(ms), w = Math.ceil((s.from - ms) / 6e4), hh = Math.floor(w / 60), mm = w % 60; e.textContent = w <= 0 ? `${s.qui} est debout en ce moment même, ${s.ou}.` : `Prochain réveil : ${s.qui}, ${s.ou}, ${s.demain ? 'demain' : 'aujourd’hui'} à ${s.h}\u00a0h, dans ${hh ? `${hh}\u00a0h ` : ''}${mm}\u00a0min.`; e.hidden = false; };
-  globalThis.prochainBoss = suivant; dis(); setInterval(dis, 2e4);
 }
 
 /* Le site a un temps gardé le jeu dans le navigateur : on rend la place à qui l'avait ouvert. */
